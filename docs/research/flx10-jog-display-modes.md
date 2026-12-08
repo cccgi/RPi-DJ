@@ -66,3 +66,45 @@ speeding/slowing <= 8 %; built-in audit (backward steps, max step) in the per-mi
 - Controls the user asked for: VIEW = cycle jog display modes; SHIFT + jog turn = zoom (user doesn't scratch).
   The core already reads FLX-10 MIDI (flxinput) -> it can own these, publish `jog_view` / `jog_zoom` in its state,
   and jogd follows. The Mixxx mapping must then ignore VIEW / SHIFT+jog.
+
+## 6. Update 2026-12-08 (evening): user corrections and new findings
+
+**Controls (corrected by the user):** VIEW (96 7A) belongs to the *browser* (now cycles the HDMI browser layout).
+Jog screen modes are **SHIFT + PAGE ◀/▶** in the pad section (MIDI list: SHIFT+PAGE◀ = 9n 0x01-0x08, SHIFT+PAGE▶ =
+9n 0x09, 0x7A-0x7F, 0x00; the note depends on the pad mode). Core `flxinput` turns these into
+`("jogmode", deck, ±1)`, and the core keeps a per-deck mode (`state.jog.mode = {"1": ..}`).
+
+**The glitching hands: the most likely root cause found.** The official MIDI list (p7, "Illumination Control")
+documents the Digital Marker as a *MIDI* output: `BF 10-13 / 30-33` (decks 1-4, MSB/LSB) = **0-359 degrees**.
+Our Mixxx mapping (`track_marker`) sent `playposition x 359`, i.e. *track progress*: about 1 degree per second.
+At the same time the firmware spins the marker like a platter from our HID xx27 clock. Every MIDI update snapped the
+hands to the track-progress angle, then the firmware spun them on: a consistent twitch, which no xx27 clock fix
+could remove (the jogd v2 clock audit was already clean). Fix: `USER_CONFIG.digitalMarker = "off"` (default; the
+firmware owns the hands), `"platter"` (33 1/3 rpm angle from elapsed time) or `"track"` (old behaviour).
+Backup lever if any twitch remains: the touch screen's MIXER tab "JOG MARKER TEST" switches jogd's xx27 byte set:
+A = Serato-matched, B = b22 platter counter 0, C = B + b21 0x80, D = A with Serato's "smoothplay" flags.
+
+**No bars:** jogd sent xx2f as Serato's dense 16 ms pattern, not a beat grid. jogd now has `grid = beats` (the
+default): one record per real beat from Mixxx's own grid (`library.beats` protobuf, BeatGrid-2.0 on all 299
+analysed tracks; verified intervals = 60/BPM), with the bar phase (record type 03 = bar start) taken from the
+analysis downbeat (`downbeat_sec`). MIXER tab "JOG BEAT GRID": BEATS | DENSE | NONE for an A/B test.
+
+**Dual-deck waveform (the "deck for mixing"):** the manual's Serato Waveform mode (p.45-46) shows item 6 "Deck
+number (deck for mixing)" and item 13 "Waveform (deck for mixing): displays the waveform of the track on the deck
+for mixing". The deck for mixing is chosen with **SHIFT + MIX POINT SELECT ▶** ("Selects another deck displayed on
+the Waveform mode screen of the On Jog Display", p.24; MIDI 9n 0x42). What it takes on our side:
+1. Every deck's waveform uploaded to the unit: done (jogd uploads each loaded deck under its own deck byte), plus
+   each deck's live xx27 position (done). Veezuhz's notes say Serato's dual view *needs* deck 1's data to draw
+   deck 2's view, which fits: the firmware draws both from what it already holds.
+2. The firmware in its **Waveform mode** (not Virtual Deck). Unknown: whether SHIFT+PAGE switches the firmware
+   mode locally while our host session runs, or whether Serato sends a mode packet. Test T-JOG1 (below).
+3. If the firmware needs a host packet for the mode or the mixing deck, it was not in the captures we have; the
+   next step would be a USB capture of Serato DJ Pro on a PC with the FLX-10 (USBPcap) while pressing SHIFT+PAGE
+   and SHIFT+MIX POINT SELECT ▶, then diffing for a new report ID or a changed xx27 byte.
+
+Hardware tests for the user (FLX-10 awake, two tracks loaded, both playing):
+- T-JOG1: press SHIFT + PAGE ▶ a few times on deck 1. Does the screen layout change (a second, smaller waveform with
+  a deck number appears)? Photo of each step.
+- T-JOG2: in that layout, press SHIFT + MIX POINT SELECT ▶. Does the mixing deck number change?
+- T-JOG3: hands: still twitching? If yes, try MIXER tab JOG MARKER TEST B, C, D; report which is smooth.
+- T-JOG4: bars: are beat/bar ticks visible on the waveform with JOG BEAT GRID = BEATS? Compare DENSE / NONE.

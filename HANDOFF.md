@@ -665,3 +665,65 @@ upgrade + fixes are verified push to https://github.com/cccgi/RPi-DJ.
   screenshots use clean tracks + search "2025"). Repo github.com/cccgi/RPi-DJ is PUBLIC + empty: push only after
   verification; never include analysis caches, scratch, .testdeps, phone-number metadata.
 - GOTCHA: `pkill -f`/`pgrep -f` over ssh matches the remote bash's own command line -> use "[p]attern".
+
+## 2026-12-08 (PC 20:2x) — README + local git commit (NOT pushed)
+- README.md rewritten (features, screenshots docs/img/*, jog screens, architecture, stems, hardware, layout).
+  Old phase-1 README kept as links in "Research documents".
+- git: repo initialised, local commit df59906 on main, remote origin = github.com/cccgi/RPi-DJ (PUBLIC, empty).
+  Use `git -c safe.directory=E:/_Projects/RPi-DJ ...` (folder owned by another Windows user). core.autocrlf=false
+  locally (Pi scripts must stay LF). Author = GitHub noreply address. .gitignore excludes caches, scratch,
+  audio, docs/img/raw, ui/*.png (rekordbox reference shots with personal playlists).
+- PUSH WAITS for the user's hardware check (FLX-10 asleep): audio on 2.6, jog waveforms, zoom, cover art, markers.
+  Then: `git -c safe.directory=E:/_Projects/RPi-DJ push -u origin main`.
+
+## 2026-12-08 (PC 20:4x) â€” NEW REQUEST (user hardware feedback)
+User confirmed: SOUND PLAYS through the FLX-10 on 2.6. Still broken / asked:
+1. Digital rotation markers ("hands") STILL glitch consistently -> v2 PLL clock did NOT fix it; dig deeper.
+2. VIEW = browser display modes (restore), NOT jog modes. Jog modes = SHIFT + PAGE </> (pad cluster) like stock.
+3. Jog screen shows waveform but NO BARS (beat grid) at all -> investigate.
+4. Investigate dual-deck waveform on one jog screen (other deck's waveform for beat matching).
+5. BEAT SYNC non-functional; EFFECTS non-functional. Map our FX to the Beat FX section (selector, knobs, ON/OFF).
+   Refs: Serato FLX10 quickstart (Beat FX), manual DRI1822D p.50.
+Push still waits until these are fixed + verified.
+- FINDINGS (PC 21:xx):
+  * Hands: jogd clock audit on HW = 0 backward steps, max step ~7 ms -> clock is NOT the cause. Our xx27 matches
+    Veezuhz final _buildState byte-for-byte (b7/b8 ms, b21=ticks*2, b22=ticks/123%15). Marker cause = undecoded
+    firmware field; plan: switchable xx27 variants in jogd (runtime file) for the user to A/B on the jog screen.
+  * SYNC BUG: midi.xml binds 9n 0x58 THREE times per deck (sync_enabled twice = toggle cancels, + sync_key).
+    Official list: BEAT SYNC 9n 58, long 9n 78 (leader), SHIFT 9n 5C; KEY SYNC 9n 65 (long 1A, SHIFT 64).
+  * BEAT FX (ch5 0x94) unmapped: FX select notes 0x20-0x2D (14 Pioneer FX, one note per detent), CH select
+    0x10-0x16 (CH1-4, MST, MIC, SP), LEVEL/DEPTH CC 02/22, ON/OFF 47 (SHIFT 43), BEAT< 4A (SHIFT 66), BEAT> 4B
+    (SHIFT 6B). Pro Club FX LV2 has all 14 by name (urn:proclub:fx:low_cut_echo ... mobius_tri).
+  * SHIFT+PAGE: PAGE< = 9n 01..08, PAGE> = 9n 09,7A..7F,00 (value depends on the pad mode). VIEW = 96 7A.
+  * Mixxx 2.6 PREPENDS built-ins missing from Visible+Hidden lists (glitch, pitchshift, whitenoise) -> every
+    loaded_effect index off by 3 (also broke Automix echo lookup). Fixed in repo effects.xml HiddenEffects.
+  * 2.6 LV2: enumeration ports (BEAT) become BUTTON parameters; knobs = bpm, level, knob1, knob2.
+  * Official MIDI list extracted: scratchpad midi_tables.txt (pdfplumber). Veezuhz notes: scratchpad/veez/.
+- IMPLEMENTED + DEPLOYED (Pi 23:03, backups *.bak-20261208-230355):
+  * VIEW (96 7A) -> HDMI browser view cycle detail | list (WIDE LIST, extra columns) | compact (core Browser.view,
+    browse_set view=..., UI HdmiBrowser). SHIFT+PAGE </> -> per-deck jog mode (core jog.mode is now {deck: mode};
+    jogd reads per deck, old string still accepted).
+  * BEAT FX: new core/rpidj_core/beatfx.py (unit 1 slot 1, Pro Club FX by urn; selector/CH/LEVEL/BEAT/ON/SHIFT
+    variants; BPM follow of the routed deck -> parameter1 = bpm/300; state /var/lib/rpi-dj/beatfx.json; worker
+    queue off the event loop; re-applied ~6 s after Mixxx hello). Core op {"op":"beatfx","ev":[...]} for tests.
+    MIXER tab shows the Beat FX line. Mapping output 0x94 0x47 = ON/OFF LED.
+  * SYNC: XML duplicate block replaced by KEY SYNC 9n 0x65 (x4); SYNC LED outputs 9n 0x58 added.
+  * Hands/bars A/B: jogd xx27 variant A-D + xx2f grid beats|dense|none (beats = Mixxx library.beats protobuf,
+    bar phase from core downbeat_sec). MIXER tab buttons "JOG MARKER TEST A-D" / "JOG BEAT GRID". Default A + beats.
+  * effects.xml (profile) HiddenEffects += glitch, pitchshift, whitenoise (repo copy too).
+- NEXT: engine_restart (mapping + effects.xml), verify beatfx loads (state ok), user tests on HW.
+- 23:04-23:09 VERIFIED ON PI (no FLX-10 attached: it was asleep/unplugged):
+  * engine_restart OK; effects.xml fix works: ECHO -> loaded_effect 2 (= real list index), FLANGER 35; params 4/3.
+  * beatfx op test: select/CH/BEAT/LEVEL/ON/OFF all change the right Mixxx COs (routing Master<->Channel2, beat
+    index 5->6, meta 0.3, slot enabled 1/0); restored to ECHO/MASTER/1/0.5/OFF.
+  * Fix: Mixxx left slot enabled=1 after loading -> beatfx now loads with enabled 0 and enforces ON/OFF every 1 s.
+  * Fix: core restarted after a load did not know the tracks (track_id None -> jogd had nothing): slow loop now
+    identifies loaded decks; restart_engine identifies before restore.
+  * Beat grid parser verified on 4 tracks (BeatGrid-2.0, intervals = 60/BPM).
+- HANDS ROOT CAUSE (likely): mapping track_marker sent BF 10/30 = playposition*359 (track progress) while firmware
+  spins hands from xx27 -> snap-back twitch. Script USER_CONFIG.digitalMarker = "off" (default) | platter | track.
+  Deployed to both controller dirs (bak-20261208-230842), engine restarted.
+- DUAL-DECK: Waveform mode "deck for mixing" = SHIFT + MIX POINT SELECT > (9n 0x42). Plan + tests T-JOG1..4 in
+  docs/research/flx10-jog-display-modes.md section 6. Needs hardware; if a host packet is required -> USBPcap of Serato.
+- README updated (VIEW = browser, SHIFT+PAGE = jog mode, Beat FX table). NOT committed yet; NOT pushed.
+- WAITING ON USER: hardware checks (Beat FX by ear, SYNC + LED, VIEW on HDMI, SHIFT+PAGE, hands, bars, T-JOG1/2).

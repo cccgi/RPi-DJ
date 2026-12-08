@@ -33,13 +33,13 @@ plays stem files, and draws real scrolling waveforms on the FLX-10's jog screens
 |---|---|
 | **Decks** | 2 or 4 decks; colour waveforms with a Song Map (intro / drop / breakdown / outro) and phrase counter; elapsed or remaining time; tempo range; key lock; memory cues; beat jump. |
 | **Load Lock** | Three states per deck: **LOAD LOCK** (no load over a deck that is playing on air), **LOCKED** (no loads at all) and **UNLOCKED** (load anytime). |
-| **Browser** | 296+ tracks on the touch screen and on a 1080p HDMI screen (landscape or portrait). Sort and search; BPM ±6 % and harmonic key-match filters; history; tag list; headphone preview. The FLX-10's browse knob, LOAD and BACK buttons drive it. |
+| **Browser** | 296+ tracks on the touch screen and on a 1080p HDMI screen (landscape or portrait). Sort and search; BPM ±6 % and harmonic key-match filters; history; tag list; headphone preview. The FLX-10's browse knob, LOAD and BACK buttons drive it; **VIEW** cycles the HDMI browser layout (list + track detail · wide list · compact list). |
 | **Track analysis** | Analysed ahead of time on a PC GPU (PulseCrate / TrackSense: BPM, beatgrid, Camelot key, energy 1–10, sections, stem activity). The Pi has its own stem-free analyser for when no PC is around. |
 | **Automix 2.0** | One button. Picks the next track (Smart Match: key, BPM, energy, not recently played), loads it, finds the mix point by phrase and section, and blends with channel volume and EQ plus an echo-out. |
 | **Mix Point Link** | Choose a section on each deck and LINK them; the mix starts at the right phrase. |
 | **Stems** | Mixxx 2.6 engine with NI `.stem.mp4` support (drums / bass / melody / vocals), with per-stem volume and mute. |
-| **FX** | The FLX-10's Color FX and Beat FX, plus *Pro Club FX*, a 36-effect LV2 pack built for the Pi's ARM64 CPU. |
-| **Jog screens** | Real track waveforms on both FLX-10 jog displays, with time, BPM and Camelot key. **VIEW** switches the screen mode; **SHIFT + jog** zooms. |
+| **FX** | The FLX-10's Color FX, and its **Beat FX** section mapped to *Pro Club FX* (a 36-effect LV2 pack built for the Pi's ARM64 CPU): effect selector, channel selector, BEAT ◀▶, LEVEL/DEPTH and ON/OFF, synced to the routed deck's BPM. |
+| **Jog screens** | Real track waveforms on both FLX-10 jog displays, with time, BPM and Camelot key. **SHIFT + PAGE ◀▶** switches that deck's screen mode; **SHIFT + jog** zooms. |
 | **Reliability** | Audio never depends on the UI. The UI, the core, the jog-screen service and the audio engine are separate processes, and each restarts on its own if it fails. |
 
 ## Screenshots
@@ -64,6 +64,18 @@ side), or hands the screen to Mixxx.
 
 <img src="docs/img/hdmi_portrait.png" alt="HDMI browser, portrait" width="360">
 
+## Beat FX (FLX-10 effects section)
+
+| Control | What it does |
+|---|---|
+| **Beat FX selector** | Picks the effect: LOW CUT ECHO, ECHO, MT DELAY, SPIRAL, REVERB, TRANS, ENIGMA JET, FLANGER, PHASER, STRETCH, SLIP ROLL, ROLL, MOBIUS SAW, MOBIUS TRI (each one a Pro Club FX plugin) |
+| **CH selector** | Routes it: CH 1–4, MASTER or SAMPLER (MIC uses the FLX-10's own on-board effect) |
+| **BEAT ◀ / ▶** | Beat length 1/16 … 16; the effect follows the routed deck's BPM (MASTER: the sync leader or the deck on air) |
+| **LEVEL / DEPTH** | Wet/dry and depth |
+| **ON / OFF** | Effect on/off (lit while on); **SHIFT + ON/OFF** = release FX |
+
+The selection is saved and restored after a restart. The **Mixer** tab on the touch screen shows the current Beat FX.
+
 ## FLX-10 jog screens
 
 The FLX-10 draws its jog screens itself; the host only uploads data. A small service, `rpi-dj-jogd`, does this
@@ -72,9 +84,10 @@ analysis), cover art, the beatgrid, and a 200 Hz playhead. It never touches the 
 
 | Control | What it does |
 |---|---|
-| **VIEW** | Jog screen mode: **WAVEFORM + LOGO** or **WAVEFORM + COVER ART** (the track's embedded artwork) |
+| **SHIFT + PAGE ◀ / ▶** (pad section) | That deck's jog screen mode: **WAVEFORM + LOGO** or **WAVEFORM + COVER ART** (the track's embedded artwork) |
 | **SHIFT + turn the jog wheel** | Zoom that deck's jog waveform: 0.5× · 0.75× · 1× · 1.25× · 1.5× |
 | **SHIFT twice** | Show/hide the rotating Digital Marker (an FLX-10 firmware feature) |
+| **SHIFT + MIX POINT SELECT ▶** | In the firmware's Waveform mode: choose the other deck shown for mixing (being tested) |
 
 Zoom works by changing how many waveform columns stand for one second of music, then re-uploading the waveform
 about 0.6 s after you stop turning. The screen always shows the same number of columns, so fewer columns per

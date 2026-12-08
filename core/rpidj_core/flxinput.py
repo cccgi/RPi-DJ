@@ -13,6 +13,14 @@ MIDI identities (evidence/flx10-browser-capture.json, D1 live capture; aseqdump 
   Deck layer toggle left/right Note ch 2/3 #114 (0x92/0x93 0x72) -- flips 1<->3 / 2<->4
   SHIFT + jog platter turn    CC   ch 0..3 #31 (0xB0..0xB3 0x1F), 64 +- n = relative ticks -> jog screen ZOOM
                               (the Mixxx mapping ignores 0x1F since 2026-12-08: the user doesn't scratch/bend with SHIFT)
+  SHIFT + PAGE <  / PAGE >    Note ch 0..3 -- the note depends on the pad mode (official MIDI list p.6):
+                              PAGE< 0x01..0x08, PAGE> 0x09,0x7A..0x7F,0x00 -> jog screen display mode prev/next
+  BEAT FX section (ch 4 = MIDI channel 5, official MIDI list p.3; the Mixxx mapping does not bind ch 5):
+    FX select (detented)      Note 0x20..0x2D = LOW CUT ECHO, ECHO, MT DELAY, SPIRAL, REVERB, TRANS, ENIGMA JET,
+                              FLANGER, PHASER, STRETCH, SLIP ROLL, ROLL, MOBIUS SAW, MOBIUS TRI
+    CH select (detented)      Note 0x10..0x16 = CH1, CH2, CH3, CH4, MASTER, MIC, SAMPLER
+    LEVEL/DEPTH               CC 0x02 (MSB) / 0x22 (LSB)
+    ON/OFF  0x47 (SHIFT 0x43 = release)   BEAT< 0x4A (SHIFT 0x66 = AUTO)   BEAT> 0x4B (SHIFT 0x6B = TAP)
 """
 from __future__ import annotations
 
@@ -26,6 +34,14 @@ CC_LINE = re.compile(r"Control change\s+(\d+),\s*controller\s+(\d+),\s*value\s+(
 NOTE_ON = re.compile(r"Note on\s+(\d+),\s*note\s+(\d+),\s*velocity\s+(\d+)")
 
 
+PAGE_PREV = {0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08}           # SHIFT + PAGE <, one note per pad mode
+PAGE_NEXT = {0x09, 0x7A, 0x7B, 0x7C, 0x7D, 0x7E, 0x7F, 0x00}           # SHIFT + PAGE >
+FX_CH = {0x10: "1", 0x11: "2", 0x12: "3", 0x13: "4", 0x14: "M", 0x15: "MIC", 0x16: "SP"}
+FX_BTN = {0x47: ("fx_on",), 0x43: ("fx_release",), 0x4A: ("fx_beat", -1), 0x4B: ("fx_beat", 1),
+          0x66: ("fx_auto",), 0x6B: ("fx_tap",)}
+_fx_msb = [64]                                                        # LEVEL/DEPTH 14-bit: last MSB
+
+
 def parse(line: str):
     """One aseqdump line -> event tuple or None."""
     m = CC_LINE.search(line)
@@ -33,6 +49,11 @@ def parse(line: str):
         ch, cc, v = (int(g) for g in m.groups())
         if cc == 31 and ch in (0, 1, 2, 3) and v != 64:
             return ("zoom", ch + 1, v - 64)        # deck number, signed ticks (CW = zoom in)
+        if ch == 4 and cc == 0x02:                 # Beat FX LEVEL/DEPTH MSB (LSB follows)
+            _fx_msb[0] = v
+            return ("fx_level", v / 127.0)
+        if ch == 4 and cc == 0x22:
+            return ("fx_level", min(1.0, ((_fx_msb[0] << 7) | v) / 16383.0))
         if ch == 6 and cc == 64:
             if 1 <= v <= 63:
                 return ("browse", v)
@@ -48,6 +69,16 @@ def parse(line: str):
             return {70: ("load", "L"), 71: ("load", "R"), 101: ("back",), 122: ("view",)}.get(note)
         if note == 114 and ch in (2, 3):
             return ("layer", "L" if ch == 2 else "R")
+        if ch in (0, 1, 2, 3) and note in PAGE_PREV:
+            return ("jogmode", ch + 1, -1)
+        if ch in (0, 1, 2, 3) and note in PAGE_NEXT:
+            return ("jogmode", ch + 1, 1)
+        if ch == 4:
+            if 0x20 <= note <= 0x2D:
+                return ("fx_select", note - 0x20)
+            if note in FX_CH:
+                return ("fx_ch", FX_CH[note])
+            return FX_BTN.get(note)
     return None
 
 

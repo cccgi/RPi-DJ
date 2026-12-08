@@ -21,6 +21,7 @@ import time
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
+from .beatfx import BeatFx
 from .library import Library
 from .link import Link
 from .loader import PREVIEW, LoadError, Loader
@@ -96,6 +97,7 @@ class Engine:
         self.v = self.link.values                     # (group, key) -> value, kept current by the link
         self.pos: Dict[int, float] = {n: 0.0 for n in DECKS}
         self.track_of: Dict[int, Optional[str]] = {n: None for n in DECKS}
+        self._ident_tried: Dict[int, float] = {}       # deck -> duration already tried by the slow-loop identify
         # normal = a playing deck is protected (off-air: 2nd LOAD within 4 s replaces); locked = never load;
         # free ("UNLOCKED") = LOAD always replaces, even a playing on-air deck
         self.lock: Dict[int, str] = {n: "normal" for n in DECKS}
@@ -110,12 +112,20 @@ class Engine:
         self.mix: Optional[Dict[str, Any]] = None     # armed/running Mix Point Link
         self._mix_stop = threading.Event()
         self.automix: Dict[str, Any] = {"on": False, "mixes": 0, "next": "", "msg": "", "log": []}
-        # FLX-10 jog screens (drawn by rpi-dj-jogd from this state): VIEW cycles the mode, SHIFT + jog zooms per deck
-        self.jog: Dict[str, Any] = {"mode": JOG_MODES[0], "zoom": {str(n): JOG_ZOOM_DEFAULT for n in DECKS}}
+        # FLX-10 jog screens (drawn by rpi-dj-jogd from this state): SHIFT + PAGE </> cycles that deck's display mode
+        # (the stock FLX-10 gesture, manual p.33/43), SHIFT + jog zooms per deck. VIEW belongs to the browser.
+        self.jog: Dict[str, Any] = {"mode": {str(n): JOG_MODES[0] for n in DECKS},
+                                    "zoom": {str(n): JOG_ZOOM_DEFAULT for n in DECKS},
+                                    # SYSTEM-tab A/B tests on the real jog screens (jogd reads them from state):
+                                    # variant = xx 27 Digital Marker byte set A-D, grid = xx 2f beats | dense | none
+                                    "variant": "A", "grid": "beats"}
         self._jog_ticks: Dict[int, int] = {n: 0 for n in DECKS}
         self._am_stop = threading.Event()
         self._am_thread: Optional[threading.Thread] = None
         self.version = 0                             # bumps on every state change (UI redraw hint)
+        # FLX-10 BEAT FX section -> Pro Club FX in effect unit 1 (beatfx.py); pushed to Mixxx once it answers
+        self.beatfx = BeatFx(self.link, self._effect_index, self.say, self.v, self.on_air)
+        self.beatfx.reset_after_restart()
         self._watch_all()
         threading.Thread(target=self._poll_loop, name="poll", daemon=True).start()
         threading.Thread(target=self._slow_loop, name="slow", daemon=True).start()
@@ -132,6 +142,7 @@ class Engine:
 
     def _on_hello(self) -> None:
         self.say("Mixxx restarted · reconnected")
+        self.beatfx.reset_after_restart()
         if self._restore:
             threading.Thread(target=self._restore_decks, args=(dict(self._restore),), daemon=True).start()
             self._restore = {}
@@ -174,6 +185,8 @@ class Engine:
         self._restore = {}
         for n in DECKS:
             dur = self.v.get((G(n), "duration"), 0.0)
+            if dur > 0 and not self.track_of.get(n):
+                self._identify(n)                       # core restarted after the load: learn the track first
             if dur > 0 and self.track_of.get(n):
                 self._restore[n] = (self.track_of[n], min(1.0, self.pos[n] / dur))
         out = subprocess.run(["pgrep", "-f", "^" + MIXXX_BIN], capture_output=True, text=True)
@@ -243,16 +256,24 @@ class Engine:
                 self.link.rewatch_all()
                 last_full = time.monotonic()
             self.mixxx_ok = ok
+            if ok:                                     # decks loaded before this core started: identify them once
+                for n in DECKS:
+                    dur = self.v.get((G(n), "duration"), 0.0)
+                    if dur > 0 and not self.track_of.get(n) and self._ident_tried.get(n) != dur:
+                        self._ident_tried[n] = dur
+                        self._identify(n)
             self.version += 1
             time.sleep(3)
 
     # ------------------------------------------------------------------ jog screens (VIEW / SHIFT + jog)
-    def jog_view(self, mode: str = "") -> str:
-        """VIEW: next jog screen mode (or set one)."""
-        cur = self.jog["mode"]
-        nxt = mode if mode in JOG_MODES else JOG_MODES[(JOG_MODES.index(cur) + 1) % len(JOG_MODES)]
-        self.jog["mode"] = nxt
-        self.say("Jog screens: " + JOG_MODE_NAMES[nxt])
+    def jog_view(self, n: int = 0, step: int = 1, mode: str = "") -> str:
+        """SHIFT + PAGE </>: previous/next jog screen mode of deck n (n = 0: all decks), or set one."""
+        decks = [n] if n in DECKS else list(DECKS)
+        cur = self.jog["mode"][str(decks[0])]
+        nxt = mode if mode in JOG_MODES else JOG_MODES[(JOG_MODES.index(cur) + step) % len(JOG_MODES)]
+        for d in decks:
+            self.jog["mode"][str(d)] = nxt
+        self.say(("Jog screens" if len(decks) > 1 else f"Deck {decks[0]} jog screen") + ": " + JOG_MODE_NAMES[nxt])
         return nxt
 
     def jog_zoom(self, n: int, ticks: int) -> None:
@@ -328,7 +349,9 @@ class Engine:
                       "overloads": int(v.get(("[Master]", "audio_latency_overload_count"), 0.0))},
             "toast": {"at": self.toast[0], "msg": self.toast[1]},
             "automix": {k: self.automix.get(k) for k in ("on", "mixes", "next", "msg")},
-            "jog": {"mode": self.jog["mode"], "zoom": {k: JOG_ZOOMS[i] for k, i in self.jog["zoom"].items()}},
+            "jog": {"mode": dict(self.jog["mode"]), "zoom": {k: JOG_ZOOMS[i] for k, i in self.jog["zoom"].items()},
+                    "variant": self.jog["variant"], "grid": self.jog["grid"]},
+            "beatfx": self.beatfx.state(),
             "mix": None if not m else {k: m.get(k) for k in ("state", "a", "b", "style", "style_name", "bars",
                                                             "a_t0", "b_t0", "a_section", "b_section", "progress",
                                                             "notes")},

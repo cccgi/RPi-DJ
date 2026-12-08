@@ -9,6 +9,10 @@ from .library import Library
 
 SOURCES = ("all", "history", "tagged")
 SORTS = ("title", "artist", "bpm", "key", "energy")
+# HDMI browser display modes, cycled by the FLX-10 VIEW button (rekordbox/Serato: VIEW changes the browser layout).
+# detail = list + selected-track detail panel; list = full-width list with every column; compact = denser rows.
+VIEWS = ("detail", "list", "compact")
+VIEW_NAMES = {"detail": "LIST + TRACK DETAIL", "list": "WIDE LIST", "compact": "COMPACT LIST"}
 
 
 class Browser:
@@ -22,7 +26,8 @@ class Browser:
         self.ref_bpm: Optional[float] = None
         self.ref_key: Optional[str] = None
         self.cursor = 0
-        self.rev = 0                      # bumps when the RESULT LIST changes (clients re-fetch it)
+        self.view = VIEWS[0]
+        self.rev = 0                     # bumps when the RESULT LIST changes (clients re-fetch it)
         self.results: List[Dict[str, Any]] = []
         self._lock = threading.Lock()
         self.refresh()
@@ -39,7 +44,16 @@ class Browser:
             self.cursor = ids.index(keep) if keep in ids else 0
             self.rev += 1
 
+    def next_view(self, step: int = 1) -> str:
+        """VIEW button: next HDMI browser display mode (layout only: the result list does not change)."""
+        self.view = VIEWS[(VIEWS.index(self.view) + step) % len(VIEWS)]
+        return self.view
+
     def set(self, **kw: Any) -> None:
+        if kw.get("view") in VIEWS:              # layout only: no refresh of the result list
+            self.view = kw["view"]
+            if len(kw) == 1:
+                return
         if "source" in kw and kw["source"] in SOURCES:
             self.source = kw["source"]
         if "q" in kw:
@@ -72,7 +86,7 @@ class Browser:
     def state(self) -> Dict[str, Any]:
         return {"source": self.source, "q": self.q, "sort": self.sort, "f_bpm": self.f_bpm, "f_key": self.f_key,
                 "ref_bpm": self.ref_bpm, "ref_key": self.ref_key, "cursor": self.cursor,
-                "count": len(self.results), "rev": self.rev,
+                "count": len(self.results), "rev": self.rev, "view": self.view,
                 "current": self.current()}
 
     def page(self, start: int, count: int) -> List[Dict[str, Any]]:

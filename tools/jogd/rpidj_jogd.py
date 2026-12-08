@@ -40,6 +40,7 @@ PWV5_FPS = 150                    # Pioneer PWV5 columns per second of audio
 STATE_HZ = 200                    # xx 27 playhead rate
 TRICKLE_S = 0.125                 # xx 36 keep-alive at the playhead (Serato ~8 Hz)
 ENTRIES_PER_XX36 = 19
+JOG_MODES = ("wave", "art")       # core state jog.mode per deck (SHIFT + PAGE </>): logo / cover art centre
 
 # xx 39 = "HOT CUE" display setup, 3 constant reports (captured from Serato)
 XX39 = [bytes.fromhex(h) for h in (
@@ -235,6 +236,79 @@ def waveform_for_path(path: str) -> Tuple[Optional[Tuple[float, List[int]]], str
     return (sr, vals), ""
 
 
+def _pb_fields(b: bytes):
+    """Minimal protobuf walk -> (field, wire, value): value = int (varint) | bytes (len / fixed64 / fixed32)."""
+    i = 0
+    while i < len(b):
+        tag, i = _varint(b, i)
+        f, w = tag >> 3, tag & 7
+        if w == 0:
+            v, i = _varint(b, i)
+        elif w == 1:
+            v, i = b[i:i + 8], i + 8
+        elif w == 2:
+            n, i = _varint(b, i)
+            v, i = b[i:i + n], i + n
+        elif w == 5:
+            v, i = b[i:i + 4], i + 4
+        else:
+            raise ValueError("bad wire type")
+        yield f, w, v
+
+
+def _frame(beat: bytes) -> Tuple[Optional[int], bool]:
+    """Mixxx Beat message: field 1 int32 frame_position, field 2 bool enabled (default true)."""
+    pos, on = None, True
+    for f, w, v in _pb_fields(beat):
+        if f == 1 and w == 0:
+            pos = v - (1 << 64) if v >= 1 << 63 else v
+        elif f == 2 and w == 0:
+            on = bool(v)
+    return pos, on
+
+
+def beats_for_path(path: str, dur: float) -> List[float]:
+    """Mixxx's own beat grid for this file (what Mixxx plays and syncs with) as beat times in seconds.
+    library.beats = protobuf: 'BeatGrid-2.*' {1: Bpm{1: double}, 2: Beat first_beat} or 'BeatMap-1.*' {1: Beat...}."""
+    db = PROFILE / "mixxxdb.sqlite"
+    try:
+        c = sqlite3.connect(f"file:{db}?mode=ro", uri=True, timeout=2)
+        row = c.execute("SELECT l.beats_version, l.beats, l.samplerate FROM library l JOIN track_locations t "
+                        "ON l.location = t.id WHERE t.location = ?", (path,)).fetchone()
+        c.close()
+    except sqlite3.Error:
+        return []
+    if not row or not row[1] or not row[2]:
+        return []
+    ver, blob, sr = str(row[0] or ""), bytes(row[1]), float(row[2])
+    try:
+        if ver.startswith("BeatGrid"):
+            bpm, first = 0.0, 0
+            for f, w, v in _pb_fields(blob):
+                if f == 1 and w == 2:
+                    for f2, w2, v2 in _pb_fields(v):
+                        if f2 == 1 and w2 == 1:
+                            bpm = struct.unpack("<d", v2)[0]
+                elif f == 2 and w == 2:
+                    first = _frame(v)[0] or 0
+            if not 30 <= bpm <= 300:
+                return []
+            step, t = 60.0 / bpm, first / sr
+            t -= int(t / step) * step                           # extend the grid back to the track start
+            return [t + k * step for k in range(int((dur - t) / step) + 1)]
+        if ver.startswith("BeatMap"):
+            out = []
+            for f, w, v in _pb_fields(blob):
+                if f == 1 and w == 2:
+                    pos, on = _frame(v)
+                    if pos is not None and on:
+                        out.append(pos / sr)
+            return sorted(out)
+    except (ValueError, IndexError, struct.error):
+        return []
+    return []
+
+
 MAX_ENTRIES = 65000          # xx 35 carries the column count as LE16
 
 
@@ -286,7 +360,10 @@ class Deck:
         self.raw: Optional[Tuple[float, List[int]]] = None   # Mixxx waveform (rate, values): re-rendered per zoom
         self.zoom = 1.0          # SHIFT + jog zoom (core state jog.zoom) -> columns per second = 150 x zoom
         self.cover = b""         # embedded cover JPEG of the loaded track (VIEW mode "art")
-        self.shown = (1.0, "")   # (zoom, mode) of the last upload
+        self.mode = "wave"       # SHIFT + PAGE </> (core state jog.mode[deck]): "wave" = logo centre, "art" = cover
+        self.beats: List[float] = []    # Mixxx beat grid (s) for xx 2f 'beats'
+        self.downbeat: Optional[float] = None   # analysis bar start (core track.downbeat_sec)
+        self.shown = (1.0, "", "")   # (zoom, mode, grid) of the last upload
         self.redo_at = 0.0       # re-upload due (zoom/mode changed; debounced so a jog spin = one upload)
         self.ready = False       # waveform uploaded for the current track
         self.uploading = False
@@ -358,7 +435,10 @@ class Deck:
         self.out_ms = v
         return v
 
-    def xx27(self) -> bytes:
+    def xx27(self, variant: str = "A") -> bytes:
+        """Per-deck state at 200 Hz. `variant` = SYSTEM-tab A/B test for the glitching Digital Marker ("hands"):
+        A = Serato-matched (Veezuhz final decode)   B = b22 platter counter held 0 (as Serato does on decks 3/4)
+        C = B + b21 held 0x80 (older captures)      D = A in Serato's 'smoothplay' mode set (b3 80, b19 00, e0 01 00)"""
         p = zeros()
         p[0], p[1], p[2], p[3], p[4] = self.db, 0x27, 0xB4, 0x88, 0x01
         rr = self.ratio()
@@ -379,11 +459,14 @@ class Deck:
         p[15], p[16], p[17] = 0x01, enc & 0xFF, enc >> 8
         p[19], p[20], p[25] = 0x07, 0x0E, 0x80
         ticks = sec_int * 1024 + min(1023, int(sub * 1024))
-        p[21] = (ticks * 2) & 0xFF
-        p[22] = int(ticks / 123.2) % 15 if self.n <= 2 else 0
+        p[21] = 0x80 if variant == "C" else (ticks * 2) & 0xFF
+        p[22] = int(ticks / 123.2) % 15 if self.n <= 2 and variant in ("A", "D") else 0
         p[29] = camelot_byte(self.key)
         p[30], p[31] = 0x0D, STATE31[self.db]
         p[32], p[33], p[34] = 0xAD, 0x05, 0x00
+        if variant == "D":
+            p[3], p[19] = 0x80, 0x00
+            p[32], p[33], p[34] = 0xE0, 0x01, 0x00
         return bytes(p)
 
     def entry(self) -> int:
@@ -437,12 +520,31 @@ def xx33(db: int, jpeg: bytes) -> List[bytes]:
     return out
 
 
-def xx2f(db: int, dur: float) -> List[bytes]:
-    """Dense 16 ms grid records (Serato pattern): [type, LE24 position at 22050 Hz], type cycles 03 04 00 02."""
+GRID_MODES = ("beats", "dense", "none")    # SYSTEM tab A/B (core state jog.grid)
+
+
+def xx2f(db: int, dur: float, mode: str = "dense", beats: Optional[List[float]] = None,
+         downbeat: Optional[float] = None) -> List[bytes]:
+    """xx 2f records [type, LE24 position at 22050 Hz]; type cycles 03 04 00 02 (03 = bar start per the Veezuhz
+    decode). mode 'dense' = Serato's 16 ms pattern (our 2026-12-08 default: no bars seen on the jog), 'beats' = one
+    record per real beat (Mixxx's grid, bar phase from the analysis downbeat), 'none' = header-only placeholder."""
+    if mode == "none" or (mode == "beats" and not beats):
+        p = zeros()
+        p[0], p[1], p[2], p[4] = db, 0x2F, 0x01, 0x01
+        return [bytes(p)]
     recs = [(0x80, 0x02, 0x01, 0x00)]
-    for i in range(int(dur * 1000.0 / 16.0)):
-        smp = int(round(i * 16.0 * 22050 / 1000.0)) & 0xFFFFFF
-        recs.append(((0x03, 0x04, 0x00, 0x02)[i & 3], smp & 0xFF, (smp >> 8) & 0xFF, smp >> 16))
+    if mode == "beats" and beats:
+        phase = 0
+        if downbeat is not None and len(beats) > 1:
+            k = min(range(len(beats)), key=lambda i: abs(beats[i] - downbeat))
+            phase = k % 4
+        for i, t in enumerate(beats):
+            smp = int(round(max(0.0, t) * 22050)) & 0xFFFFFF
+            recs.append(((0x03, 0x04, 0x00, 0x02)[(i - phase) % 4], smp & 0xFF, (smp >> 8) & 0xFF, smp >> 16))
+    else:
+        for i in range(int(dur * 1000.0 / 16.0)):
+            smp = int(round(i * 16.0 * 22050 / 1000.0)) & 0xFFFFFF
+            recs.append(((0x03, 0x04, 0x00, 0x02)[i & 3], smp & 0xFF, (smp >> 8) & 0xFF, smp >> 16))
     out = []
     for s in range(0, len(recs), 30):
         p = zeros()
@@ -460,7 +562,8 @@ class JogD:
         self.decks = {n: Deck(n) for n in (1, 2, 3, 4)}
         self.jobs: "queue.Queue[int]" = queue.Queue()
         self.art = ART.read_bytes() if ART.exists() else b""
-        self.mode = "wave"       # VIEW (core state jog.mode): "wave" = logo in the centre, "art" = track cover
+        self.variant = "A"       # xx 27 marker A/B test (core state jog.variant, SYSTEM tab)
+        self.grid = "beats"      # xx 2f grid mode (core state jog.grid, SYSTEM tab)
         self.core_ok = False
         self.stop = threading.Event()
         self._req_id = 0
@@ -491,14 +594,20 @@ class JogD:
         if m.get("ev") == "state":
             st = m.get("state") or {}
             jog = st.get("jog") or {}
-            if jog.get("mode") in ("wave", "art"):
-                self.mode = jog["mode"]
+            modes = jog.get("mode")                       # per deck {"1": "wave", ...} (older core: one string)
+            if jog.get("variant") in ("A", "B", "C", "D"):
+                self.variant = jog["variant"]
+            if jog.get("grid") in GRID_MODES:
+                self.grid = jog["grid"]
             for k, d in st.get("decks", {}).items():
                 if int(k) in self.decks:
                     dk = self.decks[int(k)]
+                    m = modes.get(k) if isinstance(modes, dict) else modes
+                    if m in JOG_MODES:
+                        dk.mode = m
                     dk.zoom = float((jog.get("zoom") or {}).get(k, dk.zoom) or 1.0)
                     self.on_deck(dk, d, send)
-                    if dk.ready and (dk.zoom, self.mode) != dk.shown and not dk.redo_at:
+                    if dk.ready and (dk.zoom, dk.mode, self.grid) != dk.shown and not dk.redo_at:
                         dk.redo_at = time.monotonic() + 0.6
         elif m.get("id") in self._pending:
             n = self._pending.pop(m["id"])
@@ -506,6 +615,8 @@ class JogD:
             r = m.get("result") or {}
             if m.get("ok") and str(r.get("id")) == dk.track and r.get("path"):
                 dk.path = r["path"]
+                db_ = r.get("downbeat_sec")
+                dk.downbeat = float(db_) if isinstance(db_, (int, float)) else None
                 self.jobs.put(n)
 
     def on_deck(self, dk: Deck, d: dict, send) -> None:
@@ -517,7 +628,7 @@ class JogD:
         dk.report(float(d.get("pos") or 0), bool(d.get("play")))
         if tid != dk.track:
             dk.track, dk.path, dk.pwv5, dk.ready, dk.last_entry = tid, "", b"", False, -1
-            dk.raw, dk.cover, dk.redo_at = None, b"", 0.0
+            dk.raw, dk.cover, dk.redo_at, dk.beats, dk.downbeat = None, b"", 0.0, [], None
             if tid:
                 self._req_id += 1
                 rid = f"j{self._req_id}"
@@ -538,7 +649,9 @@ class JogD:
         if not raw or dk.track != track:
             log(f"deck {dk.n}: no waveform ({why or 'track changed'})")
             return
-        zoom, mode = dk.zoom, self.mode
+        zoom, mode, gridm = dk.zoom, dk.mode, self.grid
+        if gridm == "beats" and not dk.beats:
+            dk.beats = beats_for_path(dk.path, dk.dur)
         if mode == "art" and not dk.cover:
             dk.cover = cover_jpeg(dk.path) or self.art
         pw = to_pwv5(raw[0], raw[1], zoom_fps(zoom, dk.dur))
@@ -557,12 +670,12 @@ class JogD:
             dk.last_entry = -1
         finally:
             dk.uploading = False
-        grid = xx2f(dk.db, dk.dur)
+        grid = xx2f(dk.db, dk.dur, gridm, dk.beats, dk.downbeat)
         for p in grid:
             if not self.hid.send(p):
                 return
-        dk.ready, dk.shown = True, (zoom, mode)
-        log(f"deck {dk.n}: waveform {n} cols (zoom {zoom:g}x, {mode}) uploaded in {time.monotonic() - t0:.1f}s "
+        dk.ready, dk.shown = True, (zoom, mode, gridm)
+        log(f"deck {dk.n}: waveform {n} cols (zoom {zoom:g}x, {mode}, grid {gridm}: {len(dk.beats)} beats) uploaded in {time.monotonic() - t0:.1f}s "
             f"({len(pkts) + len(grid)} reports)")
 
     def upload_loop(self) -> None:
@@ -593,7 +706,7 @@ class JogD:
             for dk in list(self.decks.values()):
                 if not dk.track or dk.dur <= 0:
                     continue
-                self.hid.send(dk.xx27())
+                self.hid.send(dk.xx27(self.variant))
                 if trickle and dk.ready and not dk.uploading:
                     e = dk.entry()
                     if e != dk.last_entry:

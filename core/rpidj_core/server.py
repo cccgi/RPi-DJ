@@ -8,7 +8,8 @@ ops: snapshot | search q source sort f_bpm f_key | track track | waveform track 
      deck n cmd arg | mixer cmd arg | mix a b mode style | mix_cancel | tag track |
      ("id" is always the request id; a track id travels as "track")
      browse_set (source q sort f_bpm f_key) | browse_move delta | browse_page start count |
-     browse_load deck | power action confirmed
+     browse_load deck | power action confirmed |
+     jog deck ticks step mode variant grid | beatfx ev | automix action | co_get keys | co_set sets
 """
 from __future__ import annotations
 
@@ -18,7 +19,7 @@ import os
 import time
 from typing import Any, Dict, Set
 
-from .browser import SOURCES, Browser
+from .browser import SOURCES, VIEW_NAMES, Browser
 from .engine import DECKS, CommandError, Engine
 from .flxinput import FlxInput
 
@@ -72,12 +73,23 @@ class Server:
                                         m.get("style", "auto"))
         if op == "automix":                   # {"action": "start" | "stop"} continuous Automix 2.0
             return e.automix_cmd(str(m.get("action", "")))
-        if op == "jog":                       # {"mode": "wave"|"art"|""(=next)} and/or {"deck": n, "ticks": +-n}
-            if m.get("deck"):
-                self.e.jog_zoom(int(m["deck"]), int(m.get("ticks", 0)))
-            if "mode" in m:
-                self.e.jog_view(str(m.get("mode") or ""))
-            return {"mode": self.e.jog["mode"], "zoom": dict(self.e.jog["zoom"])}
+        if op == "jog":     # {"deck": n (0 = all), "ticks": +-n (zoom), "step": +-1 or "mode": "wave"|"art" (display)}
+            n = int(m.get("deck") or 0)
+            if n and m.get("ticks"):
+                self.e.jog_zoom(n, int(m["ticks"]))
+            if "mode" in m or "step" in m:
+                self.e.jog_view(n, int(m.get("step", 1)), str(m.get("mode") or ""))
+            if m.get("variant") in ("A", "B", "C", "D"):          # jog screen A/B tests (SYSTEM tab)
+                self.e.jog["variant"] = m["variant"]
+                self.e.say(f"Jog marker test {m['variant']}")
+            if m.get("grid") in ("beats", "dense", "none"):
+                self.e.jog["grid"] = m["grid"]
+                self.e.say(f"Jog beat grid: {m['grid'].upper()}")
+            self.e.version += 1
+            return {k: (dict(v) if isinstance(v, dict) else v) for k, v in self.e.jog.items()}
+        if op == "beatfx":                    # {"ev": ["fx_on"] | ["fx_select", 3] | ...} same events as the FLX-10
+            e.beatfx.event(tuple(m["ev"]))
+            return e.beatfx.state()
         if op == "automix_log":
             return list(e.automix.get("log") or [])
         if op == "mix_cancel":
@@ -87,7 +99,7 @@ class Server:
             b.refresh()
             return r
         if op == "browse_set":
-            b.set(**{k: m[k] for k in ("source", "q", "sort", "f_bpm", "f_key") if k in m})
+            b.set(**{k: m[k] for k in ("source", "q", "sort", "f_bpm", "f_key", "view") if k in m})
             return b.state()
         if op == "browse_move":
             b.move(int(m.get("delta", 1)))
@@ -131,10 +143,14 @@ class Server:
         elif kind == "back":                       # BACK = out of search/filters, back to the whole library
             b.set(q="", f_bpm=False, f_key=False, source="all")
             e.say("Browser: all tracks")
-        elif kind == "view":                       # VIEW = next jog screen mode (2026-12-08; browser sources are UI tabs)
-            e.jog_view()
+        elif kind == "view":                       # VIEW = next HDMI browser display mode (stock FLX-10 meaning)
+            e.say("Browser view: " + VIEW_NAMES[b.next_view()])
+        elif kind == "jogmode":                    # SHIFT + PAGE </> = that deck's jog screen display mode
+            e.jog_view(int(ev[1]), int(ev[2]))
         elif kind == "zoom":                       # SHIFT + jog turn = zoom that deck's jog waveform
             e.jog_zoom(int(ev[1]), int(ev[2]))
+        elif kind.startswith("fx_"):               # BEAT FX section (beatfx.py queues it off the event loop)
+            e.beatfx.event(ev)
         elif kind == "layer":
             side = ev[1]
             self.layer[side] = {1: 3, 3: 1, 2: 4, 4: 2}[self.layer[side]]

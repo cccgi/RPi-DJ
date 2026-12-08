@@ -514,6 +514,8 @@ class TrackList(QtWidgets.QWidget):
     def __init__(self, ui: Any, row_h: int = 40) -> None:
         super().__init__()
         self.ui, self.row_h = ui, row_h
+        self.wide = False                     # HDMI "WIDE LIST" view (VIEW button): extra columns
+        self.hdmi = row_h >= 50               # HDMI list: keep readable fonts in the COMPACT view
         self.items: List[Dict[str, Any]] = []
         self.start, self.cursor, self.count, self.rev = 0, 0, 0, -1
         self._pending = False
@@ -577,15 +579,20 @@ class TrackList(QtWidgets.QWidget):
         w = self.width()
         rh = self.row_h
         big = rh >= 50
+        mid = self.hdmi and not big           # HDMI COMPACT view
         p.fillRect(self.rect(), QtGui.QColor(BG))
-        f_title = QtGui.QFont(SANS, 15 if big else 10)
+        f_title = QtGui.QFont(SANS, 15 if big else 11 if mid else 10)
         f_title.setBold(True)
         f_sub = QtGui.QFont(SANS, 12 if big else 8)
-        f_mono = QtGui.QFont(MONO, 15 if big else 10)
+        f_mono = QtGui.QFont(MONO, 15 if big else 12 if mid else 10)
         f_mono.setBold(True)
-        right = 220 if big else 150
+        right = 220 if big else 190 if mid else 150
+        extra = 260 if self.wide else 0       # WIDE LIST: length + vocals columns before BPM/KEY/ENERGY
+        right += extra
         first = self.first()
+        right0 = right
         for r in range(self.rows()):
+            right = right0
             i = first + r
             j = i - self.start
             if i >= self.count or j < 0 or j >= len(self.items):
@@ -604,11 +611,20 @@ class TrackList(QtWidgets.QWidget):
             p.drawText(QtCore.QRectF(12, y + rh * 0.52, w - right - 12, rh * 0.42), Qt.AlignmentFlag.AlignVCenter,
                        p.fontMetrics().elidedText(t["artist"] or "", Qt.TextElideMode.ElideRight, w - right - 20))
             p.setFont(f_mono)
+            if extra:
+                p.setPen(QtGui.QColor(MUTED))
+                p.drawText(QtCore.QRectF(w - right + 6, y, 120, rh), Qt.AlignmentFlag.AlignVCenter,
+                           fmt_t(float(t.get("duration") or 0)))
+                if t.get("has_vocals"):
+                    p.setPen(QtGui.QColor(YELLOW))
+                    p.drawText(QtCore.QRectF(w - right + 130, y, 110, rh), Qt.AlignmentFlag.AlignVCenter, "VOX")
+            r2 = right - extra
             p.setPen(QtGui.QColor(TEXT))
-            p.drawText(QtCore.QRectF(w - right + 6, y, right * 0.38, rh), Qt.AlignmentFlag.AlignVCenter,
+            p.drawText(QtCore.QRectF(w - r2 + 6, y, r2 * 0.38, rh), Qt.AlignmentFlag.AlignVCenter,
                        f"{t['bpm']:.0f}")
             p.setPen(QtGui.QColor(BLUE))
-            p.drawText(QtCore.QRectF(w - right * 0.6, y, right * 0.3, rh), Qt.AlignmentFlag.AlignVCenter, t["key"])
+            p.drawText(QtCore.QRectF(w - r2 * 0.6, y, r2 * 0.3, rh), Qt.AlignmentFlag.AlignVCenter, t["key"])
+            right = r2
             if t.get("tags"):
                 p.setPen(QtGui.QColor(YELLOW))
                 p.drawText(QtCore.QRectF(w - right * 0.32, y, 14, rh), Qt.AlignmentFlag.AlignVCenter, "●")
@@ -908,9 +924,26 @@ class TouchWindow(QtWidgets.QWidget):
         self.prevstop = btn("STOP PREVIEW", lambda: self.core.req("mixer", self.result, cmd="preview", arg=None))
         row.addWidget(self.prevstop)
         group(2, 0, "TRACK PREVIEW", row)
-        note = label("Levels, EQ, Color FX, Beat FX and crossfader assign stay on the FLX-10 hardware.", 12, MUTED)
-        note.setWordWrap(True)
-        g.addWidget(note, 3, 0, 1, 2)
+        row = QtWidgets.QHBoxLayout()
+        self.fxline = label("", 13, TEXT)
+        self.fxline.setMinimumHeight(44)
+        row.addWidget(self.fxline)
+        group(2, 1, "BEAT FX · FLX-10 knobs", row)
+        # A/B tests on the real jog screens (jogd): Digital Marker byte set A-D, beat grid source
+        row = QtWidgets.QHBoxLayout()
+        self.varb: Dict[str, QtWidgets.QPushButton] = {}
+        for k in ("A", "B", "C", "D"):
+            b = btn(k, (lambda k=k: self.core.req("jog", self.result, variant=k)), h=40)
+            self.varb[k] = b
+            row.addWidget(b)
+        group(3, 0, "JOG MARKER TEST · watch the hands", row)
+        row = QtWidgets.QHBoxLayout()
+        self.gridb: Dict[str, QtWidgets.QPushButton] = {}
+        for k in ("beats", "dense", "none"):
+            b = btn(k.upper(), (lambda k=k: self.core.req("jog", self.result, grid=k)), h=40)
+            self.gridb[k] = b
+            row.addWidget(b)
+        group(3, 1, "JOG BEAT GRID", row)
         g.setRowStretch(4, 1)
         self._add("mixer", w)
 
@@ -1170,6 +1203,16 @@ class TouchWindow(QtWidgets.QWidget):
             self.recb.setText("■ STOP RECORDING" if mx["rec"] else "● START RECORDING")
             style_btn(self.recb, mx["rec"], RED)
             style_btn(self.prevstop, mx["preview"], GREEN)
+            fx = st.get("beatfx") or {}
+            if fx:
+                self.fxline.setText(f"{fx['fx']} · {fx['beat']} BEAT · {fx['ch']} · LEVEL {fx['level'] * 100:.0f}% · "
+                                    + ("ON" if fx["on"] else "OFF") + ("" if fx.get("ok", True) else " · NOT LOADED"))
+                self.fxline.setStyleSheet(f"color:{GREEN if fx['on'] else TEXT};")
+            jog = st.get("jog") or {}
+            for k, b in self.varb.items():
+                style_btn(b, jog.get("variant") == k, BLUE)
+            for k, b in self.gridb.items():
+                style_btn(b, jog.get("grid") == k, BLUE)
         if self.tab == "system":
             style_btn(self.lockall, all(d["lock"] for d in decks.values()), YELLOW)
             self.flxline.setText(("● DDJ-FLX10 connected · NO AUDIO (unlock pending/failed)" if no_audio
@@ -1231,6 +1274,7 @@ class HdmiBrowser(QtWidgets.QWidget):
         self.side = QtWidgets.QWidget()
         self.lay.addWidget(self.side, 40)
         self.portrait = False
+        self.view = "detail"                 # VIEW button (core browser.view): detail | list | compact
         core.state.connect(self.on_state)
 
     PORTRAIT_DETAIL_H = 560
@@ -1245,16 +1289,29 @@ class HdmiBrowser(QtWidgets.QWidget):
                 self.side.setFixedHeight(self.PORTRAIT_DETAIL_H)
             else:
                 self.lay.setDirection(QtWidgets.QBoxLayout.Direction.LeftToRight)
-                self.lay.setContentsMargins(24, 90, 24, 24)
+                self._margins()
                 self.side.setMinimumHeight(0)
                 self.side.setMaximumHeight(16777215)
         super().resizeEvent(e)
+
+    def _margins(self) -> None:
+        """Landscape: the footer sits under the side panel, or under the list when WIDE LIST hides the panel."""
+        if not self.portrait:
+            self.lay.setContentsMargins(24, 90, 24, 24 if self.view != "list" else 90)
 
     def on_state(self, st: Dict[str, Any]) -> None:
         self.st = st
         b = st.get("browser") or {}
         if not b:
             return
+        v = b.get("view") or "detail"
+        if v != self.view:
+            self.view = v
+            self.side.setVisible(v != "list")
+            self.list.wide = v == "list"
+            self.list.row_h = 40 if v == "compact" else 56
+            self.list.rev = -1                   # row count changed: re-fetch enough rows
+            self._margins()
         self.list.update_from(b)
         cur = b.get("current")
         cid = cur["id"] if cur else None
@@ -1287,6 +1344,8 @@ class HdmiBrowser(QtWidgets.QWidget):
         src = {"all": "ALL TRACKS", "history": "HISTORY", "tagged": "TAG LIST"}.get(b.get("source"), "")
         filt = " · ".join(x for x, on in (("BPM ±6%", b.get("f_bpm")), ("KEY MATCH", b.get("f_key"))) if on)
         head = f"BROWSER · {src} · {b.get('count', 0)} TRACKS · SORT {str(b.get('sort', '')).upper()}"
+        if self.view != "detail":
+            head += " · " + {"list": "WIDE LIST", "compact": "COMPACT"}.get(self.view, "")
         if b.get("q"):
             head += f" · SEARCH “{b['q']}”"
         if filt:
@@ -1297,7 +1356,7 @@ class HdmiBrowser(QtWidgets.QWidget):
         sx = self.side.geometry().x()
         sw = self.side.geometry().width()
         y = self.side.geometry().y()
-        t = self.detail
+        t = self.detail if self.side.isVisible() else {}
         if t:
             ft = QtGui.QFont(SANS, 22)
             ft.setBold(True)
@@ -1356,11 +1415,11 @@ class HdmiBrowser(QtWidgets.QWidget):
         lay = self.st.get("flx_layer") or {"L": 1, "R": 2}
         p.setFont(QtGui.QFont(SANS, 13))
         p.setPen(QtGui.QColor(MUTED))
-        fx, fw = (24, self.width() - 48) if self.portrait else (sx, sw)
+        fx, fw = (24, self.width() - 48) if self.portrait or not self.side.isVisible() else (sx, sw)
         p.drawText(QtCore.QRectF(fx, self.height() - 64, fw, 24), Qt.AlignmentFlag.AlignVCenter,
                    f"FLX-10 knob: turn = scroll · press LEFT → DECK {lay['L']} · press RIGHT → DECK {lay['R']}")
         p.drawText(QtCore.QRectF(fx, self.height() - 38, fw, 24), Qt.AlignmentFlag.AlignVCenter,
-                   "BACK = all tracks (clears search) · VIEW = jog screen mode · SHIFT + jog = jog zoom")
+                   "BACK = all tracks · VIEW = layout · SHIFT+PAGE = jog mode · SHIFT+jog = jog zoom")
         p.end()
 
 

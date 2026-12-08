@@ -232,5 +232,19 @@
       <Id>org.mixxx.effects.metronome</Id>
       <BackendType>BuiltIn</BackendType>
     </Effect>
+    <!-- Mixxx 2.6 built-ins: listed here so 2.6 does not PREPEND them to the visible list (that shifted every
+         loaded_effect index by 3 and broke index lookups by effects.xml order). -->
+    <Effect>
+      <Id>org.mixxx.effects.glitch</Id>
+      <BackendType>BuiltIn</BackendType>
+    </Effect>
+    <Effect>
+      <Id>org.mixxx.effects.pitchshift</Id>
+      <BackendType>BuiltIn</BackendType>
+    </Effect>
+    <Effect>
+      <Id>org.mixxx.effects.whitenoise</Id>
+      <BackendType>BuiltIn</BackendType>
+    </Effect>
   </HiddenEffects>
 </MixxxEffects>

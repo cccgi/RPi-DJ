@@ -46,6 +46,12 @@ DDJFLX10.USER_CONFIG = {
     // 2026-12-08: on again (MIDI path A). The "fuses the LCD" note was from the HID experiment, not plain MIDI.
     // Ch16 jog-display messages are de-duplicated in _outShort so playposition updates cost almost nothing.
     enableJogDisplay: true,
+    // Digital Marker (the jog-screen "hands", MIDI list p7: BF 10-13 / 30-33 = 0-359 degrees).
+    // "off": MIDI never sends it (default since 2026-12-08). The firmware already spins the hands from rpi-dj-jogd's
+    //        HID xx27 clock. The old "track" angle (playposition x 359) snapped them back on every update = the glitch.
+    // "platter": 33 1/3 rpm angle (1.8 s per turn) from the elapsed time, consistent with the firmware spin.
+    // "track": the old whole-track progress angle (kept for the A/B record only).
+    digitalMarker: "off",
     enableJogRingFlash: true,
     // Re-enabled: Mixxx → controller MIDI (LEDs/VU) now relay-paired
     enableMidiOut: true,
@@ -614,10 +620,15 @@ DDJFLX10.track_marker = function(value, group, control) {
     if (DDJFLX10.USER_CONFIG.debugJogDisplay) {
         DDJFLX10.debug('jog', 'track_marker: deck=' + deckNum + ' position=' + position + ' group=' + group);
     }
-    if (deckNum === null || isNaN(position)) {
+    const markerMode = DDJFLX10.USER_CONFIG.digitalMarker || "off";
+    if (deckNum === null || isNaN(position) || markerMode === "off") {
         return;
     }
-    const degrees = position * 359;
+    let degrees = position * 359;
+    if (markerMode === "platter") {
+        const elapsed = Math.max(0, position) * engine.getValue(group, 'duration');
+        degrees = ((elapsed / 1.8) % 1) * 359;
+    }
     DDJFLX10._sendDegreesCC(deckNum, DDJFLX10.JOG_DISPLAY.MARKER_MSB, DDJFLX10.JOG_DISPLAY.MARKER_LSB, degrees);
 };
 

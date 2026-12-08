@@ -1,0 +1,241 @@
+"""FLX-10 BEAT FX section -> Pro Club FX (own ARM64 LV2 build) in Mixxx effect unit 1, slot 1.
+
+Hardware (DDJ-FLX10 manual pp.54-57, 92-98; official MIDI list p.3; MIDI parsed by flxinput.py):
+  BEAT FX select knob (14 detents)  -> which effect is loaded (same 14 names as rekordbox: LOW CUT ECHO ... MOBIUS TRI)
+  BEAT FX CH select knob            -> where it applies: CH1-4 / MASTER (Mixxx unit routing); MIC = the FLX-10's own
+                                       on-board effect (manual p.93), nothing to do here; SAMPLER = Mixxx samplers
+  LEVEL/DEPTH knob                  -> the effect's LEVEL/DEPTH (Mixxx meta knob; Pro Club FX links meta -> level)
+  BEAT < / BEAT >                   -> beat length 1/16 ... 16 (the LV2 'beat' enumeration = button_parameter1)
+  SHIFT + BEAT <                    -> BPM AUTO: effect tempo = the routed deck's live BPM (default)
+  SHIFT + BEAT >                    -> TAP: not supported here yet -> stays AUTO (toast says so)
+  BEAT FX ON/OFF                    -> effect slot enabled (LED driven by the Mixxx mapping output 0x94 0x47)
+  SHIFT + ON/OFF                    -> release: switch off immediately
+
+Mixxx 2.6 facts (probed on the Pi 2026-12-08 with PC ECHO): knobs = bpm (parameter1, 0..1 = 0..300 BPM), level
+(parameter2, follows meta), knob1, knob2; LV2 enumeration/toggle ports become button parameters: button_parameter1 =
+beat index 0..9 (raw). loaded_effect = 1-based index in Mixxx's VISIBLE list = effects.xml order (2.6 prepends
+built-ins missing from both lists: keep effects.xml complete, see plugins/proclub_fx_arm64/mixxx/effects.xml).
+
+Audio never depends on this: if core dies the effect simply stays as it was; nothing here is in the audio path.
+"""
+from __future__ import annotations
+
+import json
+import queue
+import threading
+import time
+from pathlib import Path
+from typing import Any, Callable, Dict, List, Optional, Tuple
+
+UNIT = "[EffectRack1_EffectUnit1]"
+SLOT = "[EffectRack1_EffectUnit1_Effect1]"
+STATE_FILE = Path("/var/lib/rpi-dj/beatfx.json")
+
+# selector order on the hardware (notes 0x20..0x2D)
+FX = (("low_cut_echo", "LOW CUT ECHO"), ("echo", "ECHO"), ("mt_delay", "MT DELAY"), ("spiral", "SPIRAL"),
+      ("reverb", "REVERB"), ("trans", "TRANS"), ("enigma_jet", "ENIGMA JET"), ("flanger", "FLANGER"),
+      ("phaser", "PHASER"), ("stretch", "STRETCH"), ("slip_roll", "SLIP ROLL"), ("roll", "ROLL"),
+      ("mobius_saw", "MOBIUS SAW"), ("mobius_tri", "MOBIUS TRI"))
+BEATS = ("1/16", "1/8", "1/4", "1/2", "3/4", "1", "2", "4", "8", "16")    # LV2 'beat' scale points 0..9
+CH_NAMES = {"1": "CH 1", "2": "CH 2", "3": "CH 3", "4": "CH 4", "M": "MASTER", "MIC": "MIC", "SP": "SAMPLER"}
+DECK_GROUPS = ("[Channel1]", "[Channel2]", "[Channel3]", "[Channel4]")
+SAMPLERS = tuple(f"[Sampler{i}]" for i in range(1, 9))
+
+
+class BeatFx:
+    def __init__(self, link: Any, effect_index: Callable[[str], Optional[int]], say: Callable[[str], None],
+                 values: Dict[Tuple[str, str], float], on_air: Callable[[int], bool]) -> None:
+        self.link, self.effect_index, self.say, self.v, self.on_air = link, effect_index, say, values, on_air
+        self.fx, self.ch, self.beat, self.level, self.on = 1, "M", 5, 0.5, False     # ECHO, MASTER, 1 beat
+        self.loaded = -1                     # FX index currently loaded in the slot (-1 = unknown / after restart)
+        self.last_bpm = -1.0
+        self.ok = True                       # False = the effect could not be loaded (list mismatch, LV2 missing)
+        self._lock = threading.Lock()
+        try:
+            s = json.loads(STATE_FILE.read_text())
+            self.fx = int(s.get("fx", self.fx)) % len(FX)
+            self.ch = s.get("ch", self.ch) if s.get("ch") in CH_NAMES else self.ch
+            self.beat = max(0, min(len(BEATS) - 1, int(s.get("beat", self.beat))))
+        except (OSError, ValueError, TypeError):
+            pass
+        self._q: "queue.Queue[tuple]" = queue.Queue()
+        threading.Thread(target=self._bpm_loop, name="beatfx-bpm", daemon=True).start()
+        threading.Thread(target=self._worker, name="beatfx", daemon=True).start()
+
+    # ------------------------------------------------------------------ state
+    def state(self) -> Dict[str, Any]:
+        return {"fx": FX[self.fx][1], "ch": CH_NAMES[self.ch], "beat": BEATS[self.beat], "level": round(self.level, 2),
+                "on": self.on, "ok": self.ok}
+
+    def _save(self) -> None:
+        try:
+            tmp = STATE_FILE.with_suffix(".tmp")
+            tmp.write_text(json.dumps({"fx": self.fx, "ch": self.ch, "beat": self.beat}))
+            tmp.replace(STATE_FILE)
+        except OSError:
+            pass
+
+    def _label(self) -> str:
+        return f"BEAT FX {FX[self.fx][1]} · {BEATS[self.beat]} BEAT · {CH_NAMES[self.ch]}"
+
+    # ------------------------------------------------------------------ Mixxx side
+    def _ensure_loaded(self) -> bool:
+        if self.loaded == self.fx:
+            return True
+        urn = "urn:proclub:fx:" + FX[self.fx][0]
+        ix = self.effect_index(urn)
+        if not ix:
+            self.ok = False
+            self.say(f"BEAT FX: {FX[self.fx][1]} not in the Mixxx effect list")
+            return False
+        self.link.set([(SLOT, "enabled", 0.0), (SLOT, "loaded_effect", ix)])
+        time.sleep(0.4)                                  # Mixxx loads the effect + its preset asynchronously
+        r = self.link.get([(SLOT, "loaded_effect"), (SLOT, "num_button_parameters")], timeout=0.5)
+        if r.get((SLOT, "loaded_effect")) != ix or not r.get((SLOT, "num_button_parameters")):
+            self.ok = False
+            self.say(f"BEAT FX: could not load {FX[self.fx][1]} (effect list out of step: restart the engine)")
+            return False
+        self.ok, self.loaded, self.last_bpm = True, self.fx, -1.0
+        return True
+
+    def _route(self) -> None:
+        sets: List[Tuple[str, str, float]] = []
+        for i, g in enumerate(DECK_GROUPS, 1):
+            sets.append((UNIT, f"group_{g}_enable", 1.0 if self.ch == str(i) else 0.0))
+        sets.append((UNIT, "group_[Master]_enable", 1.0 if self.ch == "M" else 0.0))
+        for g in SAMPLERS:
+            sets.append((UNIT, f"group_{g}_enable", 1.0 if self.ch == "SP" else 0.0))
+        self.link.set(sets)
+
+    def apply(self) -> None:
+        """Push the whole Beat FX state to Mixxx (start-up, after a Mixxx restart, after an effect change)."""
+        with self._lock:
+            if not self._ensure_loaded():
+                return
+            self._route()
+            self.link.set([(UNIT, "enabled", 1.0), (UNIT, "mix", 1.0), (UNIT, "mix_mode", 0.0),
+                           (SLOT, "button_parameter1", float(self.beat)), (SLOT, "meta", self.level),
+                           (SLOT, "enabled", 1.0 if self.on else 0.0)])
+            self._push_bpm(force=True)
+
+    def reset_after_restart(self) -> None:
+        """Core start or Mixxx (re)start: Mixxx comes up with its own unit 1 contents -> push ours once it answers."""
+        self.loaded, self.on = -1, False
+
+        def later() -> None:
+            for _ in range(60):
+                time.sleep(3)
+                try:
+                    if self.link.ping(timeout=1.5):
+                        time.sleep(3)                    # let Mixxx finish its controller/effects start-up
+                        self.apply()
+                        return
+                except Exception:                        # noqa: BLE001
+                    pass
+        threading.Thread(target=later, name="beatfx-apply", daemon=True).start()
+
+    # ------------------------------------------------------------------ BPM follow (AUTO)
+    def _source_bpm(self) -> float:
+        if self.ch in ("1", "2", "3", "4"):
+            return self.v.get((f"[Channel{self.ch}]", "bpm"), 0.0)
+        # MASTER / SAMPLER: the sync leader, else the first on-air deck
+        for n in range(1, 5):
+            if self.v.get((f"[Channel{n}]", "sync_leader"), 0) > 0 and self.v.get((f"[Channel{n}]", "play"), 0) > 0:
+                return self.v.get((f"[Channel{n}]", "bpm"), 0.0)
+        for n in range(1, 5):
+            if self.on_air(n):
+                return self.v.get((f"[Channel{n}]", "bpm"), 0.0)
+        return 0.0
+
+    def _push_bpm(self, force: bool = False) -> None:
+        bpm = self._source_bpm()
+        if bpm <= 0 or bpm > 300:
+            bpm = 0.0                                    # 0 = the plugin's own auto BPM tracker
+        if force or abs(bpm - self.last_bpm) >= 0.05:
+            self.last_bpm = bpm
+            self.link.set([(SLOT, "parameter1", bpm / 300.0)])
+
+    def _bpm_loop(self) -> None:
+        tick = 0
+        while True:
+            time.sleep(0.5)
+            tick += 1
+            if self.loaded < 0:
+                continue
+            try:
+                self._push_bpm()
+                if tick % 2 == 0:
+                    # Mixxx re-enables a slot shortly after loading an effect into it (seen 2026-12-08: Echo left ON on
+                    # MASTER after start-up). The FLX-10 ON/OFF state is the truth: enforce it.
+                    want = 1.0 if self.on else 0.0
+                    got = self.link.get([(SLOT, "enabled")], timeout=0.3).get((SLOT, "enabled"))
+                    if got is not None and got != want:
+                        self.link.set([(SLOT, "enabled", want)])
+            except Exception:                            # noqa: BLE001 -- Mixxx away: retry next tick
+                pass
+
+    # ------------------------------------------------------------------ FLX-10 events
+    def event(self, ev: tuple) -> None:
+        """Called from the core event loop: queue it (loading an effect waits on Mixxx; never block the loop)."""
+        if ev[0] == "fx_level":                          # knob turns: only the latest value matters
+            self.level = float(ev[1])
+        self._q.put(ev)
+
+    def _worker(self) -> None:
+        while True:
+            ev = self._q.get()
+            if ev[0] == "fx_level" and not self._q.empty():
+                continue                                 # a newer knob value is queued
+            try:
+                self._handle(ev)
+            except Exception as e:                       # noqa: BLE001 -- a Mixxx hiccup must not kill the worker
+                print("beatfx:", ev, e, flush=True)
+
+    def _handle(self, ev: tuple) -> None:
+        kind = ev[0]
+        if kind == "fx_select":
+            i = int(ev[1]) % len(FX)
+            if i != self.fx:
+                self.fx = i
+                self._save()
+                self.apply()
+                self.say(self._label())
+        elif kind == "fx_ch":
+            if ev[1] != self.ch:
+                self.ch = ev[1]
+                self._save()
+                with self._lock:
+                    self._route()
+                    self._push_bpm(force=True)
+                self.say("BEAT FX → MIC: the FLX-10's own on-board effect" if self.ch == "MIC" else self._label())
+        elif kind == "fx_level":
+            self.level = float(ev[1])
+            self.link.set([(SLOT, "meta", self.level)])
+        elif kind == "fx_beat":
+            b = max(0, min(len(BEATS) - 1, self.beat + int(ev[1])))
+            if b != self.beat:
+                self.beat = b
+                self._save()
+                self.link.set([(SLOT, "button_parameter1", float(b))])
+            self.say(self._label())
+        elif kind == "fx_on":
+            if not self.on and not self._ensure_loaded():
+                return
+            self.on = not self.on
+            if self.on:
+                with self._lock:
+                    self._route()
+                    self.link.set([(UNIT, "enabled", 1.0), (UNIT, "mix", 1.0),
+                                   (SLOT, "button_parameter1", float(self.beat)), (SLOT, "meta", self.level)])
+                    self._push_bpm(force=True)
+            self.link.set([(SLOT, "enabled", 1.0 if self.on else 0.0)])
+            self.say(self._label() + (" · ON" if self.on else " · OFF"))
+        elif kind == "fx_release":
+            self.on = False
+            self.link.set([(SLOT, "enabled", 0.0)])
+            self.say("BEAT FX released")
+        elif kind == "fx_auto":
+            self._push_bpm(force=True)
+            self.say(f"BEAT FX tempo AUTO · {self.last_bpm:.1f} BPM" if self.last_bpm > 0 else "BEAT FX tempo AUTO")
+        elif kind == "fx_tap":
+            self.say("BEAT FX TAP is not supported yet · tempo stays AUTO (the deck's BPM)")
