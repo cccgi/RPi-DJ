@@ -1,0 +1,164 @@
+diff --git a/src/mixxxmainwindow.cpp b/src/mixxxmainwindow.cpp
+index 51b9314..df74821 100644
+--- a/src/mixxxmainwindow.cpp
++++ b/src/mixxxmainwindow.cpp
+@@ -3,9 +3,13 @@
+ #include <QCheckBox>
+ #include <QCloseEvent>
+ #include <QDebug>
++#include <QDir>
++#include <QFile>
+ #include <QFileDialog>
++#include <QFileSystemWatcher>
+ #include <QOpenGLContext>
+ #include <QUrl>
++#include <cstdlib>
+ 
+ #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
+ #include <QGLFormat>
+@@ -110,7 +114,8 @@ MixxxMainWindow::MixxxMainWindow(std::shared_ptr<mixxx::CoreServices> pCoreServi
+           m_inRebootMixxxView(false),
+           m_pDeveloperToolsDlg(nullptr),
+           m_pPrefDlg(nullptr),
+-          m_toolTipsCfg(mixxx::preferences::Tooltips::On) {
++          m_toolTipsCfg(mixxx::preferences::Tooltips::On),
++          m_pRpiDjSoundReloadWatcher(nullptr) {
+     DEBUG_ASSERT(pCoreServices);
+     // These depend on the settings
+ #ifdef __LINUX__
+@@ -367,6 +372,13 @@ void MixxxMainWindow::initialize() {
+         checkDirectRendering();
+     }
+ 
++    // RPI-DJ appliance: on the kiosk build, a missing/asleep FLX-10 must
++    // never block the main window behind a modal dialog. When set, skip
++    // every sound-error/no-output dialog below and continue silently;
++    // rpiDjReloadSoundDevices() retries setupDevices() later without a
++    // restart once the FLX-10 watchdog signals the device is back.
++    const bool rpiDjSilentSound = std::getenv("RPI_DJ_SILENT_SOUND") != nullptr;
++
+     // Sound hardware setup
+     // Try to open configured devices. If that fails, display dialogs
+     // that allow to either retry, reconfigure devices or exit.
+@@ -374,7 +386,11 @@ void MixxxMainWindow::initialize() {
+     do {
+         retryClicked = false;
+         SoundDeviceStatus result = m_pCoreServices->getSoundManager()->setupDevices();
+-        if (result == SoundDeviceStatus::ErrorDeviceCount ||
++        if (result != SoundDeviceStatus::Ok && rpiDjSilentSound) {
++            qWarning() << "RPI-DJ: sound device unavailable at startup ("
++                       << static_cast<int>(result)
++                       << "), continuing without blocking the UI";
++        } else if (result == SoundDeviceStatus::ErrorDeviceCount ||
+                 result == SoundDeviceStatus::ErrorExcessiveOutputChannel) {
+             if (soundDeviceBusyDlg(&retryClicked) != QDialog::Accepted) {
+                 exit(0);
+@@ -391,21 +407,44 @@ void MixxxMainWindow::initialize() {
+     // that says "mixxx will barely work with no outs".
+     // In case of persisting errors, the user has already received a message
+     // above. So we can just check the output count here.
+-    while (m_pCoreServices->getSoundManager()->getConfig().getOutputs().isEmpty()) {
+-        // Exit when we press the Exit button in the noSoundDlg dialog
+-        // only call it if result != OK
+-        bool continueClicked = false;
+-        if (noOutputDlg(&continueClicked) != QDialog::Accepted) {
+-            exit(0);
++    if (rpiDjSilentSound) {
++        if (m_pCoreServices->getSoundManager()->getConfig().getOutputs().isEmpty()) {
++            qWarning() << "RPI-DJ: no output devices configured; waiting"
++                          " silently for the FLX-10 to reconnect";
+         }
+-        if (continueClicked) {
+-            break;
++    } else {
++        while (m_pCoreServices->getSoundManager()->getConfig().getOutputs().isEmpty()) {
++            // Exit when we press the Exit button in the noSoundDlg dialog
++            // only call it if result != OK
++            bool continueClicked = false;
++            if (noOutputDlg(&continueClicked) != QDialog::Accepted) {
++                exit(0);
++            }
++            if (continueClicked) {
++                break;
++            }
+         }
+     }
+ 
++    if (rpiDjSilentSound) {
++        const QString triggerDir = QStringLiteral("/run/rpi-dj");
++        QDir().mkpath(triggerDir);
++        m_pRpiDjSoundReloadWatcher = new QFileSystemWatcher(this);
++        m_pRpiDjSoundReloadWatcher->addPath(triggerDir);
++        connect(m_pRpiDjSoundReloadWatcher,
++                &QFileSystemWatcher::directoryChanged,
++                this,
++                &MixxxMainWindow::rpiDjReloadSoundDevices);
++    }
++
+     // The user has either reconfigured devices or accepted no outputs,
+     // so it's now safe to write the new config to disk.
+-    m_pCoreServices->getSoundManager()->getConfig().writeToDisk();
++    // RPI-DJ appliance: never persist an empty config in silent mode (a sleeping FLX-10 at cold start would
++    // erase the working <SoundDevice> entry; found live 2026-10-01).
++    if (!rpiDjSilentSound ||
++            !m_pCoreServices->getSoundManager()->getConfig().getOutputs().isEmpty()) {
++        m_pCoreServices->getSoundManager()->getConfig().writeToDisk();
++    }
+ 
+     // this has to be after the OpenGL widgets are created or depending on a
+     // million different variables the first waveform may be horribly
+@@ -786,6 +825,23 @@ QDialog::DialogCode MixxxMainWindow::noOutputDlg(bool* continueClicked) {
+     }
+ }
+ 
++void MixxxMainWindow::rpiDjReloadSoundDevices() {
++    const QString triggerPath = QStringLiteral("/run/rpi-dj/sound-reload");
++    if (!QFile::exists(triggerPath)) {
++        return;
++    }
++    QFile::remove(triggerPath);
++    // setConfig() closes the currently open devices (including any
++    // "Network stream" fallback clock thread from a previous zero-device
++    // startup) before reopening them. Calling setupDevices() directly here
++    // instead crashes with "QThread: Destroyed while thread is still
++    // running" because the old SoundDeviceNetworkThread is never torn down.
++    auto pSoundManager = m_pCoreServices->getSoundManager();
++    SoundDeviceStatus result = pSoundManager->setConfig(pSoundManager->getConfig());
++    qWarning() << "RPI-DJ: sound device reload requested, setConfig() result ="
++               << static_cast<int>(result);
++}
++
+ void MixxxMainWindow::slotUpdateWindowTitle(TrackPointer pTrack) {
+     QString appTitle = VersionStore::applicationName();
+     QString filePath;
+diff --git a/src/mixxxmainwindow.h b/src/mixxxmainwindow.h
+index 4a26a43..de04ac9 100644
+--- a/src/mixxxmainwindow.h
++++ b/src/mixxxmainwindow.h
+@@ -15,6 +15,7 @@ class DlgPreferences;
+ class DlgKeywheel;
+ class GuiTick;
+ class LaunchImage;
++class QFileSystemWatcher;
+ class VisualsManager;
+ class WMainMenuBar;
+ struct LibraryScanResultSummary;
+@@ -124,6 +125,11 @@ class MixxxMainWindow : public QMainWindow {
+             SoundDeviceStatus status, bool* retryClicked);
+     QDialog::DialogCode noOutputDlg(bool* continueClicked);
+ 
++    /// RPI-DJ appliance: when RPI_DJ_SILENT_SOUND is set, silently reopen
++    /// sound devices when the FLX-10 watchdog touches the trigger file,
++    /// instead of showing any modal dialog for a missing output device.
++    void rpiDjReloadSoundDevices();
++
+     std::shared_ptr<mixxx::CoreServices> m_pCoreServices;
+ 
+     QWidget* m_pCentralWidget;
+@@ -162,4 +168,6 @@ class MixxxMainWindow : public QMainWindow {
+     mixxx::preferences::ScreenSaver m_inhibitScreensaver;
+ 
+     QSet<ControlObject*> m_skinCreatedControls;
++
++    QFileSystemWatcher* m_pRpiDjSoundReloadWatcher;
+ };

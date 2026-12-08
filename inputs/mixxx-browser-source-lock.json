@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "mixxx_version": "2.5.0",
+  "commit": "9d2f6f67d457389c4d3b9db11789939e6f809c5f",
+  "source_sha256": "a684fc7b9392e81906f4a1d456132fba6ae5375631eaf03ef73da1a8e44151d7",
+  "installed_binary_sha256": "93e835d1471fac0d985781f38e2e40889620d34601a2b2563227767ace60142f",
+  "source_paths": [
+    "src/coreservices.cpp",
+    "src/coreservices.h",
+    "src/library/library.cpp",
+    "src/library/library.h",
+    "src/library/librarycontrol.cpp",
+    "src/library/librarycontrol.h",
+    "src/library/sidebarmodel.cpp",
+    "src/library/sidebarmodel.h",
+    "src/library/trackcollectionmanager.cpp",
+    "src/library/trackcollectionmanager.h",
+    "src/mixxxmainwindow.cpp",
+    "src/mixxxmainwindow.h",
+    "src/skin/legacy/legacyskinparser.cpp",
+    "src/widget/wlibrary.cpp",
+    "src/widget/wlibrary.h",
+    "src/widget/wlibrarysidebar.cpp",
+    "src/widget/wlibrarysidebar.h",
+    "src/widget/wlibrarytableview.cpp",
+    "src/widget/wlibrarytableview.h",
+    "src/widget/wtracktableview.cpp",
+    "src/widget/wtracktableview.h"
+  ]
+}

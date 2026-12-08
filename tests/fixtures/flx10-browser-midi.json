@@ -1,0 +1,120 @@
+{
+  "device": "Pioneer DDJ-FLX10",
+  "description": "Hardware capture and contract mapping for 5 frozen browser controls",
+  "events": [
+    {
+      "control": "browse",
+      "direction": "down",
+      "status": 182,
+      "data1": 64,
+      "data2": 1,
+      "intent": "BROWSE_DOWN",
+      "command": {
+        "group": "[Library]",
+        "key": "MoveVertical",
+        "value": 1
+      }
+    },
+    {
+      "control": "browse",
+      "direction": "up",
+      "status": 182,
+      "data1": 64,
+      "data2": 127,
+      "intent": "BROWSE_UP",
+      "command": {
+        "group": "[Library]",
+        "key": "MoveVertical",
+        "value": -1
+      }
+    },
+    {
+      "control": "load_a",
+      "action": "press",
+      "status": 150,
+      "data1": 70,
+      "data2": 127,
+      "intent": "LOAD_A",
+      "command": {
+        "group": "[Channel1]",
+        "key": "LoadSelectedTrack",
+        "value": 1
+      }
+    },
+    {
+      "control": "load_a",
+      "action": "release",
+      "status": 150,
+      "data1": 70,
+      "data2": 0,
+      "intent": null,
+      "command": null
+    },
+    {
+      "control": "load_b",
+      "action": "press",
+      "status": 150,
+      "data1": 71,
+      "data2": 127,
+      "intent": "LOAD_B",
+      "command": {
+        "group": "[Channel2]",
+        "key": "LoadSelectedTrack",
+        "value": 1
+      }
+    },
+    {
+      "control": "load_b",
+      "action": "release",
+      "status": 150,
+      "data1": 71,
+      "data2": 0,
+      "intent": null,
+      "command": null
+    },
+    {
+      "control": "back",
+      "action": "press",
+      "status": 150,
+      "data1": 101,
+      "data2": 127,
+      "intent": "BACK",
+      "command": {
+        "group": "[Library]",
+        "key": "MoveFocusBackward",
+        "value": 1
+      }
+    },
+    {
+      "control": "back",
+      "action": "release",
+      "status": 150,
+      "data1": 101,
+      "data2": 0,
+      "intent": null,
+      "command": null
+    },
+    {
+      "control": "view",
+      "action": "press",
+      "status": 150,
+      "data1": 122,
+      "data2": 127,
+      "intent": "VIEW",
+      "command": {
+        "group": "[Library]",
+        "key": "MoveFocusForward",
+        "value": 1
+      }
+    },
+    {
+      "control": "view",
+      "action": "release",
+      "status": 150,
+      "data1": 122,
+      "data2": 0,
+      "intent": null,
+      "command": null
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<urn:proclub:fx:delay>
+    a lv2:Plugin ;
+    lv2:binary <proclub_fx.so> ;
+    rdfs:seeAlso <proclub_fx.ttl> .
+
+<urn:proclub:fx:echo>
+    a lv2:Plugin ;
+    lv2:binary <proclub_fx.so> ;
+    rdfs:seeAlso <proclub_fx.ttl> .
+
+<urn:proclub:fx:spiral>
+    a lv2:Plugin ;
+    lv2:binary <proclub_fx.so> ;
+    rdfs:seeAlso <proclub_fx.ttl> .
+
+<urn:proclub:fx:reverb>
+    a lv2:Plugin ;
+    lv2:binary <proclub_fx.so> ;
+    rdfs:seeAlso <proclub_fx.ttl> .
+
+<urn:proclub:fx:rev_delay>
+    a lv2:Plugin ;
+    lv2:binary <proclub_fx.so> ;
+    rdfs:seeAlso <proclub_fx.ttl> .
+
+<urn:proclub:fx:mt_delay>
+    a lv2:Plugin ;
+    lv2:binary <proclub_fx.so> ;
+    rdfs:seeAlso <proclub_fx.ttl> .
+
+<urn:proclub:fx:pitch_echo>
+    a lv2:Plugin ;
+    lv2:binary <proclub_fx.so> ;
+    rdfs:seeAlso <proclub_fx.ttl> .
+
+<urn:proclub:fx:up_echo>
+    a lv2:Plugin ;
+    lv2:binary <proclub_fx.so> ;
+    rdfs:seeAlso <proclub_fx.ttl> .
+
+<urn:proclub:fx:down_echo>
+    a lv2:Plugin ;
+    lv2:binary <proclub_fx.so> ;
+    rdfs:seeAlso <proclub_fx.ttl> .
+
+<urn:proclub:fx:trans>
+    a lv2:Plugin ;
+    lv2:binary <proclub_fx.so> ;
+    rdfs:seeAlso <proclub_fx.ttl> .
+
+<urn:proclub:fx:pan>
+    a lv2:Plugin ;
+    lv2:binary <proclub_fx.so> ;
+    rdfs:seeAlso <proclub_fx.ttl> .
+
+<urn:proclub:fx:filter>
+    a lv2:Plugin ;
+    lv2:binary <proclub_fx.so> ;
+    rdfs:seeAlso <proclub_fx.ttl> .
+
+<urn:proclub:fx:flanger>
+    a lv2:Plugin ;
+    lv2:binary <proclub_fx.so> ;
+    rdfs:seeAlso <proclub_fx.ttl> .
+
+<urn:proclub:fx:phaser>
+    a lv2:Plugin ;
+    lv2:binary <proclub_fx.so> ;
+    rdfs:seeAlso <proclub_fx.ttl> .
+
+<urn:proclub:fx:slip_roll>
+    a lv2:Plugin ;
+    lv2:binary <proclub_fx.so> ;
+    rdfs:seeAlso <proclub_fx.ttl> .
+
+<urn:proclub:fx:roll>
+    a lv2:Plugin ;
+    lv2:binary <proclub_fx.so> ;
+    rdfs:seeAlso <proclub_fx.ttl> .
+
+<urn:proclub:fx:rev_roll>
+    a lv2:Plugin ;
+    lv2:binary <proclub_fx.so> ;
+    rdfs:seeAlso <proclub_fx.ttl> .
+
+<urn:proclub:fx:robot>
+    a lv2:Plugin ;
+    lv2:binary <proclub_fx.so> ;
+    rdfs:seeAlso <proclub_fx.ttl> .
+
+<urn:proclub:fx:pitch>
+    a lv2:Plugin ;
+    lv2:binary <proclub_fx.so> ;
+    rdfs:seeAlso <proclub_fx.ttl> .
+
+<urn:proclub:fx:enigma_jet>
+    a lv2:Plugin ;
+    lv2:binary <proclub_fx.so> ;
+    rdfs:seeAlso <proclub_fx.ttl> .
+
+<urn:proclub:fx:mobius_saw>
+    a lv2:Plugin ;
+    lv2:binary <proclub_fx.so> ;
+    rdfs:seeAlso <proclub_fx.ttl> .
+
+<urn:proclub:fx:mobius_tri>
+    a lv2:Plugin ;
+    lv2:binary <proclub_fx.so> ;
+    rdfs:seeAlso <proclub_fx.ttl> .
+
+<urn:proclub:fx:low_cut_echo>
+    a lv2:Plugin ;
+    lv2:binary <proclub_fx.so> ;
+    rdfs:seeAlso <proclub_fx.ttl> .
+
+<urn:proclub:fx:ping_pong>
+    a lv2:Plugin ;
+    lv2:binary <proclub_fx.so> ;
+    rdfs:seeAlso <proclub_fx.ttl> .
+
+<urn:proclub:fx:helix>
+    a lv2:Plugin ;
+    lv2:binary <proclub_fx.so> ;
+    rdfs:seeAlso <proclub_fx.ttl> .
+
+<urn:proclub:fx:vinyl_brake>
+    a lv2:Plugin ;
+    lv2:binary <proclub_fx.so> ;
+    rdfs:seeAlso <proclub_fx.ttl> .
+
+<urn:proclub:fx:stretch>
+    a lv2:Plugin ;
+    lv2:binary <proclub_fx.so> ;
+    rdfs:seeAlso <proclub_fx.ttl> .
+
+<urn:proclub:fx:bpf_echo>
+    a lv2:Plugin ;
+    lv2:binary <proclub_fx.so> ;
+    rdfs:seeAlso <proclub_fx.ttl> .
+
+<urn:proclub:fx:noise>
+    a lv2:Plugin ;
+    lv2:binary <proclub_fx.so> ;
+    rdfs:seeAlso <proclub_fx.ttl> .
+
+<urn:proclub:fx:spiral_up>
+    a lv2:Plugin ;
+    lv2:binary <proclub_fx.so> ;
+    rdfs:seeAlso <proclub_fx.ttl> .
+
+<urn:proclub:fx:reverb_up>
+    a lv2:Plugin ;
+    lv2:binary <proclub_fx.so> ;
+    rdfs:seeAlso <proclub_fx.ttl> .
+
+<urn:proclub:fx:hpf_echo>
+    a lv2:Plugin ;
+    lv2:binary <proclub_fx.so> ;
+    rdfs:seeAlso <proclub_fx.ttl> .
+
+<urn:proclub:fx:lpf_echo>
+    a lv2:Plugin ;
+    lv2:binary <proclub_fx.so> ;
+    rdfs:seeAlso <proclub_fx.ttl> .
+
+<urn:proclub:fx:crush_echo>
+    a lv2:Plugin ;
+    lv2:binary <proclub_fx.so> ;
+    rdfs:seeAlso <proclub_fx.ttl> .
+
+<urn:proclub:fx:spiral_down>
+    a lv2:Plugin ;
+    lv2:binary <proclub_fx.so> ;
+    rdfs:seeAlso <proclub_fx.ttl> .
+
+<urn:proclub:fx:reverb_down>
+    a lv2:Plugin ;
+    lv2:binary <proclub_fx.so> ;
+    rdfs:seeAlso <proclub_fx.ttl> .
+

@@ -1,0 +1,152 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rpi-dj.local/schema/display-profiles-2.json",
+  "title": "RPi-DJ display profile assignment",
+  "description": "Output of tools/display_profile.py resolve_profile(): a validated main/browser/auxiliary output and transform assignment for one of the supported display profiles (single15_waveform7, dual15_waveform7, single15_only, Auto, no_large_display). This schema describes the resolver's output object only; it does not describe Sway get_outputs/get_inputs input JSON, and it does not authorize applying the assignment (that is ticket D3's job, tools/apply_display_profile.py). This schema version supersedes display-profiles-1.json's retired solo15/dual15/touch10_portrait15 taxonomy.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "desired": {
+      "$ref": "#/$defs/desired_profile_id",
+      "description": "The user's persisted profile preference, including the Auto meta-profile. Never erased by missing hardware."
+    },
+    "effective": {
+      "$ref": "#/$defs/effective_profile_id",
+      "description": "The concrete profile behavior actually resolved this session. Never 'Auto': Auto always resolves to dual15_waveform7, single15_waveform7, or no_large_display. May fall back from `desired` (e.g. dual15_waveform7 desired but single15_waveform7 effective when the second HDMI cable is absent)."
+    },
+    "main_output": {
+      "$ref": "#/$defs/output_name_or_null",
+      "description": "Sway connector name for the landscape 15-inch-class HDMI main output carrying full Mixxx, or null when no usable main output was found (effective: no_large_display)."
+    },
+    "browser_output": {
+      "$ref": "#/$defs/output_name_or_null",
+      "description": "Sway connector name for the second HDMI output carrying the same-process portrait Browser, or null when the effective profile has no separate Browser output. Never equal to main_output or auxiliary_output; the resolver guarantees this invariant and tests/test_display_profile.py verifies it, since JSON Schema alone cannot express a cross-property inequality without a non-standard $data extension."
+    },
+    "auxiliary_output": {
+      "$ref": "#/$defs/output_name_or_null",
+      "description": "Sway connector name for the DSI auxiliary waveform/transport/health-only output, or null when no DSI panel is assigned (no DSI present, effective is single15_only, or effective is no_large_display). Never equal to main_output or browser_output, and never a candidate for full Mixxx or a library table."
+    },
+    "main_transform": {
+      "$ref": "#/$defs/transform_or_null",
+      "description": "Sway output transform to apply to main_output, or null when main_output is null."
+    },
+    "browser_transform": {
+      "$ref": "#/$defs/transform_or_null",
+      "description": "Sway output transform to apply to browser_output, or null when browser_output is null."
+    },
+    "auxiliary_mode": {
+      "$ref": "#/$defs/auxiliary_mode_or_null",
+      "description": "Content mode for auxiliary_output. Always 'waveform' when auxiliary_output is set (never a library table, never full Mixxx); null when auxiliary_output is null."
+    },
+    "touch_identifier": {
+      "$ref": "#/$defs/touch_identifier_or_null",
+      "description": "Sway input identifier for the touch device that must be mapped to auxiliary_output, or null when there is no auxiliary_output or no touch input is present. Never associated with main_output or browser_output: both 15-inch panels are non-touch, and the DSI touch panel must never focus the Browser or full Mixxx."
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Human-readable status/fallback explanation. Always non-empty; never a stack trace."
+    },
+    "updated_at_ms": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Unix epoch milliseconds when this record was published by tools/apply_display_profile_cli.py (ticket D3b). Only present on the published runtime effective-state file (/run/rpi-dj/display-profile-state.json); resolve_profile()'s own return value from tools/display_profile.py does not set this field."
+    },
+    "applied": {
+      "type": "boolean",
+      "description": "Whether tools/apply_display_profile.py's apply_profile() actually succeeded against live Sway IPC for this assignment (true), or only resolved/attempted-and-rolled-back (false). Only present on the published runtime effective-state file; resolve_profile()'s own return value does not set this field."
+    }
+  },
+  "required": [
+    "desired",
+    "effective",
+    "main_output",
+    "browser_output",
+    "auxiliary_output",
+    "main_transform",
+    "browser_transform",
+    "auxiliary_mode",
+    "touch_identifier",
+    "reason"
+  ],
+  "allOf": [
+    {
+      "description": "main_transform is present exactly when main_output is present.",
+      "if": {
+        "properties": { "main_output": { "type": "null" } },
+        "required": ["main_output"]
+      },
+      "then": {
+        "properties": { "main_transform": { "type": "null" } }
+      }
+    },
+    {
+      "description": "browser_transform is present exactly when browser_output is present.",
+      "if": {
+        "properties": { "browser_output": { "type": "null" } },
+        "required": ["browser_output"]
+      },
+      "then": {
+        "properties": { "browser_transform": { "type": "null" } }
+      }
+    },
+    {
+      "description": "auxiliary_mode is present exactly when auxiliary_output is present.",
+      "if": {
+        "properties": { "auxiliary_output": { "type": "null" } },
+        "required": ["auxiliary_output"]
+      },
+      "then": {
+        "properties": { "auxiliary_mode": { "type": "null" } }
+      }
+    },
+    {
+      "description": "touch_identifier is null whenever auxiliary_output is null.",
+      "if": {
+        "properties": { "auxiliary_output": { "type": "null" } },
+        "required": ["auxiliary_output"]
+      },
+      "then": {
+        "properties": { "touch_identifier": { "type": "null" } }
+      }
+    },
+    {
+      "description": "effective is never the Auto meta-profile.",
+      "properties": {
+        "effective": { "not": { "const": "Auto" } }
+      }
+    }
+  ],
+  "$defs": {
+    "desired_profile_id": {
+      "enum": ["single15_waveform7", "dual15_waveform7", "single15_only", "Auto", "no_large_display"]
+    },
+    "effective_profile_id": {
+      "enum": ["single15_waveform7", "dual15_waveform7", "single15_only", "no_large_display"]
+    },
+    "output_name_or_null": {
+      "anyOf": [
+        { "type": "string", "minLength": 1 },
+        { "type": "null" }
+      ]
+    },
+    "transform_or_null": {
+      "anyOf": [
+        { "enum": ["normal", "90", "180", "270", "flipped", "flipped-90", "flipped-180", "flipped-270"] },
+        { "type": "null" }
+      ]
+    },
+    "auxiliary_mode_or_null": {
+      "anyOf": [
+        { "const": "waveform" },
+        { "type": "null" }
+      ]
+    },
+    "touch_identifier_or_null": {
+      "anyOf": [
+        { "type": "string", "minLength": 1 },
+        { "type": "null" }
+      ]
+    }
+  }
+}

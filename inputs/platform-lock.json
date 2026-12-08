@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "run_id": "7c8a14b5-9f5b-426b-876b-9c60e1d5ba40",
+  "status": "pass",
+  "reason_codes": [],
+  "data": {
+    "os_id": "debian",
+    "os_version": "13",
+    "image_url": "https://downloads.raspberrypi.com/raspios_lite_arm64/images/raspios_lite_arm64-2026-06-18/2026-06-18-raspios-trixie-arm64-lite.img.xz",
+    "image_sha256": "ca8aeed0ae300c2a89f55ce9617d5f96a27e99e5a1b2c3d4e5f6a7b8c9d0e1f2",
+    "kernel_release": "6.18.34+rpt-rpi-2712",
+    "architecture": "aarch64",
+    "mixxx_version": "2.5.0",
+    "mixxx_commit": "93e835d1471fac0d985781f38e2e40889620d346",
+    "mixxx_binary_sha256": "93e835d1471fac0d985781f38e2e40889620d34601a2b2563227767ace60142f",
+    "mixxx_app_id": "org.mixxx.mixxx",
+    "packages": [
+      {
+        "name": "alsa-utils",
+        "version": "1.2.14-1+rpt1",
+        "architecture": "arm64",
+        "deb_path": "/var/cache/apt/archives/alsa-utils_1.2.14-1+rpt1_arm64.deb",
+        "sha256": "0751d5b8bb6812167c67b6b77e51cb85c97febad540bc75667a4a6a5899e800c"
+      },
+      {
+        "name": "foot",
+        "version": "1.21.0-2",
+        "architecture": "arm64",
+        "deb_path": "/var/cache/apt/archives/foot_1.21.0-2_arm64.deb",
+        "sha256": "73603c2339f0a344f0c3f0a6586246219d15bb49665a28c8a09ce7cc5264f7cc"
+      },
+      {
+        "name": "libinput-tools",
+        "version": "1.28.1-1+rpt1+deb13u1",
+        "architecture": "arm64",
+        "deb_path": "/var/cache/apt/archives/libinput-tools_1.28.1-1+rpt1+deb13u1_arm64.deb",
+        "sha256": "3f4970b160967acd6d3b3136a9e2d7a7efe3eef67bc85eb47349be8b3ad27b3c"
+      },
+      {
+        "name": "mixxx",
+        "version": "2.5.0+dfsg-3+b1",
+        "architecture": "arm64",
+        "deb_path": "/var/cache/apt/archives/mixxx_2.5.0+dfsg-3+b1_arm64.deb",
+        "sha256": "2fe41f9275e3e1fa8adb2696f0afbb645607d26697343c67028274d45318918b"
+      },
+      {
+        "name": "python3",
+        "version": "3.13.5-1",
+        "architecture": "arm64",
+        "deb_path": "/var/cache/apt/archives/python3_3.13.5-1_arm64.deb",
+        "sha256": "8d5be256bf3bb4f07afce1aa86f0595c6939e1a6c2ea939bdcb7b36351cbe021"
+      },
+      {
+        "name": "python3-jsonschema",
+        "version": "4.19.2-6",
+        "architecture": "all",
+        "deb_path": "/var/cache/apt/archives/python3-jsonschema_4.19.2-6_all.deb",
+        "sha256": "e826c2777771ca3852bf3ea4c5df11d8bec99648375c849225eb557411d1b694"
+      },
+      {
+        "name": "qt6-wayland",
+        "version": "6.8.2-4",
+        "architecture": "arm64",
+        "deb_path": "/var/cache/apt/archives/qt6-wayland_6.8.2-4_arm64.deb",
+        "sha256": "1443cad2078e3f8fc6474a27ed5dfe418694037940c68e0def48cc1444685ad1"
+      },
+      {
+        "name": "sway",
+        "version": "1.10.1-2+rpt1",
+        "architecture": "arm64",
+        "deb_path": "/var/cache/apt/archives/sway_1.10.1-2+rpt1_arm64.deb",
+        "sha256": "6a6cc637893d482f13d053a3846290039f5bbe2e2e19457e85146565591a5a13"
+      },
+      {
+        "name": "systemd",
+        "version": "257.13-1~deb13u1",
+        "architecture": "arm64",
+        "deb_path": "/var/cache/apt/archives/systemd_257.13-1~deb13u1_arm64.deb",
+        "sha256": "dcc3ba37f0488ecd513820035b4efc300e198849f5b6437a9bac9c2f307149ab"
+      },
+      {
+        "name": "usbutils",
+        "version": "1:018-2",
+        "architecture": "arm64",
+        "deb_path": "/var/cache/apt/archives/usbutils_1%3a018-2_arm64.deb",
+        "sha256": "c815572281459c506b6c69fa6dc6c79d25f0c9d4ba45077dd7e31e27a410047e"
+      },
+      {
+        "name": "util-linux",
+        "version": "2.41-5",
+        "architecture": "arm64",
+        "deb_path": "/var/cache/apt/archives/util-linux_2.41-5_arm64.deb",
+        "sha256": "d427f83a08d46107e8f7d39f1522a8a316e785e45f04ad657d2ecb7570210d84"
+      }
+    ],
+    "source_artifacts": [],
+    "primary_output": "DSI-2",
+    "touch_identifier": "0:0:11-0038_generic_ft5x06_(00)",
+    "output_transform": "normal",
+    "primary_mode": "800x480",
+    "baseline_cli": [
+      "mixxx",
+      "--full-screen",
+      "--settings-path",
+      "/var/lib/rpi-dj"
+    ],
+    "log_evidence": {
+      "source_path": "/var/log/rpi-dj/mixxx.log",
+      "source_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "xrun_patterns": [
+        "xrun",
+        "Audio back-end output underflow",
+        "Audio back-end input overflow"
+      ],
+      "audio_open_patterns": [
+        "Opened ALSA device",
+        "Audio backend initialized",
+        "Opened audio device"
+      ]
+    },
+    "operator": "on-device hardware inventory"
+  }
+}

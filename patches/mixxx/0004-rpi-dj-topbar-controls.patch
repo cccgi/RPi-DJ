@@ -1,0 +1,828 @@
+diff -ruN '--exclude=build' '--exclude=.git' mixxx-2.5.0+dfsg/CMakeLists.txt u1-work/CMakeLists.txt
+--- mixxx-2.5.0+dfsg/CMakeLists.txt	2026-09-25 19:15:57.000000000 +0100
++++ u1-work/CMakeLists.txt	2026-10-01 22:30:40.597964094 +0100
+@@ -1304,6 +1304,12 @@
+   src/widget/wraterange.cpp
+   src/widget/wstarratingaction.cpp
+   src/widget/wrecordingduration.cpp
++  # RPI-DJ appliance top bar controls (ticket U1): rpidjdisplaystatusformat
++  # is the pure JSON->display-text logic (no QWidget dependency, see
++  # widget/rpidjdisplaystatusformat.h); wrpidjstatuslabel is the thin
++  # WLabel-derived widget wrapper that calls it (see widget/wrpidjstatuslabel.h).
++  src/widget/rpidjdisplaystatusformat.cpp
++  src/widget/wrpidjstatuslabel.cpp
+   src/widget/wscrollable.cpp
+   src/widget/wsearchlineedit.cpp
+   src/widget/wsearchrelatedtracksmenu.cpp
+diff -ruN '--exclude=build' '--exclude=.git' mixxx-2.5.0+dfsg/res/keyboard/en_US.kbd.cfg u1-work/res/keyboard/en_US.kbd.cfg
+--- mixxx-2.5.0+dfsg/res/keyboard/en_US.kbd.cfg	2024-12-24 01:32:09.000000000 +0000
++++ u1-work/res/keyboard/en_US.kbd.cfg	2026-10-01 22:30:41.589949316 +0100
+@@ -1,3 +1,13 @@
++[RpiDjDisplay]
++profile_single15_waveform7 Ctrl+F9
++profile_dual15_waveform7 Ctrl+F10
++profile_single15_only Ctrl+F11
++profile_auto Ctrl+F12
++
++[RpiDjPower]
++standby Ctrl+F1
++shutdown_hold Ctrl+F2
++
+ [AutoDJ]
+ shuffle_playlist Shift+F9
+ skip_next Shift+F10
+diff -ruN '--exclude=build' '--exclude=.git' mixxx-2.5.0+dfsg/res/skins/LateNight/toolbar.xml u1-work/res/skins/LateNight/toolbar.xml
+--- mixxx-2.5.0+dfsg/res/skins/LateNight/toolbar.xml	2024-12-24 01:32:09.000000000 +0000
++++ u1-work/res/skins/LateNight/toolbar.xml	2026-10-01 22:30:41.093956705 +0100
+@@ -118,6 +118,114 @@
+         </Connection>
+       </WidgetGroup><!-- GUI toggles with maximized library -->
+ 
++      <WidgetGroup>
++        <ObjectName>ToolbarSeparator</ObjectName>
++        <Size>12f,9min</Size>
++      </WidgetGroup>
++
++      <WidgetGroup><!-- RPI-DJ appliance top bar controls (ticket U1) -->
++        <ObjectName>ToolBarSection</ObjectName>
++        <SizePolicy>min,min</SizePolicy>
++        <Layout>horizontal</Layout>
++        <Children>
++
++          <!-- Display profile selector: the product contract's four
++               one-tap choices (plans/DISPLAY-PROFILES-DUAL-BROWSE-EXECUTION.md).
++               Each is a plain momentary PushButton (button_1state.xml,
++               already used elsewhere in this skin, e.g. RecButton above)
++               bound to a new [RpiDjDisplay] ControlObject the patched
++               MixxxMainWindow creates and handles; see mixxxmainwindow.cpp.
++               Sized 44f tall to meet the product contract's 44 logical px
++               touch-target minimum (the surrounding stock toolbar buttons
++               remain 20f -- redesigning the entire stock toolbar's touch
++               targets is out of this ticket's scope, only the new controls
++               this ticket adds are held to that minimum). Operable by
++               pointer, touch, or keyboard shortcut (see
++               res/keyboard/en_US.kbd.cfg in this same patch). -->
++          <Template src="skins:LateNight/controls/button_1state.xml">
++            <SetVariable name="TooltipId">rpidj_profile_single15_waveform7</SetVariable>
++            <SetVariable name="ObjectName">RpiDjProfileButton</SetVariable>
++            <SetVariable name="Size">96f,44f</SetVariable>
++            <SetVariable name="state_0_text">15+7 WAVE</SetVariable>
++            <SetVariable name="ConfigKey">[RpiDjDisplay],profile_single15_waveform7</SetVariable>
++          </Template>
++
++          <Template src="skins:LateNight/controls/button_1state.xml">
++            <SetVariable name="TooltipId">rpidj_profile_dual15_waveform7</SetVariable>
++            <SetVariable name="ObjectName">RpiDjProfileButton</SetVariable>
++            <SetVariable name="Size">104f,44f</SetVariable>
++            <SetVariable name="state_0_text">15+7 BROWSE</SetVariable>
++            <SetVariable name="ConfigKey">[RpiDjDisplay],profile_dual15_waveform7</SetVariable>
++          </Template>
++
++          <Template src="skins:LateNight/controls/button_1state.xml">
++            <SetVariable name="TooltipId">rpidj_profile_single15_only</SetVariable>
++            <SetVariable name="ObjectName">RpiDjProfileButton</SetVariable>
++            <SetVariable name="Size">72f,44f</SetVariable>
++            <SetVariable name="state_0_text">15 ONLY</SetVariable>
++            <SetVariable name="ConfigKey">[RpiDjDisplay],profile_single15_only</SetVariable>
++          </Template>
++
++          <Template src="skins:LateNight/controls/button_1state.xml">
++            <SetVariable name="TooltipId">rpidj_profile_auto</SetVariable>
++            <SetVariable name="ObjectName">RpiDjProfileButton</SetVariable>
++            <SetVariable name="Size">60f,44f</SetVariable>
++            <SetVariable name="state_0_text">AUTO</SetVariable>
++            <SetVariable name="ConfigKey">[RpiDjDisplay],profile_auto</SetVariable>
++          </Template>
++
++          <WidgetGroup>
++            <ObjectName>ToolbarSeparator</ObjectName>
++            <Size>8f,9min</Size>
++          </WidgetGroup>
++
++          <!-- Free-text live status: active profile, applied/fallback
++               state, and fallback reason, per the product contract's
++               "active profile, output identities, rotation, and fallback
++               reason remain visible beside the buttons". See
++               widget/wrpidjstatuslabel.h for why this is a new widget type
++               rather than a ControlObject-bound element. -->
++          <RpiDjStatusLabel>
++            <ObjectName>RpiDjStatusLabel</ObjectName>
++            <Size>280f,44f</Size>
++            <Alignment>left</Alignment>
++          </RpiDjStatusLabel>
++
++          <WidgetGroup>
++            <ObjectName>ToolbarSeparator</ObjectName>
++            <Size>8f,9min</Size>
++          </WidgetGroup>
++
++          <!-- Power icon / nonmodal Standby+Shutdown choice (product
++               contract: "Top-bar power icon opens a nonmodal choice:
++               Standby or Shut down"). Standby is a single tap. Shutdown
++               requires the "second deliberate gesture" (hold 2 seconds);
++               see mixxxmainwindow.h/.cpp's rpiDjPowerShutdownHoldChanged()
++               for exactly how that hold is timed and why it is not built
++               on Mixxx's existing LONGPRESSLATCHING primitive. -->
++          <Template src="skins:LateNight/controls/button_1state.xml">
++            <SetVariable name="TooltipId">rpidj_power_standby</SetVariable>
++            <SetVariable name="ObjectName">RpiDjPowerButton</SetVariable>
++            <SetVariable name="Size">80f,44f</SetVariable>
++            <SetVariable name="state_0_text">STANDBY</SetVariable>
++            <SetVariable name="ConfigKey">[RpiDjPower],standby</SetVariable>
++          </Template>
++
++          <Template src="skins:LateNight/controls/button_1state.xml">
++            <SetVariable name="TooltipId">rpidj_power_shutdown_hold</SetVariable>
++            <SetVariable name="ObjectName">RpiDjPowerButton</SetVariable>
++            <SetVariable name="Size">128f,44f</SetVariable>
++            <SetVariable name="state_0_text">HOLD 2s: SHUT DOWN</SetVariable>
++            <SetVariable name="ConfigKey">[RpiDjPower],shutdown_hold</SetVariable>
++          </Template>
++
++        </Children>
++        <Connection>
++          <ConfigKey>[RpiDjDisplay],topbar_controls_enabled</ConfigKey>
++          <BindProperty>visible</BindProperty>
++        </Connection>
++      </WidgetGroup><!-- /RPI-DJ appliance top bar controls (ticket U1) -->
++
+       <WidgetGroup><Size>me,min</Size></WidgetGroup>
+ 
+       <StatusLight>
+diff -ruN '--exclude=build' '--exclude=.git' mixxx-2.5.0+dfsg/src/mixxxmainwindow.cpp u1-work/src/mixxxmainwindow.cpp
+--- mixxx-2.5.0+dfsg/src/mixxxmainwindow.cpp	2026-10-01 19:25:50.330837686 +0100
++++ u1-work/src/mixxxmainwindow.cpp	2026-10-01 22:30:39.565979467 +0100
+@@ -10,7 +10,9 @@
+ #include <QFileSystemWatcher>
+ #include <QJsonDocument>
+ #include <QJsonObject>
++#include <QLocalSocket>
+ #include <QOpenGLContext>
++#include <QProcess>
+ #include <QSaveFile>
+ #include <QUrl>
+ #include <cstdlib>
+@@ -41,6 +43,7 @@
+ #include "broadcast/broadcastmanager.h"
+ #endif
+ #include "control/controlindicatortimer.h"
++#include "control/controlpushbutton.h"
+ #include "library/library.h"
+ #include "library/library_prefs.h"
+ #ifdef __ENGINEPRIME__
+@@ -113,7 +116,15 @@
+           m_pRpiDjSoundReloadWatcher(nullptr),
+           m_rpiDjBrowserBridgeEnabled(false),
+           m_rpiDjBrowserLastLoadPlay(false),
+-          m_rpiDjBrowserLastLoadAtMs(0) {
++          m_rpiDjBrowserLastLoadAtMs(0),
++          m_rpiDjTopbarControlsEnabled(false),
++          m_pRpiDjTopbarControlsVisible(nullptr),
++          m_pRpiDjProfileSingle15Waveform7(nullptr),
++          m_pRpiDjProfileDual15Waveform7(nullptr),
++          m_pRpiDjProfileSingle15Only(nullptr),
++          m_pRpiDjProfileAuto(nullptr),
++          m_pRpiDjPowerStandby(nullptr),
++          m_pRpiDjPowerShutdownHold(nullptr) {
+     DEBUG_ASSERT(pCoreServices);
+     // These depend on the settings
+ #ifdef __LINUX__
+@@ -233,6 +244,101 @@
+         rpiDjWriteBrowserBridgeState();
+     }
+ 
++    // RPI-DJ appliance top bar controls (ticket U1): create the new
++    // ControlObjects the patched LateNight skin's new top-bar buttons bind
++    // to by ConfigKey (see res/skins/LateNight/toolbar.xml and
++    // res/keyboard/en_US.kbd.cfg in this same patch for the skin/keyboard
++    // side of this binding). Gated behind RPI_DJ_TOPBAR_CONTROLS so stock/
++    // upstream behavior is unchanged, following the same pattern as
++    // RPI_DJ_SILENT_SOUND and RPI_DJ_BROWSER_BRIDGE above. Group names use
++    // the "RpiDj"-prefixed convention those two patches established, and are
++    // new, appliance-only groups -- never shared with any stock Mixxx
++    // ControlObject group.
++    m_rpiDjTopbarControlsEnabled = std::getenv("RPI_DJ_TOPBAR_CONTROLS") != nullptr;
++    if (m_rpiDjTopbarControlsEnabled) {
++        // Created with defaultValue 1.0 (visible) *before* loadConfiguredSkin()
++        // runs later in this same function, so the patched toolbar.xml's
++        // visibility Connection reads the real value from its first paint.
++        m_pRpiDjTopbarControlsVisible = new ControlObject(
++                ConfigKey("[RpiDjDisplay]", "topbar_controls_enabled"),
++                false,
++                false,
++                false,
++                1.0);
++
++        m_pRpiDjProfileSingle15Waveform7 = new ControlPushButton(
++                ConfigKey("[RpiDjDisplay]", "profile_single15_waveform7"));
++        m_pRpiDjProfileDual15Waveform7 = new ControlPushButton(
++                ConfigKey("[RpiDjDisplay]", "profile_dual15_waveform7"));
++        m_pRpiDjProfileSingle15Only = new ControlPushButton(
++                ConfigKey("[RpiDjDisplay]", "profile_single15_only"));
++        m_pRpiDjProfileAuto = new ControlPushButton(
++                ConfigKey("[RpiDjDisplay]", "profile_auto"));
++        m_pRpiDjPowerStandby = new ControlPushButton(
++                ConfigKey("[RpiDjPower]", "standby"));
++        m_pRpiDjPowerShutdownHold = new ControlPushButton(
++                ConfigKey("[RpiDjPower]", "shutdown_hold"));
++        // All six are plain momentary push buttons: default ButtonMode is
++        // already PUSH (see control/controlpushbutton.cpp), set explicitly
++        // here for clarity/documentation rather than relying on the default.
++        m_pRpiDjProfileSingle15Waveform7->setButtonMode(ControlPushButton::PUSH);
++        m_pRpiDjProfileDual15Waveform7->setButtonMode(ControlPushButton::PUSH);
++        m_pRpiDjProfileSingle15Only->setButtonMode(ControlPushButton::PUSH);
++        m_pRpiDjProfileAuto->setButtonMode(ControlPushButton::PUSH);
++        m_pRpiDjPowerStandby->setButtonMode(ControlPushButton::PUSH);
++        m_pRpiDjPowerShutdownHold->setButtonMode(ControlPushButton::PUSH);
++
++        // Profile buttons: trigger only on the press edge (value 1.0),
++        // ignore the release edge (value 0.0), so one click/tap/keypress
++        // applies the profile exactly once.
++        connect(m_pRpiDjProfileSingle15Waveform7,
++                &ControlObject::valueChanged,
++                this,
++                [this](double value) {
++                    if (value > 0.0) {
++                        rpiDjApplyDisplayProfile(QStringLiteral("single15_waveform7"));
++                    }
++                });
++        connect(m_pRpiDjProfileDual15Waveform7,
++                &ControlObject::valueChanged,
++                this,
++                [this](double value) {
++                    if (value > 0.0) {
++                        rpiDjApplyDisplayProfile(QStringLiteral("dual15_waveform7"));
++                    }
++                });
++        connect(m_pRpiDjProfileSingle15Only,
++                &ControlObject::valueChanged,
++                this,
++                [this](double value) {
++                    if (value > 0.0) {
++                        rpiDjApplyDisplayProfile(QStringLiteral("single15_only"));
++                    }
++                });
++        connect(m_pRpiDjProfileAuto,
++                &ControlObject::valueChanged,
++                this,
++                [this](double value) {
++                    if (value > 0.0) {
++                        // "Auto" is tools/display_profile.py's
++                        // PROFILE_AUTO constant, not an EFFECTIVE_PROFILES
++                        // value -- see that module's docstring. It is a
++                        // valid --desired value for
++                        // apply_display_profile_cli.py.
++                        rpiDjApplyDisplayProfile(QStringLiteral("Auto"));
++                    }
++                });
++
++        connect(m_pRpiDjPowerStandby,
++                &ControlObject::valueChanged,
++                this,
++                &MixxxMainWindow::rpiDjPowerStandbyChanged);
++        connect(m_pRpiDjPowerShutdownHold,
++                &ControlObject::valueChanged,
++                this,
++                &MixxxMainWindow::rpiDjPowerShutdownHoldChanged);
++    }
++
+     // Turn on fullscreen mode
+     // if we were told to start in fullscreen mode on the command-line
+     // or if the user chose to always start in fullscreen mode.
+@@ -557,6 +663,20 @@
+     qDeleteAll(m_skinCreatedControls);
+     m_skinCreatedControls.clear();
+ 
++    // RPI-DJ top bar controls (ticket U1): delete the ControlObjects created
++    // in initialize() above, if any. The central widget (and with it every
++    // skin PushButton bound to these ConfigKeys) has already been deleted
++    // above, so this is safe ordering, same as m_skinCreatedControls just
++    // above. delete on a null pointer is a no-op, so this is safe whether or
++    // not RPI_DJ_TOPBAR_CONTROLS was set.
++    delete m_pRpiDjTopbarControlsVisible;
++    delete m_pRpiDjProfileSingle15Waveform7;
++    delete m_pRpiDjProfileDual15Waveform7;
++    delete m_pRpiDjProfileSingle15Only;
++    delete m_pRpiDjProfileAuto;
++    delete m_pRpiDjPowerStandby;
++    delete m_pRpiDjPowerShutdownHold;
++
+     // TODO() Verify if this comment still applies:
+     // WMainMenuBar holds references to controls so we need to delete it
+     // before MixxxMainWindow is destroyed. QMainWindow calls deleteLater() in
+@@ -971,6 +1091,139 @@
+     }
+ }
+ 
++namespace {
++
++// RPI-DJ appliance top bar controls (ticket U1): the shutdown hold gesture's
++// required duration. Deliberately a local constant in this patch, not a
++// reuse/edit of Mixxx's own
++// ControlPushButtonBehavior::kLongPressLatchingTimeMillis (300ms, shared
++// with unrelated stock long-press behavior elsewhere in Mixxx) -- see the
++// rationale in mixxxmainwindow.h above rpiDjApplyDisplayProfile().
++constexpr qint64 kRpiDjShutdownHoldRequiredMs = 2000;
++
++// Deployed path of tools/apply_display_profile_cli.py (ticket D3b),
++// following this repository's existing convention of flattening tools/*.py
++// into /usr/local/libexec/rpi-dj/ for systemd-invoked scripts (see
++// rootfs/etc/systemd/system/rpi-dj-power-action.service and
++// rpi-dj-media-ingest.service). Packaging that script's own `from tools
++// import ...` relative imports so it runs correctly from that flattened
++// location is an installer/deployment concern (tracked separately, not yet
++// done as of this patch) -- this patch only needs a stable path to exec.
++const QString kRpiDjApplyDisplayProfileCli =
++        QStringLiteral("/usr/local/libexec/rpi-dj/apply_display_profile_cli.py");
++const QString kRpiDjPowerActionSocketPath =
++        QStringLiteral("/run/rpi-dj/power-action.sock");
++
++} // namespace
++
++void MixxxMainWindow::rpiDjApplyDisplayProfile(const QString& desiredProfile) {
++    // Fire-and-forget by design (see the docstring above this method's
++    // declaration in mixxxmainwindow.h): this must never block the GUI
++    // thread waiting for Sway IPC round trips. The CLI publishes its own
++    // result to /run/rpi-dj/display-profile-state.json, which
++    // WRpiDjStatusLabel (widget/wrpidjstatuslabel.cpp) reads back
++    // asynchronously via its own file watcher, independent of this call.
++    const QStringList args = {kRpiDjApplyDisplayProfileCli, QStringLiteral("--desired"), desiredProfile};
++    qInfo() << "RPI-DJ: applying display profile" << desiredProfile;
++    if (!QProcess::startDetached(QStringLiteral("/usr/bin/python3"), args)) {
++        qWarning() << "RPI-DJ: failed to start apply_display_profile_cli.py for profile"
++                   << desiredProfile;
++    }
++}
++
++void MixxxMainWindow::rpiDjSendPowerAction(const QString& action, bool confirmed) {
++    // tools/power_action.py's protocol (already deployed and live-verified,
++    // see docs/ORCHESTRATION-PROGRESS.md): connect as the 'dj' user (this
++    // process's own user) to its AF_UNIX socket, send one line of JSON, read
++    // back one line of JSON. QLocalSocket is Qt's cross-platform AF_UNIX
++    // wrapper; on Linux it is a real AF_UNIX stream socket. This is async:
++    // the GUI thread is never blocked on connect()/the server's response.
++    QJsonObject request;
++    request.insert(QStringLiteral("action"), action);
++    if (confirmed) {
++        request.insert(QStringLiteral("confirmed"), true);
++    }
++    const QByteArray line = QJsonDocument(request).toJson(QJsonDocument::Compact) + "\n";
++
++    QLocalSocket* pSocket = new QLocalSocket(this);
++    connect(pSocket,
++            &QLocalSocket::connected,
++            this,
++            [pSocket, line, action]() {
++                pSocket->write(line);
++            });
++    connect(pSocket,
++            &QLocalSocket::readyRead,
++            this,
++            [pSocket, action]() {
++                const QByteArray reply = pSocket->readLine();
++                QJsonParseError parseError;
++                const QJsonDocument doc = QJsonDocument::fromJson(reply, &parseError);
++                // Per the orchestrator's explicit instruction: a failure
++                // response must never be silently swallowed. qWarning() ends
++                // up in Mixxx's own log output, which is already monitored
++                // for this appliance (see docs/ORCHESTRATION-PROGRESS.md);
++                // this is intentionally simple rather than adding a second
++                // new UI surface for a case tools/power_action.py's own
++                // design expects to be rare (malformed/rejected requests).
++                if (parseError.error != QJsonParseError::NoError || !doc.isObject() ||
++                        doc.object().value(QStringLiteral("status")).toString() != QStringLiteral("ok")) {
++                    qWarning() << "RPI-DJ: power action" << action << "failed or returned an"
++                               << "unexpected response:" << reply;
++                } else {
++                    qInfo() << "RPI-DJ: power action" << action << "succeeded:" << reply;
++                }
++                pSocket->disconnectFromServer();
++            });
++    connect(pSocket,
++            &QLocalSocket::errorOccurred,
++            this,
++            [pSocket, action](QLocalSocket::LocalSocketError) {
++                qWarning() << "RPI-DJ: power action" << action
++                           << "could not reach power-action.sock:" << pSocket->errorString();
++                pSocket->deleteLater();
++            });
++    connect(pSocket,
++            &QLocalSocket::disconnected,
++            pSocket,
++            &QLocalSocket::deleteLater);
++
++    pSocket->connectToServer(kRpiDjPowerActionSocketPath);
++}
++
++void MixxxMainWindow::rpiDjPowerStandbyChanged(double value) {
++    // Standby never requires `confirmed` (see tools/power_action.py's
++    // build_action_plan(): only "shutdown" checks that field) and is a
++    // single-tap action, same as the profile buttons: trigger on the press
++    // edge only.
++    if (value > 0.0) {
++        rpiDjSendPowerAction(QStringLiteral("standby"), false);
++    }
++}
++
++void MixxxMainWindow::rpiDjPowerShutdownHoldChanged(double value) {
++    if (value > 0.0) {
++        // Press edge: arm the hold timer. QElapsedTimer::start() is cheap
++        // and safe to call repeatedly (e.g. a stray double-press).
++        m_rpiDjShutdownHoldTimer.start();
++        return;
++    }
++    // Release edge (value == 0.0). A release with no preceding press (timer
++    // never started) is ignored rather than treated as an instant shutdown.
++    if (!m_rpiDjShutdownHoldTimer.isValid()) {
++        return;
++    }
++    const qint64 heldMs = m_rpiDjShutdownHoldTimer.elapsed();
++    m_rpiDjShutdownHoldTimer.invalidate();
++    if (heldMs >= kRpiDjShutdownHoldRequiredMs) {
++        qInfo() << "RPI-DJ: shutdown confirmed after" << heldMs << "ms hold";
++        rpiDjSendPowerAction(QStringLiteral("shutdown"), true);
++    } else {
++        qInfo() << "RPI-DJ: shutdown hold released early after" << heldMs
++                << "ms (required" << kRpiDjShutdownHoldRequiredMs << "ms) -- ignored";
++    }
++}
++
+ void MixxxMainWindow::slotUpdateWindowTitle(TrackPointer pTrack) {
+     QString appTitle = VersionStore::applicationName();
+     QString filePath;
+diff -ruN '--exclude=build' '--exclude=.git' mixxx-2.5.0+dfsg/src/mixxxmainwindow.h u1-work/src/mixxxmainwindow.h
+--- mixxx-2.5.0+dfsg/src/mixxxmainwindow.h	2026-10-01 19:25:49.838845377 +0100
++++ u1-work/src/mixxxmainwindow.h	2026-10-01 22:30:38.997987928 +0100
+@@ -1,5 +1,6 @@
+ #pragma once
+ 
++#include <QElapsedTimer>
+ #include <QMainWindow>
+ #include <QString>
+ #include <memory>
+@@ -10,12 +11,14 @@
+ #include "util/parented_ptr.h"
+ 
+ class ControlObject;
++class ControlPushButton;
+ class DlgDeveloperTools;
+ class DlgPreferences;
+ class DlgKeywheel;
+ class GuiTick;
+ class LaunchImage;
+ class QFileSystemWatcher;
++class QLocalSocket;
+ class VisualsManager;
+ class WMainMenuBar;
+ 
+@@ -139,6 +142,44 @@
+     void rpiDjBrowserTrackLoaded(TrackPointer pTrack, const QString& group, bool play);
+     void rpiDjWriteBrowserBridgeState();
+ 
++    /// RPI-DJ appliance top bar controls (ticket U1): when
++    /// RPI_DJ_TOPBAR_CONTROLS is set, create a small set of new
++    /// ControlObjects under the [RpiDjDisplay] and [RpiDjPower] groups that
++    /// the LateNight skin's new top-bar buttons (see the patched
++    /// res/skins/LateNight/toolbar.xml) bind to by ConfigKey, exactly like
++    /// every other skin PushButton. Pressing a profile button fire-and-
++    /// forgets tools/apply_display_profile_cli.py (ticket D3b) via
++    /// QProcess::startDetached -- never blocking this (the GUI) thread on
++    /// it; the CLI publishes its own result to
++    /// /run/rpi-dj/display-profile-state.json, which WRpiDjStatusLabel reads
++    /// back asynchronously. Pressing the power buttons opens a real AF_UNIX
++    /// connection (via QLocalSocket) to the already-deployed, already-live
++    /// tools/power_action.py socket at /run/rpi-dj/power-action.sock.
++    ///
++    /// Shutdown's "second deliberate gesture" (hold 2 seconds), which
++    /// tools/power_action.py's own docstring explicitly declines to own, is
++    /// implemented here with a plain momentary PushButton (NumberStates=1,
++    /// default ButtonMode::PUSH -- see src/widget/wpushbutton.cpp's
++    /// mousePressEvent()/mouseReleaseEvent(), which already calls
++    /// setControlParameterLeftDown(1.0) on press and
++    /// setControlParameterLeftUp(0.0) on release for any such button,
++    /// mouse or keyboard) bound to [RpiDjPower],shutdown_hold, timed in
++    /// rpiDjPowerShutdownHoldChanged() with a QElapsedTimer. This
++    /// deliberately does NOT reuse Mixxx's existing
++    /// ControlPushButton::LONGPRESSLATCHING primitive: that mode's hold
++    /// duration (ControlPushButtonBehavior::kLongPressLatchingTimeMillis,
++    /// 300ms) is a shared `static const int` already used elsewhere in
++    /// Mixxx (e.g. hotcue-clear long-press) and changing it would alter
++    /// unrelated stock behavior; a fixed 300ms is also far short of the
++    /// product contract's explicit "hold 2 seconds". Building the timing in
++    /// this patch's own code, on top of the existing plain press(1.0)/
++    /// release(0.0) PUSH-button primitive, keeps the 2-second constant
++    /// entirely local to this appliance feature.
++    void rpiDjApplyDisplayProfile(const QString& desiredProfile);
++    void rpiDjPowerStandbyChanged(double value);
++    void rpiDjPowerShutdownHoldChanged(double value);
++    void rpiDjSendPowerAction(const QString& action, bool confirmed);
++
+     std::shared_ptr<mixxx::CoreServices> m_pCoreServices;
+ 
+     QWidget* m_pCentralWidget;
+@@ -182,4 +223,39 @@
+     TrackPointer m_rpiDjBrowserLastLoadedTrack;
+     bool m_rpiDjBrowserLastLoadPlay;
+     quint64 m_rpiDjBrowserLastLoadAtMs;
++
++    // RPI-DJ top bar controls (ticket U1) state. Only populated/used when
++    // RPI_DJ_TOPBAR_CONTROLS is set. The four profile ControlPushButtons are
++    // intentionally separate named members (not an array/map) to keep each
++    // ConfigKey->action binding readable and greppable at the call site in
++    // mixxxmainwindow.cpp; there are only four, so this does not warrant a
++    // generic table.
++    bool m_rpiDjTopbarControlsEnabled;
++    // Visibility sentinel the patched toolbar.xml's new WidgetGroup binds
++    // its <BindProperty>visible</BindProperty> connection to. When
++    // RPI_DJ_TOPBAR_CONTROLS is unset this ControlObject is never created;
++    // Mixxx's skin widget connections tolerate a missing ControlObject via
++    // ControlProxy(..., ControlFlag::NoAssertIfMissing) and read an
++    // auto-vivified default value of 0.0 ("false") from it, so the new
++    // top-bar section stays hidden and the stock/unset skin is visually
++    // unchanged -- exactly the same env-var-gated-unchanged-by-default
++    // guarantee RPI_DJ_SILENT_SOUND/RPI_DJ_BROWSER_BRIDGE already give for
++    // their own (headless) behavior, extended here to a visible skin
++    // element. Created with defaultValue 1.0 (visible) before
++    // loadConfiguredSkin() runs later in initialize(), so the skin's
++    // Connection sees the real value, not the auto-vivified default, from
++    // the very first frame.
++    ControlObject* m_pRpiDjTopbarControlsVisible;
++    ControlPushButton* m_pRpiDjProfileSingle15Waveform7;
++    ControlPushButton* m_pRpiDjProfileDual15Waveform7;
++    ControlPushButton* m_pRpiDjProfileSingle15Only;
++    ControlPushButton* m_pRpiDjProfileAuto;
++    ControlPushButton* m_pRpiDjPowerStandby;
++    ControlPushButton* m_pRpiDjPowerShutdownHold;
++    // Started on shutdown_hold's press edge (value 1.0), read back on its
++    // release edge (value 0.0) to decide whether the hold lasted long
++    // enough. QElapsedTimer::isValid() is false until the first start(),
++    // which is used below to ignore a spurious release with no matching
++    // press.
++    QElapsedTimer m_rpiDjShutdownHoldTimer;
+ };
+diff -ruN '--exclude=build' '--exclude=.git' mixxx-2.5.0+dfsg/src/skin/legacy/legacyskinparser.cpp u1-work/src/skin/legacy/legacyskinparser.cpp
+--- mixxx-2.5.0+dfsg/src/skin/legacy/legacyskinparser.cpp	2024-12-24 01:32:09.000000000 +0000
++++ u1-work/src/skin/legacy/legacyskinparser.cpp	2026-10-01 22:30:40.085971721 +0100
+@@ -63,6 +63,7 @@
+ #include "widget/wpushbutton.h"
+ #include "widget/wraterange.h"
+ #include "widget/wrecordingduration.h"
++#include "widget/wrpidjstatuslabel.h"
+ #include "widget/wscrollable.h"
+ #include "widget/wsearchlineedit.h"
+ #include "widget/wsingletoncontainer.h"
+@@ -609,6 +610,16 @@
+         result = wrapWidget(parseSpinny(node));
+     } else if (nodeName == "Time") {
+         result = wrapWidget(parseLabelWidget<WTime>(node));
++    } else if (nodeName == "RpiDjStatusLabel") {
++        // RPI-DJ appliance (ticket U1): free-text display-profile status
++        // label. See widget/wrpidjstatuslabel.h for why this needed a new
++        // widget class/skin node rather than a ControlObject-bound
++        // <PushButton>/<Label> -- the legacy skin XML format can only bind
++        // a label's *visibility*/highlight to a numeric ControlObject, never
++        // its text, so the "fallback reason remains visible" product
++        // requirement (plans/DISPLAY-PROFILES-DUAL-BROWSE-EXECUTION.md)
++        // cannot be expressed any other way in this skin system.
++        result = wrapWidget(parseLabelWidget<WRpiDjStatusLabel>(node));
+     } else if (nodeName == "RecordingDuration") {
+         result = wrapWidget(parseRecordingDuration(node));
+     } else if (nodeName == "Splitter") {
+diff -ruN '--exclude=build' '--exclude=.git' mixxx-2.5.0+dfsg/src/widget/rpidjdisplaystatusformat.cpp u1-work/src/widget/rpidjdisplaystatusformat.cpp
+--- mixxx-2.5.0+dfsg/src/widget/rpidjdisplaystatusformat.cpp	1970-01-01 01:00:00.000000000 +0100
++++ u1-work/src/widget/rpidjdisplaystatusformat.cpp	2026-10-01 22:30:42.545935075 +0100
+@@ -0,0 +1,70 @@
++#include "widget/rpidjdisplaystatusformat.h"
++
++#include <QJsonDocument>
++#include <QJsonObject>
++#include <QJsonParseError>
++#include <QJsonValue>
++
++namespace rpidj {
++
++namespace {
++
++QString stringField(const QJsonObject& obj, const char* key) {
++    const QJsonValue v = obj.value(QLatin1String(key));
++    return v.isString() ? v.toString() : QString();
++}
++
++} // namespace
++
++QString formatDisplayProfileStatus(
++        const QByteArray& jsonBytes,
++        bool fileExists,
++        qint64 nowMs,
++        qint64 staleThresholdMs) {
++    if (!fileExists || jsonBytes.isEmpty()) {
++        return QStringLiteral("Display: status unavailable (not yet published)");
++    }
++
++    QJsonParseError parseError;
++    const QJsonDocument doc = QJsonDocument::fromJson(jsonBytes, &parseError);
++    if (parseError.error != QJsonParseError::NoError || !doc.isObject()) {
++        return QStringLiteral("Display: status unavailable (malformed state file)");
++    }
++    const QJsonObject obj = doc.object();
++
++    const QJsonValue updatedAtVal = obj.value(QLatin1String("updated_at_ms"));
++    bool stale = false;
++    if (updatedAtVal.isDouble()) {
++        const qint64 updatedAtMs = static_cast<qint64>(updatedAtVal.toDouble());
++        if (nowMs > updatedAtMs && (nowMs - updatedAtMs) > staleThresholdMs) {
++            stale = true;
++        }
++    } else {
++        // No parseable timestamp at all is itself a reason not to trust the
++        // content -- never silently treat an untimestamped record as fresh.
++        stale = true;
++    }
++
++    const QString effective = stringField(obj, "effective");
++    const QString reason = stringField(obj, "reason");
++    const bool applied = obj.value(QLatin1String("applied")).toBool(false);
++
++    QString text;
++    if (effective.isEmpty()) {
++        text = QStringLiteral("Display: status unavailable (no effective profile reported)");
++    } else {
++        text = QStringLiteral("Display: %1").arg(effective);
++        if (!applied) {
++            text += QStringLiteral(" (not applied)");
++        }
++        if (!reason.isEmpty()) {
++            text += QStringLiteral(" - %1").arg(reason);
++        }
++    }
++    if (stale) {
++        text += QStringLiteral(" [STALE]");
++    }
++    return text;
++}
++
++} // namespace rpidj
+diff -ruN '--exclude=build' '--exclude=.git' mixxx-2.5.0+dfsg/src/widget/rpidjdisplaystatusformat.h u1-work/src/widget/rpidjdisplaystatusformat.h
+--- mixxx-2.5.0+dfsg/src/widget/rpidjdisplaystatusformat.h	1970-01-01 01:00:00.000000000 +0100
++++ u1-work/src/widget/rpidjdisplaystatusformat.h	2026-10-01 22:30:42.065942225 +0100
+@@ -0,0 +1,33 @@
++#pragma once
++
++#include <QByteArray>
++#include <QString>
++
++// RPI-DJ appliance (ticket U1): pure JSON -> display-text conversion for the
++// live display-profile status shown in the Mixxx top bar. Deliberately has
++// no QWidget/QApplication dependency so it can be exercised by a standalone
++// unit test against fixture JSON bytes alone (see
++// tests/test_display_ui_contract.py and the fixtures it drives a small
++// scratch C++ test program with), independent of the legacy skin parser.
++//
++// Reads the shape tools/apply_display_profile_cli.py publishes to
++// /run/rpi-dj/display-profile-state.json (see that file's docstring and
++// spec/display-profiles.schema.json): {desired, effective, main_output,
++// browser_output, auxiliary_output, main_transform, browser_transform,
++// auxiliary_mode, touch_identifier, reason, updated_at_ms, applied}.
++//
++// Never fabricates a value: a missing file, malformed JSON, or a state that
++// has gone stale (no update within staleThresholdMs) all produce an
++// explicit, honest "status unavailable"/"[STALE]" indication rather than
++// silently showing old data as if it were current. The only widget that
++// calls this is widget/wrpidjstatuslabel.h/.cpp, which does nothing but
++// read the file and hand its bytes here.
++namespace rpidj {
++
++QString formatDisplayProfileStatus(
++        const QByteArray& jsonBytes,
++        bool fileExists,
++        qint64 nowMs,
++        qint64 staleThresholdMs = 15000);
++
++} // namespace rpidj
+diff -ruN '--exclude=build' '--exclude=.git' mixxx-2.5.0+dfsg/src/widget/wrpidjstatuslabel.cpp u1-work/src/widget/wrpidjstatuslabel.cpp
+--- mixxx-2.5.0+dfsg/src/widget/wrpidjstatuslabel.cpp	1970-01-01 01:00:00.000000000 +0100
++++ u1-work/src/widget/wrpidjstatuslabel.cpp	2026-10-01 22:30:43.517920595 +0100
+@@ -0,0 +1,67 @@
++#include "widget/wrpidjstatuslabel.h"
++
++#include <QDateTime>
++#include <QDir>
++#include <QFile>
++#include <QFileInfo>
++
++#include "moc_wrpidjstatuslabel.cpp"
++#include "skin/legacy/skincontext.h"
++#include "widget/rpidjdisplaystatusformat.h"
++
++namespace {
++constexpr int kRpiDjStatusPollIntervalMs = 2000;
++const QString kRpiDjDisplayStateDir = QStringLiteral("/run/rpi-dj");
++const QString kRpiDjDisplayStatePath = QStringLiteral("/run/rpi-dj/display-profile-state.json");
++} // namespace
++
++WRpiDjStatusLabel::WRpiDjStatusLabel(QWidget* pParent)
++        : WLabel(pParent),
++          m_pWatcher(nullptr),
++          m_pPollTimer(nullptr),
++          m_statePath(kRpiDjDisplayStatePath) {
++}
++
++WRpiDjStatusLabel::~WRpiDjStatusLabel() {
++}
++
++void WRpiDjStatusLabel::setup(const QDomNode& node, const SkinContext& context) {
++    WLabel::setup(node, context);
++
++    // mkpath() first: on a fresh boot before any RPI-DJ tool has ever run,
++    // /run/rpi-dj may not exist yet. QFileSystemWatcher::addPath() silently
++    // no-ops on a path that does not exist, so without this the widget would
++    // simply never update once the directory later appears. Creating it here
++    // is harmless (tools.contracts already creates it with the same mode
++    // whenever a writer runs) and guarantees the watch is always live.
++    QDir().mkpath(kRpiDjDisplayStateDir);
++    m_pWatcher = new QFileSystemWatcher(this);
++    m_pWatcher->addPath(kRpiDjDisplayStateDir);
++    connect(m_pWatcher,
++            &QFileSystemWatcher::directoryChanged,
++            this,
++            &WRpiDjStatusLabel::refreshStatus);
++
++    m_pPollTimer = new QTimer(this);
++    connect(m_pPollTimer, &QTimer::timeout, this, &WRpiDjStatusLabel::refreshStatus);
++    m_pPollTimer->start(kRpiDjStatusPollIntervalMs);
++
++    refreshStatus();
++}
++
++void WRpiDjStatusLabel::refreshStatus() {
++    const QFileInfo info(m_statePath);
++    const bool exists = info.exists() && info.isFile();
++    QByteArray bytes;
++    if (exists) {
++        QFile f(m_statePath);
++        if (f.open(QIODevice::ReadOnly)) {
++            bytes = f.readAll();
++        }
++    }
++    const qint64 nowMs = QDateTime::currentMSecsSinceEpoch();
++    const QString newText = rpidj::formatDisplayProfileStatus(bytes, exists && !bytes.isEmpty(), nowMs);
++    if (newText != text()) {
++        setText(newText);
++    }
++}
+diff -ruN '--exclude=build' '--exclude=.git' mixxx-2.5.0+dfsg/src/widget/wrpidjstatuslabel.h u1-work/src/widget/wrpidjstatuslabel.h
+--- mixxx-2.5.0+dfsg/src/widget/wrpidjstatuslabel.h	1970-01-01 01:00:00.000000000 +0100
++++ u1-work/src/widget/wrpidjstatuslabel.h	2026-10-01 22:30:43.037927746 +0100
+@@ -0,0 +1,52 @@
++// WRpiDjStatusLabel shows the live RPI-DJ appliance display-profile status
++// (effective profile, applied/fallback state, and fallback reason) in the
++// Mixxx top bar. In skins it is represented by a <RpiDjStatusLabel> node.
++//
++// Ticket U1 (plans/DISPLAY-PROFILES-DUAL-BROWSE-EXECUTION.md): the product
++// contract requires "the active profile, output identities, rotation, and
++// fallback reason remain visible beside the buttons" as free text, which the
++// legacy skin XML format cannot express as a binding to a numeric
++// ControlObject (see docs/ORCHESTRATION-PROGRESS.md's U1 prep
++// investigation). This widget is the resolution: it reads
++// /run/rpi-dj/display-profile-state.json -- written by
++// tools/apply_display_profile_cli.py (ticket D3b) -- and renders it as text.
++// It never blocks Mixxx startup if the file does not exist yet (a normal
++// state before any profile has been applied this session) and never crashes
++// on a malformed/partial/stale file; see widget/rpidjdisplaystatusformat.h
++// for the actual parsing/formatting logic, kept pure and independently
++// unit-testable without this widget or QApplication.
++#pragma once
++
++#include <QFileSystemWatcher>
++#include <QTimer>
++
++#include "widget/wlabel.h"
++
++class QDomNode;
++class SkinContext;
++
++class WRpiDjStatusLabel : public WLabel {
++    Q_OBJECT
++  public:
++    explicit WRpiDjStatusLabel(QWidget* pParent = nullptr);
++    ~WRpiDjStatusLabel() override;
++
++    void setup(const QDomNode& node, const SkinContext& context) override;
++
++  private slots:
++    void refreshStatus();
++
++  private:
++    QFileSystemWatcher* m_pWatcher;
++    // Fallback poll timer: a directory-level QFileSystemWatcher can in
++    // principle miss an event (a documented Qt limitation on some
++    // platforms/filesystems). This guarantees the label is never more than a
++    // couple of seconds stale even if a watch event is dropped. Mirrors the
++    // existing RPI_DJ_SILENT_SOUND directory-watch idiom in
++    // mixxxmainwindow.cpp, which also watches the *containing directory*
++    // rather than the file itself so an atomic replace (temp file + rename,
++    // exactly how tools.contracts.write_json_atomic writes this file) is
++    // always observed even though the watched inode is replaced wholesale.
++    QTimer* m_pPollTimer;
++    QString m_statePath;
++};

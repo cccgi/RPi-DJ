@@ -1,0 +1,9 @@
+[Unit]
+Description=RPi-DJ Media Ingestion Watcher
+After=local-fs.target
+
+[Path]
+PathChanged=/srv/rpi-dj-music/.incoming
+
+[Install]
+WantedBy=multi-user.target

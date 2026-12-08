@@ -1,0 +1,266 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rpi-dj.local/schema/browser-smb-contract-1.json",
+  "title": "RPi-DJ Browser and SMB contract",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "music_root": {
+      "const": "/srv/rpi-dj-music"
+    },
+    "incoming_dir": {
+      "const": "/srv/rpi-dj-music/.incoming"
+    },
+    "internal_dir": {
+      "const": "/srv/rpi-dj-music/Internal"
+    },
+    "usb_dir": {
+      "const": "/srv/rpi-dj-music/USB"
+    },
+    "share_name": {
+      "const": "RPi-DJ Music"
+    },
+    "ingest_stable_seconds": {
+      "const": 5
+    },
+    "browser_visibility_seconds": {
+      "const": 10
+    },
+    "midi_bindings": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "browse": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "const": 182
+            },
+            "data1": {
+              "const": 64
+            }
+          },
+          "required": [
+            "status",
+            "data1"
+          ]
+        },
+        "load_a": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "const": 150
+            },
+            "data1": {
+              "const": 70
+            }
+          },
+          "required": [
+            "status",
+            "data1"
+          ]
+        },
+        "load_b": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "const": 150
+            },
+            "data1": {
+              "const": 71
+            }
+          },
+          "required": [
+            "status",
+            "data1"
+          ]
+        },
+        "back": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "const": 150
+            },
+            "data1": {
+              "const": 101
+            }
+          },
+          "required": [
+            "status",
+            "data1"
+          ]
+        },
+        "view": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "status": {
+              "const": 150
+            },
+            "data1": {
+              "const": 122
+            }
+          },
+          "required": [
+            "status",
+            "data1"
+          ]
+        }
+      },
+      "required": [
+        "browse",
+        "load_a",
+        "load_b",
+        "back",
+        "view"
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "music_root",
+    "incoming_dir",
+    "internal_dir",
+    "usb_dir",
+    "share_name",
+    "ingest_stable_seconds",
+    "browser_visibility_seconds",
+    "midi_bindings"
+  ],
+  "$defs": {
+    "safe_music_path": {
+      "type": "string",
+      "pattern": "^/srv/rpi-dj-music(?:$|/(?!.*(?:\\.\\.|[\\x00-\\x1f\\x7f]))[^\\x00-\\x1f\\x7f]*$)"
+    },
+    "SafeMusicPath": {
+      "$ref": "#/$defs/safe_music_path"
+    },
+    "BrowserState": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "focus": {
+          "enum": [
+            "tree",
+            "tracks"
+          ]
+        },
+        "active_node_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "selected_track_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ancestry": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "search_query": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "focus",
+        "active_node_id",
+        "selected_track_id",
+        "ancestry",
+        "search_query"
+      ]
+    },
+    "IngestResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "accepted",
+            "ignored",
+            "deferred",
+            "failed"
+          ]
+        },
+        "source_path": {
+          "$ref": "#/$defs/safe_music_path"
+        },
+        "destination_path": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/safe_music_path"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason_code": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "status",
+        "source_path",
+        "destination_path",
+        "reason_code"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "accepted"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "reason_code": {
+                "anyOf": [
+                  {
+                    "const": ""
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "reason_code": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<MixxxControllerPreset mixxxVersion="2.5.0" schemaVersion="1">
+    <info>
+        <name>RPi-DJ Bridge</name>
+        <author>RPi-DJ</author>
+        <description>Patch-free engine bridge: rpi-dj-core sends control commands as SysEx text over a virtual MIDI port (snd-virmidi); the script applies them with engine.setValue and answers reads. Never mapped to real hardware.</description>
+    </info>
+    <controller id="RPiDJBridge">
+        <scriptfiles>
+            <file filename="RPi-DJ-Bridge.js" functionprefix="RPiDJBridge"/>
+        </scriptfiles>
+        <controls>
+            <!-- Mixxx 2.5 passes SysEx to the script ONLY through an input mapping on status 0xF0 with
+                 script-binding (MidiController::receive -> processInputMapping -> handleIncomingData ->
+                 RPiDJBridge.incomingData). An empty <controls/> silently drops every SysEx. -->
+            <control>
+                <group>[Master]</group>
+                <key>RPiDJBridge.incomingData</key>
+                <description>RPi-DJ Bridge SysEx commands</description>
+                <status>0xF0</status>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+        </controls>
+        <outputs/>
+    </controller>
+</MixxxControllerPreset>

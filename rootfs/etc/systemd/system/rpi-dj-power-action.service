@@ -1,0 +1,33 @@
+[Unit]
+Description=RPi-DJ Controlled Power Action Service (standby/wake/shutdown)
+After=local-fs.target
+
+[Service]
+Type=simple
+User=root
+# Group=dj (not root): the service still runs fully privileged (UID 0 --
+# group membership never restricts root's own privileges), but new files
+# it creates (power-state.json) take this as their creating-process gid.
+# /run/rpi-dj has no setgid bit, so files inherit the PROCESS's effective
+# group, not the parent directory's -- with Group=root here, power-state.json
+# came out root:root and the UI (running as dj) could not read it at all,
+# breaking the planned standby overlay. Found live on 2026-10-01.
+Group=dj
+UMask=0117
+# /run/rpi-dj already exists (rootfs/etc/tmpfiles.d/rpi-dj.conf: mode 0775,
+# owner dj:dj) because Mixxx's sound-reload watcher and mixxx_resident.py
+# both depend on it being writable by the dj user. Do NOT declare
+# RuntimeDirectory=rpi-dj here: systemd would manage it as root:root and
+# fight the existing dj:dj ownership every time this service (re)starts.
+ExecStart=/usr/bin/python3 /usr/local/libexec/rpi-dj/power_action.py serve --socket-path /run/rpi-dj/power-action.sock --state-file /run/rpi-dj/power-state.json
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ReadWritePaths=/run/rpi-dj
+ProtectHome=yes
+Restart=on-failure
+RestartSec=2
+TimeoutStopSec=10
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,28 @@
+This file is intentionally not a patch.
+
+The content previously here (a `WPortraitBrowser` QWidget class, wired into
+`MixxxMainWindow::initialize()`, claimed as "Ticket [P.2] Complete" in an
+earlier orchestration log entry) was never actually built or applied against
+real Mixxx source. See `docs/ORCHESTRATION-PROGRESS.md`, section "11. Audit
+Correction & Silent Sound Recovery: 2026-09-25", for the full account of how
+that claim was found to be false during a live audit.
+
+Ticket B1 ("Replace false browser state with Mixxx-owned model bridge")
+replaces this file's role with a real, built-and-tested patch:
+
+    patches/mixxx/0003-rpi-dj-browser-bridge.patch
+
+0003 takes a different, smaller approach than the fictional WPortraitBrowser
+described here: instead of a new in-process QWidget (deferred to ticket U1,
+which has the actual UI-rendering scope), it connects to Mixxx's own
+already-existing `Library::trackSelected` and `Library::loadTrackToPlayer`
+signals from `MixxxMainWindow` and mirrors them to
+`/run/rpi-dj/mixxx-browser-bridge.json`. This was verified by an actual
+`ninja -j2 mixxx` build against the pinned `2.5.0+dfsg-3` source on the
+Raspberry Pi (see docs/ORCHESTRATION-PROGRESS.md for the exact build/verify
+commands and output), not asserted without building.
+
+This placeholder file is kept (rather than deleted) only so the numbering
+and prior references to "0001-rpi-dj-portrait-browser.patch" throughout
+docs/ORCHESTRATION-PROGRESS.md remain resolvable to an explanation instead of
+a dangling/missing file.

@@ -1,0 +1,603 @@
+{
+  "schema_version": 1,
+  "captured_by": "orchestrator session, live aseqdump against ALSA sequencer port 24:0",
+  "controller_usb_id": "2b73:0041",
+  "controller_serial": "DIMP028087CC",
+  "firmware_version": "1.14",
+  "alsa_port": "24:0",
+  "capture_tool": "aseqdump -p 24:0 (decoded view; no raw hex byte dump or per-event hardware timestamp was available from this tool -- see notes)",
+  "notes": [
+    "aseqdump has no --real-time/--timestamp option (confirmed via aseqdump --help on this build), so per-event capture-time is NOT available. timestamp_ns below is the capture SESSION's end time (log file mtime, real and verifiable), not a per-event timestamp. Event order within a session is preserved and is what matters for the identity-confirmation gate.",
+    "raw_bytes are reconstructed deterministically from aseqdump's decoded fields per the MIDI 1.0 spec (status nibble = event type, channel = low nibble; data1/data2 as shown). This is not a guess: Control Change decodes unambiguously to 0xB0+channel, Note On to 0x90+channel. The one point of genuine uncertainty is Note Off: aseqdump reports it as a distinct event type, and the underlying raw byte could be either a true 0x80+channel status or a 0x90+channel with velocity 0 that the kernel USB-MIDI driver normalized into a NOTE_OFF sequencer event -- this was not independently verified with a raw hex dump (amidi --dump) in this session. raw_bytes for note-off rows use the conventional 0x80 form and are flagged accordingly.",
+    "Session 1 (capture window ~03:16-03:20Z) produced zero events: the controller fully disconnected and re-enumerated as a new USB device mid-window (confirmed via dmesg: 'usb 1-2: USB disconnect' followed by a fresh 'new high-speed USB device' several thousand seconds later), tearing down the ALSA sequencer client aseqdump was subscribed to. This is recorded as the required zero-event case."
+  ],
+  "sessions": [
+    {
+      "session_id": "capture1_empty",
+      "timestamp_ns": null,
+      "outcome": "zero_events",
+      "reason": "Controller disconnected and re-enumerated as a new USB device mid-capture; aseqdump's subscription to the old ALSA client was torn down and did not re-subscribe to the new client of the same number. See dmesg evidence in docs/research/flx10-browser-midi-capture.md.",
+      "events": []
+    },
+    {
+      "session_id": "capture2_browse_and_buttons",
+      "timestamp_ns": 1790824589000000000,
+      "outcome": "events_captured",
+      "events": [
+        {
+          "seq": 1,
+          "physical_control": "browse_rotary",
+          "side": "left",
+          "active_layer": "unknown_default",
+          "action": "rotate_cw_detent",
+          "raw_bytes": "B6 40 01",
+          "decoded": "Control change ch=6 ctrl=64 value=1"
+        },
+        {
+          "seq": 2,
+          "physical_control": "browse_rotary",
+          "side": "left",
+          "active_layer": "unknown_default",
+          "action": "rotate_cw_detent",
+          "raw_bytes": "B6 40 01",
+          "decoded": "Control change ch=6 ctrl=64 value=1"
+        },
+        {
+          "seq": 3,
+          "physical_control": "browse_rotary",
+          "side": "left",
+          "active_layer": "unknown_default",
+          "action": "rotate_cw_detent",
+          "raw_bytes": "B6 40 01",
+          "decoded": "Control change ch=6 ctrl=64 value=1"
+        },
+        {
+          "seq": 4,
+          "physical_control": "browse_rotary",
+          "side": "left",
+          "active_layer": "unknown_default",
+          "action": "rotate_cw_detent",
+          "raw_bytes": "B6 40 01",
+          "decoded": "Control change ch=6 ctrl=64 value=1"
+        },
+        {
+          "seq": 5,
+          "physical_control": "browse_rotary",
+          "side": "left",
+          "active_layer": "unknown_default",
+          "action": "rotate_cw_detent",
+          "raw_bytes": "B6 40 01",
+          "decoded": "Control change ch=6 ctrl=64 value=1"
+        },
+        {
+          "seq": 6,
+          "physical_control": "browse_rotary",
+          "side": "left",
+          "active_layer": "unknown_default",
+          "action": "rotate_ccw_detent",
+          "raw_bytes": "B6 40 7F",
+          "decoded": "Control change ch=6 ctrl=64 value=127"
+        },
+        {
+          "seq": 7,
+          "physical_control": "browse_rotary",
+          "side": "left",
+          "active_layer": "unknown_default",
+          "action": "rotate_ccw_detent",
+          "raw_bytes": "B6 40 7F",
+          "decoded": "Control change ch=6 ctrl=64 value=127"
+        },
+        {
+          "seq": 8,
+          "physical_control": "browse_rotary",
+          "side": "left",
+          "active_layer": "unknown_default",
+          "action": "rotate_ccw_detent",
+          "raw_bytes": "B6 40 7F",
+          "decoded": "Control change ch=6 ctrl=64 value=127"
+        },
+        {
+          "seq": 9,
+          "physical_control": "browse_rotary",
+          "side": "left",
+          "active_layer": "unknown_default",
+          "action": "rotate_ccw_detent",
+          "raw_bytes": "B6 40 7F",
+          "decoded": "Control change ch=6 ctrl=64 value=127"
+        },
+        {
+          "seq": 10,
+          "physical_control": "browse_rotary",
+          "side": "left",
+          "active_layer": "unknown_default",
+          "action": "rotate_ccw_detent",
+          "raw_bytes": "B6 40 7F",
+          "decoded": "Control change ch=6 ctrl=64 value=127"
+        },
+        {
+          "seq": 11,
+          "physical_control": "browse_rotary",
+          "side": "right",
+          "active_layer": "unknown_default",
+          "action": "rotate_cw_detent",
+          "raw_bytes": "B6 40 01",
+          "decoded": "Control change ch=6 ctrl=64 value=1",
+          "finding": "IDENTICAL raw_bytes to left-side rotate_cw -- confirms shared MIDI identity between both physical Browse rotaries"
+        },
+        {
+          "seq": 12,
+          "physical_control": "browse_rotary",
+          "side": "right",
+          "active_layer": "unknown_default",
+          "action": "rotate_cw_detent",
+          "raw_bytes": "B6 40 01",
+          "decoded": "Control change ch=6 ctrl=64 value=1"
+        },
+        {
+          "seq": 13,
+          "physical_control": "browse_rotary",
+          "side": "right",
+          "active_layer": "unknown_default",
+          "action": "rotate_cw_detent",
+          "raw_bytes": "B6 40 01",
+          "decoded": "Control change ch=6 ctrl=64 value=1"
+        },
+        {
+          "seq": 14,
+          "physical_control": "browse_rotary",
+          "side": "right",
+          "active_layer": "unknown_default",
+          "action": "rotate_cw_detent",
+          "raw_bytes": "B6 40 01",
+          "decoded": "Control change ch=6 ctrl=64 value=1"
+        },
+        {
+          "seq": 15,
+          "physical_control": "browse_rotary",
+          "side": "right",
+          "active_layer": "unknown_default",
+          "action": "rotate_cw_detent",
+          "raw_bytes": "B6 40 01",
+          "decoded": "Control change ch=6 ctrl=64 value=1"
+        },
+        {
+          "seq": 16,
+          "physical_control": "browse_rotary",
+          "side": "right",
+          "active_layer": "unknown_default",
+          "action": "rotate_ccw_detent",
+          "raw_bytes": "B6 40 7F",
+          "decoded": "Control change ch=6 ctrl=64 value=127",
+          "finding": "IDENTICAL raw_bytes to left-side rotate_ccw"
+        },
+        {
+          "seq": 17,
+          "physical_control": "browse_rotary",
+          "side": "right",
+          "active_layer": "unknown_default",
+          "action": "rotate_ccw_detent",
+          "raw_bytes": "B6 40 7F",
+          "decoded": "Control change ch=6 ctrl=64 value=127"
+        },
+        {
+          "seq": 18,
+          "physical_control": "browse_rotary",
+          "side": "right",
+          "active_layer": "unknown_default",
+          "action": "rotate_ccw_detent",
+          "raw_bytes": "B6 40 7F",
+          "decoded": "Control change ch=6 ctrl=64 value=127"
+        },
+        {
+          "seq": 19,
+          "physical_control": "browse_rotary",
+          "side": "right",
+          "active_layer": "unknown_default",
+          "action": "rotate_ccw_detent",
+          "raw_bytes": "B6 40 7F",
+          "decoded": "Control change ch=6 ctrl=64 value=127"
+        },
+        {
+          "seq": 20,
+          "physical_control": "browse_rotary",
+          "side": "right",
+          "active_layer": "unknown_default",
+          "action": "rotate_ccw_detent",
+          "raw_bytes": "B6 40 7F",
+          "decoded": "Control change ch=6 ctrl=64 value=127"
+        },
+        {
+          "seq": 21,
+          "physical_control": "back_button",
+          "side": "n/a",
+          "active_layer": "unknown_default",
+          "action": "press",
+          "raw_bytes": "96 65 7F",
+          "decoded": "Note on ch=6 note=101 vel=127"
+        },
+        {
+          "seq": 22,
+          "physical_control": "back_button",
+          "side": "n/a",
+          "active_layer": "unknown_default",
+          "action": "release",
+          "raw_bytes": "86 65 00",
+          "decoded": "Note off ch=6 note=101 (raw status inferred, see notes)"
+        },
+        {
+          "seq": 23,
+          "physical_control": "view_button",
+          "side": "n/a",
+          "active_layer": "unknown_default",
+          "action": "press",
+          "raw_bytes": "96 7A 7F",
+          "decoded": "Note on ch=6 note=122 vel=127"
+        },
+        {
+          "seq": 24,
+          "physical_control": "view_button",
+          "side": "n/a",
+          "active_layer": "unknown_default",
+          "action": "release",
+          "raw_bytes": "86 7A 00",
+          "decoded": "Note off ch=6 note=122 (raw status inferred)"
+        },
+        {
+          "seq": "25-32",
+          "note": "This block from the second pass (user re-pressing knobs ambiguously ordered with Back/View in close succession) was superseded by the clean, isolated re-test in capture4_button_isolation below. Not used as evidence for Load A/B identity -- see docs/research/flx10-browser-midi-capture.md for why the ambiguous reading was discarded rather than trusted."
+        }
+      ]
+    },
+    {
+      "session_id": "capture3_layer_selectors",
+      "timestamp_ns": 1790825134000000000,
+      "outcome": "events_captured_ambiguous",
+      "note": "Deck-layer-selector events (channels 0-3, notes 60/114) arrived with overlapping/mismatched on/off pairs (e.g. Note on ch2/114 paired with Note off ch2/60). NOT treated as resolved evidence. Needs a dedicated follow-up capture isolating one layer-selector press at a time before B2 can bind deck-layer tracking. Raw decoded lines preserved for reference, not as confirmed findings.",
+      "raw_decoded_lines": [
+        "Note on ch=2 note=114 vel=127",
+        "Note off ch=0 note=60",
+        "Note on ch=2 note=60 vel=127",
+        "Note off ch=2 note=114",
+        "Note on ch=2 note=114 vel=127",
+        "Note off ch=2 note=60",
+        "Note on ch=0 note=60 vel=127",
+        "Note off ch=2 note=114",
+        "Note on ch=3 note=114 vel=127",
+        "Note off ch=1 note=60",
+        "Note on ch=3 note=60 vel=127",
+        "Note off ch=3 note=114",
+        "Note on ch=3 note=114 vel=127",
+        "Note off ch=3 note=60",
+        "Note on ch=1 note=60 vel=127",
+        "Note off ch=3 note=114"
+      ],
+      "events": [
+        {
+          "seq": 17,
+          "physical_control": "load_button",
+          "side": "left",
+          "active_layer": "unknown_default",
+          "action": "press",
+          "raw_bytes": "96 46 7F",
+          "decoded": "Note on ch=6 note=70 vel=127"
+        },
+        {
+          "seq": 18,
+          "physical_control": "load_button",
+          "side": "left",
+          "active_layer": "unknown_default",
+          "action": "release",
+          "raw_bytes": "86 46 00",
+          "decoded": "Note off ch=6 note=70 (raw status inferred)"
+        },
+        {
+          "seq": 19,
+          "physical_control": "load_button",
+          "side": "right",
+          "active_layer": "unknown_default",
+          "action": "press",
+          "raw_bytes": "96 47 7F",
+          "decoded": "Note on ch=6 note=71 vel=127"
+        },
+        {
+          "seq": 20,
+          "physical_control": "load_button",
+          "side": "right",
+          "active_layer": "unknown_default",
+          "action": "release",
+          "raw_bytes": "86 47 00",
+          "decoded": "Note off ch=6 note=71 (raw status inferred)"
+        }
+      ]
+    },
+    {
+      "session_id": "capture4_button_isolation",
+      "timestamp_ns": 1790825253000000000,
+      "outcome": "events_captured",
+      "note": "Isolated, deliberate repeat test: ONLY left-knob-press x3 then right-knob-press x3, nothing else. This is the authoritative result for Load A/B identity, superseding the ambiguous ordering in capture2.",
+      "events": [
+        {
+          "seq": 1,
+          "physical_control": "load_button",
+          "side": "left",
+          "active_layer": "unknown_default",
+          "action": "press",
+          "raw_bytes": "96 46 7F",
+          "decoded": "Note on ch=6 note=70 vel=127"
+        },
+        {
+          "seq": 2,
+          "physical_control": "load_button",
+          "side": "left",
+          "active_layer": "unknown_default",
+          "action": "release",
+          "raw_bytes": "86 46 00",
+          "decoded": "Note off ch=6 note=70"
+        },
+        {
+          "seq": 3,
+          "physical_control": "load_button",
+          "side": "left",
+          "active_layer": "unknown_default",
+          "action": "press",
+          "raw_bytes": "96 46 7F",
+          "decoded": "Note on ch=6 note=70 vel=127"
+        },
+        {
+          "seq": 4,
+          "physical_control": "load_button",
+          "side": "left",
+          "active_layer": "unknown_default",
+          "action": "release",
+          "raw_bytes": "86 46 00",
+          "decoded": "Note off ch=6 note=70"
+        },
+        {
+          "seq": 5,
+          "physical_control": "load_button",
+          "side": "left",
+          "active_layer": "unknown_default",
+          "action": "press",
+          "raw_bytes": "96 46 7F",
+          "decoded": "Note on ch=6 note=70 vel=127"
+        },
+        {
+          "seq": 6,
+          "physical_control": "load_button",
+          "side": "left",
+          "active_layer": "unknown_default",
+          "action": "release",
+          "raw_bytes": "86 46 00",
+          "decoded": "Note off ch=6 note=70"
+        },
+        {
+          "seq": 7,
+          "physical_control": "load_button",
+          "side": "right",
+          "active_layer": "unknown_default",
+          "action": "press",
+          "raw_bytes": "96 47 7F",
+          "decoded": "Note on ch=6 note=71 vel=127"
+        },
+        {
+          "seq": 8,
+          "physical_control": "load_button",
+          "side": "right",
+          "active_layer": "unknown_default",
+          "action": "release",
+          "raw_bytes": "86 47 00",
+          "decoded": "Note off ch=6 note=71"
+        },
+        {
+          "seq": 9,
+          "physical_control": "load_button",
+          "side": "right",
+          "active_layer": "unknown_default",
+          "action": "press",
+          "raw_bytes": "96 47 7F",
+          "decoded": "Note on ch=6 note=71 vel=127"
+        },
+        {
+          "seq": 10,
+          "physical_control": "load_button",
+          "side": "right",
+          "active_layer": "unknown_default",
+          "action": "release",
+          "raw_bytes": "86 47 00",
+          "decoded": "Note off ch=6 note=71"
+        },
+        {
+          "seq": 11,
+          "physical_control": "load_button",
+          "side": "right",
+          "active_layer": "unknown_default",
+          "action": "press",
+          "raw_bytes": "96 47 7F",
+          "decoded": "Note on ch=6 note=71 vel=127"
+        },
+        {
+          "seq": 12,
+          "physical_control": "load_button",
+          "side": "right",
+          "active_layer": "unknown_default",
+          "action": "release",
+          "raw_bytes": "86 47 00",
+          "decoded": "Note off ch=6 note=71"
+        }
+      ]
+    },
+    {
+      "session_id": "capture5_deck_layer_selectors_isolated",
+      "timestamp_ns": 1790882500000000000,
+      "outcome": "events_captured_resolved",
+      "note": "Dedicated follow-up capture per unresolved_gaps[0]: FLX-10 woke on its own during this session; orchestrator asked the user to press exactly one layer-selector button at a time (left, then left again to return, then right, then right again to return), nothing else pressed between captures, log cleared between each press. This resolves the prior capture3_layer_selectors ambiguity: the raw byte pattern is IDENTICAL to what capture3 already recorded (same four lines per press), but capture3 misread it as one ambiguous control. Correctly read, it is two independent signals: (1) the physical button's own press/release, which is a FIXED identity per side regardless of toggle direction -- left = channel 2 / note 114, right = channel 3 / note 114 -- and (2) the controller's own LED-state echo on note 60, whose CHANNEL (not its own identity) indicates which deck is now active (0=deck1, 1=deck2, 2=deck3, 3=deck4). Signal (2) is informational only and is not bound to anything in the XML/script.",
+      "events": [
+        {
+          "seq": 1,
+          "physical_control": "deck_layer_selector",
+          "side": "left",
+          "action": "press",
+          "from_deck": 1,
+          "to_deck": 3,
+          "raw_bytes": "92 72 7F",
+          "decoded": "Note on ch=2 note=114 vel=127"
+        },
+        {
+          "seq": 2,
+          "physical_control": "deck_layer_led_echo",
+          "side": "left",
+          "action": "led_off",
+          "deck": 1,
+          "raw_bytes": "80 3C 00",
+          "decoded": "Note off ch=0 note=60"
+        },
+        {
+          "seq": 3,
+          "physical_control": "deck_layer_led_echo",
+          "side": "left",
+          "action": "led_on",
+          "deck": 3,
+          "raw_bytes": "92 3C 7F",
+          "decoded": "Note on ch=2 note=60 vel=127"
+        },
+        {
+          "seq": 4,
+          "physical_control": "deck_layer_selector",
+          "side": "left",
+          "action": "release",
+          "from_deck": 1,
+          "to_deck": 3,
+          "raw_bytes": "82 72 00",
+          "decoded": "Note off ch=2 note=114"
+        },
+        {
+          "seq": 5,
+          "physical_control": "deck_layer_selector",
+          "side": "left",
+          "action": "press",
+          "from_deck": 3,
+          "to_deck": 1,
+          "raw_bytes": "92 72 7F",
+          "decoded": "Note on ch=2 note=114 vel=127"
+        },
+        {
+          "seq": 6,
+          "physical_control": "deck_layer_led_echo",
+          "side": "left",
+          "action": "led_off",
+          "deck": 3,
+          "raw_bytes": "82 3C 00",
+          "decoded": "Note off ch=2 note=60"
+        },
+        {
+          "seq": 7,
+          "physical_control": "deck_layer_led_echo",
+          "side": "left",
+          "action": "led_on",
+          "deck": 1,
+          "raw_bytes": "90 3C 7F",
+          "decoded": "Note on ch=0 note=60 vel=127"
+        },
+        {
+          "seq": 8,
+          "physical_control": "deck_layer_selector",
+          "side": "left",
+          "action": "release",
+          "from_deck": 3,
+          "to_deck": 1,
+          "raw_bytes": "82 72 00",
+          "decoded": "Note off ch=2 note=114"
+        },
+        {
+          "seq": 9,
+          "physical_control": "deck_layer_selector",
+          "side": "right",
+          "action": "press",
+          "from_deck": 2,
+          "to_deck": 4,
+          "raw_bytes": "93 72 7F",
+          "decoded": "Note on ch=3 note=114 vel=127"
+        },
+        {
+          "seq": 10,
+          "physical_control": "deck_layer_led_echo",
+          "side": "right",
+          "action": "led_off",
+          "deck": 2,
+          "raw_bytes": "81 3C 00",
+          "decoded": "Note off ch=1 note=60"
+        },
+        {
+          "seq": 11,
+          "physical_control": "deck_layer_led_echo",
+          "side": "right",
+          "action": "led_on",
+          "deck": 4,
+          "raw_bytes": "93 3C 7F",
+          "decoded": "Note on ch=3 note=60 vel=127"
+        },
+        {
+          "seq": 12,
+          "physical_control": "deck_layer_selector",
+          "side": "right",
+          "action": "release",
+          "from_deck": 2,
+          "to_deck": 4,
+          "raw_bytes": "83 72 00",
+          "decoded": "Note off ch=3 note=114"
+        },
+        {
+          "seq": 13,
+          "physical_control": "deck_layer_selector",
+          "side": "right",
+          "action": "press",
+          "from_deck": 4,
+          "to_deck": 2,
+          "raw_bytes": "93 72 7F",
+          "decoded": "Note on ch=3 note=114 vel=127"
+        },
+        {
+          "seq": 14,
+          "physical_control": "deck_layer_led_echo",
+          "side": "right",
+          "action": "led_off",
+          "deck": 4,
+          "raw_bytes": "83 3C 00",
+          "decoded": "Note off ch=3 note=60"
+        },
+        {
+          "seq": 15,
+          "physical_control": "deck_layer_led_echo",
+          "side": "right",
+          "action": "led_on",
+          "deck": 2,
+          "raw_bytes": "91 3C 7F",
+          "decoded": "Note on ch=1 note=60 vel=127"
+        },
+        {
+          "seq": 16,
+          "physical_control": "deck_layer_selector",
+          "side": "right",
+          "action": "release",
+          "from_deck": 4,
+          "to_deck": 2,
+          "raw_bytes": "83 72 00",
+          "decoded": "Note off ch=3 note=114"
+        }
+      ]
+    }
+  ],
+  "confirmed_findings": {
+    "browse_rotary_shared_identity": "Both physical Browse rotaries (left and right) send IDENTICAL MIDI (status 0xB6, controller 0x40, value 1=CW/127=CCW). Confirmed by direct independent capture of both sides, 5 detents each direction, each side. This matches the single existing [Library] MoveVertical binding already deployed at 0xB6/0x40 -- no XML/script change needed for rotary identity.",
+    "load_buttons_are_knob_pushes": "There is no separate physical Load A/Load B button. The physical action is pressing the Browse rotary knob itself: left press loads to the current left-side deck (1 or 3 depending on layer), right press loads to the current right-side deck (2 or 4). Confirmed by the user directly and by isolated repeat capture (3x each side, fully consistent).",
+    "load_button_identity_matches_deployed_mapping": "Left knob press = 0x96/0x46 (note 70) = currently deployed [Channel1] LoadSelectedTrack. Right knob press = 0x96/0x47 (note 71) = currently deployed [Channel2] LoadSelectedTrack. The ALREADY-DEPLOYED mapping is correct for the default layer (1/2). NOT YET CONFIRMED: whether these same notes are reused for layers 3/4 (i.e. whether the controller sends the same 0x46/0x47 regardless of active layer, requiring the Mixxx-side script/bridge to track layer state and redirect to [Channel3]/[Channel4], OR whether the controller itself sends different notes per layer). This requires the deferred layer-selector capture.",
+    "back_view_confirmed": "Back = 0x96/0x65 (note 101), View = 0x96/0x7A (note 122). Both match the currently deployed mapping exactly.",
+    "deck_layer_selector_identity": "RESOLVED by capture5_deck_layer_selectors_isolated (2026-10-01). Left deck-layer-selector button = channel 2 / note 114 (press=Note On vel127, release=Note Off), fixed regardless of toggle direction. Right = channel 3 / note 114, same pattern. The previously-ambiguous note 60 activity on channels 0-3 is the controller's own LED-state echo of which deck (0=1,1=2,2=3,3=4) is now active on that side -- informational only, not a control to bind. Implemented in controllers/flx10/Pioneer-DDJ-FLX10.midi.xml (DDJFLX10.leftDeckLayerToggle/rightDeckLayerToggle) and tools/flx10_browser_router.py (LAYER_LEFT_STATUS/LAYER_RIGHT_STATUS, BrowserRouter.toggle_layer)."
+  },
+  "unresolved_gaps": [
+    "RESOLVED 2026-10-01 by capture5_deck_layer_selectors_isolated -- see confirmed_findings.deck_layer_selector_identity. Originally: \"Deck-layer-selector MIDI identity (channels 0-3, notes 60/114 observed but overlapping/ambiguous) needs a dedicated isolated capture...\"",
+    "Whether Load-button notes (0x46/0x47) change when the active layer is 3/4 instead of 1/2 -- not yet tested in isolation.",
+    "Raw hex byte dump (amidi --dump) was not taken this session; raw_bytes above are deterministic reconstructions from aseqdump's decoded view, not an independently verified byte-for-byte capture. Note-off raw status byte (0x80 vs 0x90/vel0) is specifically unverified.",
+    "Shift-modified variants of all five frozen controls were not captured this session (FLX-10 had a limited wake window before likely returning to its ~10-minute auto-sleep)."
+  ]
+}

@@ -1,0 +1,599 @@
+@prefix lv2: <http://lv2plug.in/ns/lv2core#> .
+@prefix doap: <http://usefulinc.com/ns/doap#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix units: <http://lv2plug.in/ns/extensions/units#> .
+
+<urn:proclub:fx:delay>
+    a lv2:Plugin , lv2:DelayPlugin ;
+    doap:name "PC DELAY" ;
+    doap:license <LICENSE.txt> ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort , lv2:InputPort ; lv2:index 0 ; lv2:symbol "in_l" ; lv2:name "In L" ] ,
+        [ a lv2:AudioPort , lv2:InputPort ; lv2:index 1 ; lv2:symbol "in_r" ; lv2:name "In R" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 2 ; lv2:symbol "out_l" ; lv2:name "Out L" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 3 ; lv2:symbol "out_r" ; lv2:name "Out R" ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 4 ; lv2:symbol "bpm" ; lv2:name "BPM (0 = AUTO)" ; lv2:default 0.0 ; lv2:minimum 0.0 ; lv2:maximum 300.0 ; units:unit units:bpm ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 5 ; lv2:symbol "level" ; lv2:name "LEVEL/DEPTH" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 6 ; lv2:symbol "beat" ; lv2:name "BEAT" ; lv2:default 5 ; lv2:minimum 0 ; lv2:maximum 9 ; lv2:portProperty lv2:integer , lv2:enumeration ; lv2:scalePoint [ rdfs:label "1/16" ; rdf:value 0 ] , [ rdfs:label "1/8" ; rdf:value 1 ] , [ rdfs:label "1/4" ; rdf:value 2 ] , [ rdfs:label "1/2" ; rdf:value 3 ] , [ rdfs:label "3/4" ; rdf:value 4 ] , [ rdfs:label "1" ; rdf:value 5 ] , [ rdfs:label "2" ; rdf:value 6 ] , [ rdfs:label "4" ; rdf:value 7 ] , [ rdfs:label "8" ; rdf:value 8 ] , [ rdfs:label "16" ; rdf:value 9 ] ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 7 ; lv2:symbol "knob1" ; lv2:name "SWING" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 8 ; lv2:symbol "knob2" ; lv2:name "LR RATIO" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 9 ; lv2:symbol "btn1" ; lv2:name "LOW CUT" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:portProperty lv2:toggled ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 10 ; lv2:symbol "btn2" ; lv2:name "HI CUT" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:portProperty lv2:toggled ] .
+
+<urn:proclub:fx:echo>
+    a lv2:Plugin , lv2:DelayPlugin ;
+    doap:name "PC ECHO" ;
+    doap:license <LICENSE.txt> ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort , lv2:InputPort ; lv2:index 0 ; lv2:symbol "in_l" ; lv2:name "In L" ] ,
+        [ a lv2:AudioPort , lv2:InputPort ; lv2:index 1 ; lv2:symbol "in_r" ; lv2:name "In R" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 2 ; lv2:symbol "out_l" ; lv2:name "Out L" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 3 ; lv2:symbol "out_r" ; lv2:name "Out R" ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 4 ; lv2:symbol "bpm" ; lv2:name "BPM (0 = AUTO)" ; lv2:default 0.0 ; lv2:minimum 0.0 ; lv2:maximum 300.0 ; units:unit units:bpm ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 5 ; lv2:symbol "level" ; lv2:name "LEVEL/DEPTH" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 6 ; lv2:symbol "beat" ; lv2:name "BEAT" ; lv2:default 5 ; lv2:minimum 0 ; lv2:maximum 9 ; lv2:portProperty lv2:integer , lv2:enumeration ; lv2:scalePoint [ rdfs:label "1/16" ; rdf:value 0 ] , [ rdfs:label "1/8" ; rdf:value 1 ] , [ rdfs:label "1/4" ; rdf:value 2 ] , [ rdfs:label "1/2" ; rdf:value 3 ] , [ rdfs:label "3/4" ; rdf:value 4 ] , [ rdfs:label "1" ; rdf:value 5 ] , [ rdfs:label "2" ; rdf:value 6 ] , [ rdfs:label "4" ; rdf:value 7 ] , [ rdfs:label "8" ; rdf:value 8 ] , [ rdfs:label "16" ; rdf:value 9 ] ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 7 ; lv2:symbol "knob1" ; lv2:name "FEEDBACK" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 8 ; lv2:symbol "knob2" ; lv2:name "FILTER" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 9 ; lv2:symbol "btn1" ; lv2:name "REV" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:portProperty lv2:toggled ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 10 ; lv2:symbol "btn2" ; lv2:name "FREEZE" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:portProperty lv2:toggled ] .
+
+<urn:proclub:fx:spiral>
+    a lv2:Plugin , lv2:DelayPlugin ;
+    doap:name "PC SPIRAL" ;
+    doap:license <LICENSE.txt> ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort , lv2:InputPort ; lv2:index 0 ; lv2:symbol "in_l" ; lv2:name "In L" ] ,
+        [ a lv2:AudioPort , lv2:InputPort ; lv2:index 1 ; lv2:symbol "in_r" ; lv2:name "In R" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 2 ; lv2:symbol "out_l" ; lv2:name "Out L" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 3 ; lv2:symbol "out_r" ; lv2:name "Out R" ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 4 ; lv2:symbol "bpm" ; lv2:name "BPM (0 = AUTO)" ; lv2:default 0.0 ; lv2:minimum 0.0 ; lv2:maximum 300.0 ; units:unit units:bpm ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 5 ; lv2:symbol "level" ; lv2:name "LEVEL/DEPTH" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 6 ; lv2:symbol "beat" ; lv2:name "BEAT" ; lv2:default 5 ; lv2:minimum 0 ; lv2:maximum 9 ; lv2:portProperty lv2:integer , lv2:enumeration ; lv2:scalePoint [ rdfs:label "1/16" ; rdf:value 0 ] , [ rdfs:label "1/8" ; rdf:value 1 ] , [ rdfs:label "1/4" ; rdf:value 2 ] , [ rdfs:label "1/2" ; rdf:value 3 ] , [ rdfs:label "3/4" ; rdf:value 4 ] , [ rdfs:label "1" ; rdf:value 5 ] , [ rdfs:label "2" ; rdf:value 6 ] , [ rdfs:label "4" ; rdf:value 7 ] , [ rdfs:label "8" ; rdf:value 8 ] , [ rdfs:label "16" ; rdf:value 9 ] ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 7 ; lv2:symbol "knob1" ; lv2:name "FEEDBACK" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 8 ; lv2:symbol "knob2" ; lv2:name "PITCH" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 9 ; lv2:symbol "btn1" ; lv2:name "LOW CUT" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:portProperty lv2:toggled ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 10 ; lv2:symbol "btn2" ; lv2:name "HI CUT" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:portProperty lv2:toggled ] .
+
+<urn:proclub:fx:reverb>
+    a lv2:Plugin , lv2:DelayPlugin ;
+    doap:name "PC REVERB" ;
+    doap:license <LICENSE.txt> ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort , lv2:InputPort ; lv2:index 0 ; lv2:symbol "in_l" ; lv2:name "In L" ] ,
+        [ a lv2:AudioPort , lv2:InputPort ; lv2:index 1 ; lv2:symbol "in_r" ; lv2:name "In R" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 2 ; lv2:symbol "out_l" ; lv2:name "Out L" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 3 ; lv2:symbol "out_r" ; lv2:name "Out R" ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 4 ; lv2:symbol "bpm" ; lv2:name "BPM (0 = AUTO)" ; lv2:default 0.0 ; lv2:minimum 0.0 ; lv2:maximum 300.0 ; units:unit units:bpm ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 5 ; lv2:symbol "level" ; lv2:name "LEVEL/DEPTH" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 6 ; lv2:symbol "beat" ; lv2:name "VALUE" ; lv2:default 3 ; lv2:minimum 0 ; lv2:maximum 6 ; lv2:portProperty lv2:integer , lv2:enumeration ; lv2:scalePoint [ rdfs:label "1%" ; rdf:value 0 ] , [ rdfs:label "10%" ; rdf:value 1 ] , [ rdfs:label "25%" ; rdf:value 2 ] , [ rdfs:label "50%" ; rdf:value 3 ] , [ rdfs:label "75%" ; rdf:value 4 ] , [ rdfs:label "90%" ; rdf:value 5 ] , [ rdfs:label "100%" ; rdf:value 6 ] ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 7 ; lv2:symbol "knob1" ; lv2:name "ROOM SIZE" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 8 ; lv2:symbol "knob2" ; lv2:name "DECAY" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 9 ; lv2:symbol "btn1" ; lv2:name "LOW CUT" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:portProperty lv2:toggled ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 10 ; lv2:symbol "btn2" ; lv2:name "HI CUT" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:portProperty lv2:toggled ] .
+
+<urn:proclub:fx:rev_delay>
+    a lv2:Plugin , lv2:DelayPlugin ;
+    doap:name "PC REV DELAY" ;
+    doap:license <LICENSE.txt> ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort , lv2:InputPort ; lv2:index 0 ; lv2:symbol "in_l" ; lv2:name "In L" ] ,
+        [ a lv2:AudioPort , lv2:InputPort ; lv2:index 1 ; lv2:symbol "in_r" ; lv2:name "In R" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 2 ; lv2:symbol "out_l" ; lv2:name "Out L" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 3 ; lv2:symbol "out_r" ; lv2:name "Out R" ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 4 ; lv2:symbol "bpm" ; lv2:name "BPM (0 = AUTO)" ; lv2:default 0.0 ; lv2:minimum 0.0 ; lv2:maximum 300.0 ; units:unit units:bpm ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 5 ; lv2:symbol "level" ; lv2:name "LEVEL/DEPTH" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 6 ; lv2:symbol "beat" ; lv2:name "BEAT" ; lv2:default 5 ; lv2:minimum 0 ; lv2:maximum 9 ; lv2:portProperty lv2:integer , lv2:enumeration ; lv2:scalePoint [ rdfs:label "1/16" ; rdf:value 0 ] , [ rdfs:label "1/8" ; rdf:value 1 ] , [ rdfs:label "1/4" ; rdf:value 2 ] , [ rdfs:label "1/2" ; rdf:value 3 ] , [ rdfs:label "3/4" ; rdf:value 4 ] , [ rdfs:label "1" ; rdf:value 5 ] , [ rdfs:label "2" ; rdf:value 6 ] , [ rdfs:label "4" ; rdf:value 7 ] , [ rdfs:label "8" ; rdf:value 8 ] , [ rdfs:label "16" ; rdf:value 9 ] ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 7 ; lv2:symbol "knob1" ; lv2:name "SWING" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 8 ; lv2:symbol "knob2" ; lv2:name "LR RATIO" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 9 ; lv2:symbol "btn1" ; lv2:name "LOW CUT" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:portProperty lv2:toggled ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 10 ; lv2:symbol "btn2" ; lv2:name "HI CUT" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:portProperty lv2:toggled ] .
+
+<urn:proclub:fx:mt_delay>
+    a lv2:Plugin , lv2:DelayPlugin ;
+    doap:name "PC MT DELAY" ;
+    doap:license <LICENSE.txt> ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort , lv2:InputPort ; lv2:index 0 ; lv2:symbol "in_l" ; lv2:name "In L" ] ,
+        [ a lv2:AudioPort , lv2:InputPort ; lv2:index 1 ; lv2:symbol "in_r" ; lv2:name "In R" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 2 ; lv2:symbol "out_l" ; lv2:name "Out L" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 3 ; lv2:symbol "out_r" ; lv2:name "Out R" ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 4 ; lv2:symbol "bpm" ; lv2:name "BPM (0 = AUTO)" ; lv2:default 0.0 ; lv2:minimum 0.0 ; lv2:maximum 300.0 ; units:unit units:bpm ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 5 ; lv2:symbol "level" ; lv2:name "LEVEL/DEPTH" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 6 ; lv2:symbol "beat" ; lv2:name "BEAT" ; lv2:default 5 ; lv2:minimum 0 ; lv2:maximum 9 ; lv2:portProperty lv2:integer , lv2:enumeration ; lv2:scalePoint [ rdfs:label "1/16" ; rdf:value 0 ] , [ rdfs:label "1/8" ; rdf:value 1 ] , [ rdfs:label "1/4" ; rdf:value 2 ] , [ rdfs:label "1/2" ; rdf:value 3 ] , [ rdfs:label "3/4" ; rdf:value 4 ] , [ rdfs:label "1" ; rdf:value 5 ] , [ rdfs:label "2" ; rdf:value 6 ] , [ rdfs:label "4" ; rdf:value 7 ] , [ rdfs:label "8" ; rdf:value 8 ] , [ rdfs:label "16" ; rdf:value 9 ] ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 7 ; lv2:symbol "knob1" ; lv2:name "SWING" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 8 ; lv2:symbol "knob2" ; lv2:name "TAP NUM" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 9 ; lv2:symbol "btn1" ; lv2:name "LOW CUT" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:portProperty lv2:toggled ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 10 ; lv2:symbol "btn2" ; lv2:name "HI CUT" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:portProperty lv2:toggled ] .
+
+<urn:proclub:fx:pitch_echo>
+    a lv2:Plugin , lv2:DelayPlugin ;
+    doap:name "PC PITCH ECHO" ;
+    doap:license <LICENSE.txt> ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort , lv2:InputPort ; lv2:index 0 ; lv2:symbol "in_l" ; lv2:name "In L" ] ,
+        [ a lv2:AudioPort , lv2:InputPort ; lv2:index 1 ; lv2:symbol "in_r" ; lv2:name "In R" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 2 ; lv2:symbol "out_l" ; lv2:name "Out L" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 3 ; lv2:symbol "out_r" ; lv2:name "Out R" ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 4 ; lv2:symbol "bpm" ; lv2:name "BPM (0 = AUTO)" ; lv2:default 0.0 ; lv2:minimum 0.0 ; lv2:maximum 300.0 ; units:unit units:bpm ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 5 ; lv2:symbol "level" ; lv2:name "LEVEL/DEPTH" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 6 ; lv2:symbol "beat" ; lv2:name "BEAT" ; lv2:default 5 ; lv2:minimum 0 ; lv2:maximum 9 ; lv2:portProperty lv2:integer , lv2:enumeration ; lv2:scalePoint [ rdfs:label "1/16" ; rdf:value 0 ] , [ rdfs:label "1/8" ; rdf:value 1 ] , [ rdfs:label "1/4" ; rdf:value 2 ] , [ rdfs:label "1/2" ; rdf:value 3 ] , [ rdfs:label "3/4" ; rdf:value 4 ] , [ rdfs:label "1" ; rdf:value 5 ] , [ rdfs:label "2" ; rdf:value 6 ] , [ rdfs:label "4" ; rdf:value 7 ] , [ rdfs:label "8" ; rdf:value 8 ] , [ rdfs:label "16" ; rdf:value 9 ] ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 7 ; lv2:symbol "knob1" ; lv2:name "FEEDBACK" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 8 ; lv2:symbol "knob2" ; lv2:name "PITCH" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 9 ; lv2:symbol "btn1" ; lv2:name "REV" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:portProperty lv2:toggled ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 10 ; lv2:symbol "btn2" ; lv2:name "FREEZE" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:portProperty lv2:toggled ] .
+
+<urn:proclub:fx:up_echo>
+    a lv2:Plugin , lv2:DelayPlugin ;
+    doap:name "PC UP ECHO" ;
+    doap:license <LICENSE.txt> ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort , lv2:InputPort ; lv2:index 0 ; lv2:symbol "in_l" ; lv2:name "In L" ] ,
+        [ a lv2:AudioPort , lv2:InputPort ; lv2:index 1 ; lv2:symbol "in_r" ; lv2:name "In R" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 2 ; lv2:symbol "out_l" ; lv2:name "Out L" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 3 ; lv2:symbol "out_r" ; lv2:name "Out R" ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 4 ; lv2:symbol "bpm" ; lv2:name "BPM (0 = AUTO)" ; lv2:default 0.0 ; lv2:minimum 0.0 ; lv2:maximum 300.0 ; units:unit units:bpm ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 5 ; lv2:symbol "level" ; lv2:name "LEVEL/DEPTH" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 6 ; lv2:symbol "beat" ; lv2:name "BEAT" ; lv2:default 5 ; lv2:minimum 0 ; lv2:maximum 9 ; lv2:portProperty lv2:integer , lv2:enumeration ; lv2:scalePoint [ rdfs:label "1/16" ; rdf:value 0 ] , [ rdfs:label "1/8" ; rdf:value 1 ] , [ rdfs:label "1/4" ; rdf:value 2 ] , [ rdfs:label "1/2" ; rdf:value 3 ] , [ rdfs:label "3/4" ; rdf:value 4 ] , [ rdfs:label "1" ; rdf:value 5 ] , [ rdfs:label "2" ; rdf:value 6 ] , [ rdfs:label "4" ; rdf:value 7 ] , [ rdfs:label "8" ; rdf:value 8 ] , [ rdfs:label "16" ; rdf:value 9 ] ] .
+
+<urn:proclub:fx:down_echo>
+    a lv2:Plugin , lv2:DelayPlugin ;
+    doap:name "PC DOWN ECHO" ;
+    doap:license <LICENSE.txt> ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort , lv2:InputPort ; lv2:index 0 ; lv2:symbol "in_l" ; lv2:name "In L" ] ,
+        [ a lv2:AudioPort , lv2:InputPort ; lv2:index 1 ; lv2:symbol "in_r" ; lv2:name "In R" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 2 ; lv2:symbol "out_l" ; lv2:name "Out L" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 3 ; lv2:symbol "out_r" ; lv2:name "Out R" ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 4 ; lv2:symbol "bpm" ; lv2:name "BPM (0 = AUTO)" ; lv2:default 0.0 ; lv2:minimum 0.0 ; lv2:maximum 300.0 ; units:unit units:bpm ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 5 ; lv2:symbol "level" ; lv2:name "LEVEL/DEPTH" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 6 ; lv2:symbol "beat" ; lv2:name "BEAT" ; lv2:default 5 ; lv2:minimum 0 ; lv2:maximum 9 ; lv2:portProperty lv2:integer , lv2:enumeration ; lv2:scalePoint [ rdfs:label "1/16" ; rdf:value 0 ] , [ rdfs:label "1/8" ; rdf:value 1 ] , [ rdfs:label "1/4" ; rdf:value 2 ] , [ rdfs:label "1/2" ; rdf:value 3 ] , [ rdfs:label "3/4" ; rdf:value 4 ] , [ rdfs:label "1" ; rdf:value 5 ] , [ rdfs:label "2" ; rdf:value 6 ] , [ rdfs:label "4" ; rdf:value 7 ] , [ rdfs:label "8" ; rdf:value 8 ] , [ rdfs:label "16" ; rdf:value 9 ] ] .
+
+<urn:proclub:fx:trans>
+    a lv2:Plugin , lv2:DelayPlugin ;
+    doap:name "PC TRANS" ;
+    doap:license <LICENSE.txt> ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort , lv2:InputPort ; lv2:index 0 ; lv2:symbol "in_l" ; lv2:name "In L" ] ,
+        [ a lv2:AudioPort , lv2:InputPort ; lv2:index 1 ; lv2:symbol "in_r" ; lv2:name "In R" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 2 ; lv2:symbol "out_l" ; lv2:name "Out L" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 3 ; lv2:symbol "out_r" ; lv2:name "Out R" ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 4 ; lv2:symbol "bpm" ; lv2:name "BPM (0 = AUTO)" ; lv2:default 0.0 ; lv2:minimum 0.0 ; lv2:maximum 300.0 ; units:unit units:bpm ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 5 ; lv2:symbol "level" ; lv2:name "LEVEL/DEPTH" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 6 ; lv2:symbol "beat" ; lv2:name "BEAT" ; lv2:default 4 ; lv2:minimum 0 ; lv2:maximum 8 ; lv2:portProperty lv2:integer , lv2:enumeration ; lv2:scalePoint [ rdfs:label "1/16" ; rdf:value 0 ] , [ rdfs:label "1/8" ; rdf:value 1 ] , [ rdfs:label "1/4" ; rdf:value 2 ] , [ rdfs:label "1/2" ; rdf:value 3 ] , [ rdfs:label "1" ; rdf:value 4 ] , [ rdfs:label "2" ; rdf:value 5 ] , [ rdfs:label "4" ; rdf:value 6 ] , [ rdfs:label "8" ; rdf:value 7 ] , [ rdfs:label "16" ; rdf:value 8 ] ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 7 ; lv2:symbol "knob1" ; lv2:name "DUTY" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 8 ; lv2:symbol "knob2" ; lv2:name "SWING" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 9 ; lv2:symbol "btn1" ; lv2:name "LOW CUT" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:portProperty lv2:toggled ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 10 ; lv2:symbol "btn2" ; lv2:name "HI CUT" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:portProperty lv2:toggled ] .
+
+<urn:proclub:fx:pan>
+    a lv2:Plugin , lv2:DelayPlugin ;
+    doap:name "PC PAN" ;
+    doap:license <LICENSE.txt> ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort , lv2:InputPort ; lv2:index 0 ; lv2:symbol "in_l" ; lv2:name "In L" ] ,
+        [ a lv2:AudioPort , lv2:InputPort ; lv2:index 1 ; lv2:symbol "in_r" ; lv2:name "In R" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 2 ; lv2:symbol "out_l" ; lv2:name "Out L" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 3 ; lv2:symbol "out_r" ; lv2:name "Out R" ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 4 ; lv2:symbol "bpm" ; lv2:name "BPM (0 = AUTO)" ; lv2:default 0.0 ; lv2:minimum 0.0 ; lv2:maximum 300.0 ; units:unit units:bpm ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 5 ; lv2:symbol "level" ; lv2:name "LEVEL/DEPTH" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 6 ; lv2:symbol "beat" ; lv2:name "BEAT" ; lv2:default 4 ; lv2:minimum 0 ; lv2:maximum 8 ; lv2:portProperty lv2:integer , lv2:enumeration ; lv2:scalePoint [ rdfs:label "1/16" ; rdf:value 0 ] , [ rdfs:label "1/8" ; rdf:value 1 ] , [ rdfs:label "1/4" ; rdf:value 2 ] , [ rdfs:label "1/2" ; rdf:value 3 ] , [ rdfs:label "1" ; rdf:value 4 ] , [ rdfs:label "2" ; rdf:value 5 ] , [ rdfs:label "4" ; rdf:value 6 ] , [ rdfs:label "8" ; rdf:value 7 ] , [ rdfs:label "16" ; rdf:value 8 ] ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 7 ; lv2:symbol "knob1" ; lv2:name "LFO AMP" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 8 ; lv2:symbol "knob2" ; lv2:name "LFO" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 9 ; lv2:symbol "btn1" ; lv2:name "LOW CUT" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:portProperty lv2:toggled ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 10 ; lv2:symbol "btn2" ; lv2:name "HI CUT" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:portProperty lv2:toggled ] .
+
+<urn:proclub:fx:filter>
+    a lv2:Plugin , lv2:DelayPlugin ;
+    doap:name "PC FILTER" ;
+    doap:license <LICENSE.txt> ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort , lv2:InputPort ; lv2:index 0 ; lv2:symbol "in_l" ; lv2:name "In L" ] ,
+        [ a lv2:AudioPort , lv2:InputPort ; lv2:index 1 ; lv2:symbol "in_r" ; lv2:name "In R" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 2 ; lv2:symbol "out_l" ; lv2:name "Out L" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 3 ; lv2:symbol "out_r" ; lv2:name "Out R" ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 4 ; lv2:symbol "bpm" ; lv2:name "BPM (0 = AUTO)" ; lv2:default 0.0 ; lv2:minimum 0.0 ; lv2:maximum 300.0 ; units:unit units:bpm ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 5 ; lv2:symbol "level" ; lv2:name "LEVEL/DEPTH" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 6 ; lv2:symbol "beat" ; lv2:name "BEAT" ; lv2:default 6 ; lv2:minimum 0 ; lv2:maximum 10 ; lv2:portProperty lv2:integer , lv2:enumeration ; lv2:scalePoint [ rdfs:label "1/16" ; rdf:value 0 ] , [ rdfs:label "1/8" ; rdf:value 1 ] , [ rdfs:label "1/4" ; rdf:value 2 ] , [ rdfs:label "1/2" ; rdf:value 3 ] , [ rdfs:label "1" ; rdf:value 4 ] , [ rdfs:label "2" ; rdf:value 5 ] , [ rdfs:label "4" ; rdf:value 6 ] , [ rdfs:label "8" ; rdf:value 7 ] , [ rdfs:label "16" ; rdf:value 8 ] , [ rdfs:label "32" ; rdf:value 9 ] , [ rdfs:label "64" ; rdf:value 10 ] ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 7 ; lv2:symbol "knob1" ; lv2:name "RESONANCE" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 8 ; lv2:symbol "knob2" ; lv2:name "LFO AMP" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 9 ; lv2:symbol "btn1" ; lv2:name "TONE" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:portProperty lv2:toggled ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 10 ; lv2:symbol "btn2" ; lv2:name "PHASE" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:portProperty lv2:toggled ] .
+
+<urn:proclub:fx:flanger>
+    a lv2:Plugin , lv2:DelayPlugin ;
+    doap:name "PC FLANGER" ;
+    doap:license <LICENSE.txt> ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort , lv2:InputPort ; lv2:index 0 ; lv2:symbol "in_l" ; lv2:name "In L" ] ,
+        [ a lv2:AudioPort , lv2:InputPort ; lv2:index 1 ; lv2:symbol "in_r" ; lv2:name "In R" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 2 ; lv2:symbol "out_l" ; lv2:name "Out L" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 3 ; lv2:symbol "out_r" ; lv2:name "Out R" ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 4 ; lv2:symbol "bpm" ; lv2:name "BPM (0 = AUTO)" ; lv2:default 0.0 ; lv2:minimum 0.0 ; lv2:maximum 300.0 ; units:unit units:bpm ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 5 ; lv2:symbol "level" ; lv2:name "LEVEL/DEPTH" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 6 ; lv2:symbol "beat" ; lv2:name "BEAT" ; lv2:default 6 ; lv2:minimum 0 ; lv2:maximum 10 ; lv2:portProperty lv2:integer , lv2:enumeration ; lv2:scalePoint [ rdfs:label "1/16" ; rdf:value 0 ] , [ rdfs:label "1/8" ; rdf:value 1 ] , [ rdfs:label "1/4" ; rdf:value 2 ] , [ rdfs:label "1/2" ; rdf:value 3 ] , [ rdfs:label "1" ; rdf:value 4 ] , [ rdfs:label "2" ; rdf:value 5 ] , [ rdfs:label "4" ; rdf:value 6 ] , [ rdfs:label "8" ; rdf:value 7 ] , [ rdfs:label "16" ; rdf:value 8 ] , [ rdfs:label "32" ; rdf:value 9 ] , [ rdfs:label "64" ; rdf:value 10 ] ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 7 ; lv2:symbol "knob1" ; lv2:name "FEEDBACK" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 8 ; lv2:symbol "knob2" ; lv2:name "LFO AMP" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 9 ; lv2:symbol "btn1" ; lv2:name "TONE" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:portProperty lv2:toggled ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 10 ; lv2:symbol "btn2" ; lv2:name "PHASE" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:portProperty lv2:toggled ] .
+
+<urn:proclub:fx:phaser>
+    a lv2:Plugin , lv2:DelayPlugin ;
+    doap:name "PC PHASER" ;
+    doap:license <LICENSE.txt> ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort , lv2:InputPort ; lv2:index 0 ; lv2:symbol "in_l" ; lv2:name "In L" ] ,
+        [ a lv2:AudioPort , lv2:InputPort ; lv2:index 1 ; lv2:symbol "in_r" ; lv2:name "In R" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 2 ; lv2:symbol "out_l" ; lv2:name "Out L" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 3 ; lv2:symbol "out_r" ; lv2:name "Out R" ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 4 ; lv2:symbol "bpm" ; lv2:name "BPM (0 = AUTO)" ; lv2:default 0.0 ; lv2:minimum 0.0 ; lv2:maximum 300.0 ; units:unit units:bpm ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 5 ; lv2:symbol "level" ; lv2:name "LEVEL/DEPTH" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 6 ; lv2:symbol "beat" ; lv2:name "BEAT" ; lv2:default 6 ; lv2:minimum 0 ; lv2:maximum 10 ; lv2:portProperty lv2:integer , lv2:enumeration ; lv2:scalePoint [ rdfs:label "1/16" ; rdf:value 0 ] , [ rdfs:label "1/8" ; rdf:value 1 ] , [ rdfs:label "1/4" ; rdf:value 2 ] , [ rdfs:label "1/2" ; rdf:value 3 ] , [ rdfs:label "1" ; rdf:value 4 ] , [ rdfs:label "2" ; rdf:value 5 ] , [ rdfs:label "4" ; rdf:value 6 ] , [ rdfs:label "8" ; rdf:value 7 ] , [ rdfs:label "16" ; rdf:value 8 ] , [ rdfs:label "32" ; rdf:value 9 ] , [ rdfs:label "64" ; rdf:value 10 ] ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 7 ; lv2:symbol "knob1" ; lv2:name "FEEDBACK" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 8 ; lv2:symbol "knob2" ; lv2:name "STAGE" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 9 ; lv2:symbol "btn1" ; lv2:name "TONE" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:portProperty lv2:toggled ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 10 ; lv2:symbol "btn2" ; lv2:name "PHASE" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:portProperty lv2:toggled ] .
+
+<urn:proclub:fx:slip_roll>
+    a lv2:Plugin , lv2:DelayPlugin ;
+    doap:name "PC SLIP ROLL" ;
+    doap:license <LICENSE.txt> ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort , lv2:InputPort ; lv2:index 0 ; lv2:symbol "in_l" ; lv2:name "In L" ] ,
+        [ a lv2:AudioPort , lv2:InputPort ; lv2:index 1 ; lv2:symbol "in_r" ; lv2:name "In R" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 2 ; lv2:symbol "out_l" ; lv2:name "Out L" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 3 ; lv2:symbol "out_r" ; lv2:name "Out R" ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 4 ; lv2:symbol "bpm" ; lv2:name "BPM (0 = AUTO)" ; lv2:default 0.0 ; lv2:minimum 0.0 ; lv2:maximum 300.0 ; units:unit units:bpm ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 5 ; lv2:symbol "level" ; lv2:name "LEVEL/DEPTH" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 6 ; lv2:symbol "beat" ; lv2:name "BEAT" ; lv2:default 4 ; lv2:minimum 0 ; lv2:maximum 8 ; lv2:portProperty lv2:integer , lv2:enumeration ; lv2:scalePoint [ rdfs:label "1/16" ; rdf:value 0 ] , [ rdfs:label "1/8" ; rdf:value 1 ] , [ rdfs:label "1/4" ; rdf:value 2 ] , [ rdfs:label "1/2" ; rdf:value 3 ] , [ rdfs:label "1" ; rdf:value 4 ] , [ rdfs:label "2" ; rdf:value 5 ] , [ rdfs:label "4" ; rdf:value 6 ] , [ rdfs:label "8" ; rdf:value 7 ] , [ rdfs:label "16" ; rdf:value 8 ] ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 7 ; lv2:symbol "knob1" ; lv2:name "DUTY" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 8 ; lv2:symbol "knob2" ; lv2:name "SWING" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 9 ; lv2:symbol "btn1" ; lv2:name "LOW CUT" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:portProperty lv2:toggled ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 10 ; lv2:symbol "btn2" ; lv2:name "HI CUT" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:portProperty lv2:toggled ] .
+
+<urn:proclub:fx:roll>
+    a lv2:Plugin , lv2:DelayPlugin ;
+    doap:name "PC ROLL" ;
+    doap:license <LICENSE.txt> ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort , lv2:InputPort ; lv2:index 0 ; lv2:symbol "in_l" ; lv2:name "In L" ] ,
+        [ a lv2:AudioPort , lv2:InputPort ; lv2:index 1 ; lv2:symbol "in_r" ; lv2:name "In R" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 2 ; lv2:symbol "out_l" ; lv2:name "Out L" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 3 ; lv2:symbol "out_r" ; lv2:name "Out R" ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 4 ; lv2:symbol "bpm" ; lv2:name "BPM (0 = AUTO)" ; lv2:default 0.0 ; lv2:minimum 0.0 ; lv2:maximum 300.0 ; units:unit units:bpm ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 5 ; lv2:symbol "level" ; lv2:name "LEVEL/DEPTH" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 6 ; lv2:symbol "beat" ; lv2:name "BEAT" ; lv2:default 4 ; lv2:minimum 0 ; lv2:maximum 8 ; lv2:portProperty lv2:integer , lv2:enumeration ; lv2:scalePoint [ rdfs:label "1/16" ; rdf:value 0 ] , [ rdfs:label "1/8" ; rdf:value 1 ] , [ rdfs:label "1/4" ; rdf:value 2 ] , [ rdfs:label "1/2" ; rdf:value 3 ] , [ rdfs:label "1" ; rdf:value 4 ] , [ rdfs:label "2" ; rdf:value 5 ] , [ rdfs:label "4" ; rdf:value 6 ] , [ rdfs:label "8" ; rdf:value 7 ] , [ rdfs:label "16" ; rdf:value 8 ] ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 7 ; lv2:symbol "knob1" ; lv2:name "DUTY" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 8 ; lv2:symbol "knob2" ; lv2:name "SWING" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 9 ; lv2:symbol "btn1" ; lv2:name "LOW CUT" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:portProperty lv2:toggled ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 10 ; lv2:symbol "btn2" ; lv2:name "HI CUT" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:portProperty lv2:toggled ] .
+
+<urn:proclub:fx:rev_roll>
+    a lv2:Plugin , lv2:DelayPlugin ;
+    doap:name "PC REV ROLL" ;
+    doap:license <LICENSE.txt> ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort , lv2:InputPort ; lv2:index 0 ; lv2:symbol "in_l" ; lv2:name "In L" ] ,
+        [ a lv2:AudioPort , lv2:InputPort ; lv2:index 1 ; lv2:symbol "in_r" ; lv2:name "In R" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 2 ; lv2:symbol "out_l" ; lv2:name "Out L" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 3 ; lv2:symbol "out_r" ; lv2:name "Out R" ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 4 ; lv2:symbol "bpm" ; lv2:name "BPM (0 = AUTO)" ; lv2:default 0.0 ; lv2:minimum 0.0 ; lv2:maximum 300.0 ; units:unit units:bpm ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 5 ; lv2:symbol "level" ; lv2:name "LEVEL/DEPTH" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 6 ; lv2:symbol "beat" ; lv2:name "BEAT" ; lv2:default 4 ; lv2:minimum 0 ; lv2:maximum 8 ; lv2:portProperty lv2:integer , lv2:enumeration ; lv2:scalePoint [ rdfs:label "1/16" ; rdf:value 0 ] , [ rdfs:label "1/8" ; rdf:value 1 ] , [ rdfs:label "1/4" ; rdf:value 2 ] , [ rdfs:label "1/2" ; rdf:value 3 ] , [ rdfs:label "1" ; rdf:value 4 ] , [ rdfs:label "2" ; rdf:value 5 ] , [ rdfs:label "4" ; rdf:value 6 ] , [ rdfs:label "8" ; rdf:value 7 ] , [ rdfs:label "16" ; rdf:value 8 ] ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 7 ; lv2:symbol "knob1" ; lv2:name "DUTY" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 8 ; lv2:symbol "knob2" ; lv2:name "SWING" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 9 ; lv2:symbol "btn1" ; lv2:name "LOW CUT" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:portProperty lv2:toggled ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 10 ; lv2:symbol "btn2" ; lv2:name "HI CUT" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:portProperty lv2:toggled ] .
+
+<urn:proclub:fx:robot>
+    a lv2:Plugin , lv2:DelayPlugin ;
+    doap:name "PC ROBOT" ;
+    doap:license <LICENSE.txt> ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort , lv2:InputPort ; lv2:index 0 ; lv2:symbol "in_l" ; lv2:name "In L" ] ,
+        [ a lv2:AudioPort , lv2:InputPort ; lv2:index 1 ; lv2:symbol "in_r" ; lv2:name "In R" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 2 ; lv2:symbol "out_l" ; lv2:name "Out L" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 3 ; lv2:symbol "out_r" ; lv2:name "Out R" ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 4 ; lv2:symbol "bpm" ; lv2:name "BPM (0 = AUTO)" ; lv2:default 0.0 ; lv2:minimum 0.0 ; lv2:maximum 300.0 ; units:unit units:bpm ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 5 ; lv2:symbol "level" ; lv2:name "LEVEL/DEPTH" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 6 ; lv2:symbol "beat" ; lv2:name "VALUE" ; lv2:default 3 ; lv2:minimum 0 ; lv2:maximum 6 ; lv2:portProperty lv2:integer , lv2:enumeration ; lv2:scalePoint [ rdfs:label "-50%" ; rdf:value 0 ] , [ rdfs:label "-37%" ; rdf:value 1 ] , [ rdfs:label "-25%" ; rdf:value 2 ] , [ rdfs:label "0%" ; rdf:value 3 ] , [ rdfs:label "26%" ; rdf:value 4 ] , [ rdfs:label "50%" ; rdf:value 5 ] , [ rdfs:label "100%" ; rdf:value 6 ] ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 7 ; lv2:symbol "knob1" ; lv2:name "PITCH" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 8 ; lv2:symbol "knob2" ; lv2:name "MOD" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 9 ; lv2:symbol "btn1" ; lv2:name "LOW CUT" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:portProperty lv2:toggled ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 10 ; lv2:symbol "btn2" ; lv2:name "HI CUT" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:portProperty lv2:toggled ] .
+
+<urn:proclub:fx:pitch>
+    a lv2:Plugin , lv2:DelayPlugin ;
+    doap:name "PC PITCH" ;
+    doap:license <LICENSE.txt> ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort , lv2:InputPort ; lv2:index 0 ; lv2:symbol "in_l" ; lv2:name "In L" ] ,
+        [ a lv2:AudioPort , lv2:InputPort ; lv2:index 1 ; lv2:symbol "in_r" ; lv2:name "In R" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 2 ; lv2:symbol "out_l" ; lv2:name "Out L" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 3 ; lv2:symbol "out_r" ; lv2:name "Out R" ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 4 ; lv2:symbol "bpm" ; lv2:name "BPM (0 = AUTO)" ; lv2:default 0.0 ; lv2:minimum 0.0 ; lv2:maximum 300.0 ; units:unit units:bpm ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 5 ; lv2:symbol "level" ; lv2:name "LEVEL/DEPTH" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 6 ; lv2:symbol "beat" ; lv2:name "VALUE" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 6 ; lv2:portProperty lv2:integer , lv2:enumeration ; lv2:scalePoint [ rdfs:label "-50%" ; rdf:value 0 ] , [ rdfs:label "-37%" ; rdf:value 1 ] , [ rdfs:label "-25%" ; rdf:value 2 ] , [ rdfs:label "0%" ; rdf:value 3 ] , [ rdfs:label "26%" ; rdf:value 4 ] , [ rdfs:label "50%" ; rdf:value 5 ] , [ rdfs:label "100%" ; rdf:value 6 ] ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 7 ; lv2:symbol "knob1" ; lv2:name "PITCH" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 8 ; lv2:symbol "btn1" ; lv2:name "LOW CUT" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:portProperty lv2:toggled ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 9 ; lv2:symbol "btn2" ; lv2:name "HI CUT" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:portProperty lv2:toggled ] .
+
+<urn:proclub:fx:enigma_jet>
+    a lv2:Plugin , lv2:DelayPlugin ;
+    doap:name "PC ENIGMA JET" ;
+    doap:license <LICENSE.txt> ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort , lv2:InputPort ; lv2:index 0 ; lv2:symbol "in_l" ; lv2:name "In L" ] ,
+        [ a lv2:AudioPort , lv2:InputPort ; lv2:index 1 ; lv2:symbol "in_r" ; lv2:name "In R" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 2 ; lv2:symbol "out_l" ; lv2:name "Out L" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 3 ; lv2:symbol "out_r" ; lv2:name "Out R" ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 4 ; lv2:symbol "bpm" ; lv2:name "BPM (0 = AUTO)" ; lv2:default 0.0 ; lv2:minimum 0.0 ; lv2:maximum 300.0 ; units:unit units:bpm ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 5 ; lv2:symbol "level" ; lv2:name "LEVEL/DEPTH" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 6 ; lv2:symbol "beat" ; lv2:name "BEAT" ; lv2:default 17 ; lv2:minimum 0 ; lv2:maximum 21 ; lv2:portProperty lv2:integer , lv2:enumeration ; lv2:scalePoint [ rdfs:label "-64" ; rdf:value 0 ] , [ rdfs:label "-32" ; rdf:value 1 ] , [ rdfs:label "-16" ; rdf:value 2 ] , [ rdfs:label "-8" ; rdf:value 3 ] , [ rdfs:label "-4" ; rdf:value 4 ] , [ rdfs:label "-2" ; rdf:value 5 ] , [ rdfs:label "-1" ; rdf:value 6 ] , [ rdfs:label "-1/2" ; rdf:value 7 ] , [ rdfs:label "-1/4" ; rdf:value 8 ] , [ rdfs:label "-1/8" ; rdf:value 9 ] , [ rdfs:label "-1/16" ; rdf:value 10 ] , [ rdfs:label "+1/16" ; rdf:value 11 ] , [ rdfs:label "+1/8" ; rdf:value 12 ] , [ rdfs:label "+1/4" ; rdf:value 13 ] , [ rdfs:label "+1/2" ; rdf:value 14 ] , [ rdfs:label "+1" ; rdf:value 15 ] , [ rdfs:label "+2" ; rdf:value 16 ] , [ rdfs:label "+4" ; rdf:value 17 ] , [ rdfs:label "+8" ; rdf:value 18 ] , [ rdfs:label "+16" ; rdf:value 19 ] , [ rdfs:label "+32" ; rdf:value 20 ] , [ rdfs:label "+64" ; rdf:value 21 ] ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 7 ; lv2:symbol "knob1" ; lv2:name "FEEDBACK" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 8 ; lv2:symbol "knob2" ; lv2:name "MOD" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 9 ; lv2:symbol "btn1" ; lv2:name "REV" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:portProperty lv2:toggled ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 10 ; lv2:symbol "btn2" ; lv2:name "FREEZE" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:portProperty lv2:toggled ] .
+
+<urn:proclub:fx:mobius_saw>
+    a lv2:Plugin , lv2:DelayPlugin ;
+    doap:name "PC MOBIUS SAW" ;
+    doap:license <LICENSE.txt> ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort , lv2:InputPort ; lv2:index 0 ; lv2:symbol "in_l" ; lv2:name "In L" ] ,
+        [ a lv2:AudioPort , lv2:InputPort ; lv2:index 1 ; lv2:symbol "in_r" ; lv2:name "In R" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 2 ; lv2:symbol "out_l" ; lv2:name "Out L" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 3 ; lv2:symbol "out_r" ; lv2:name "Out R" ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 4 ; lv2:symbol "bpm" ; lv2:name "BPM (0 = AUTO)" ; lv2:default 0.0 ; lv2:minimum 0.0 ; lv2:maximum 300.0 ; units:unit units:bpm ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 5 ; lv2:symbol "level" ; lv2:name "LEVEL/DEPTH" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 6 ; lv2:symbol "beat" ; lv2:name "BEAT" ; lv2:default 17 ; lv2:minimum 0 ; lv2:maximum 21 ; lv2:portProperty lv2:integer , lv2:enumeration ; lv2:scalePoint [ rdfs:label "-64" ; rdf:value 0 ] , [ rdfs:label "-32" ; rdf:value 1 ] , [ rdfs:label "-16" ; rdf:value 2 ] , [ rdfs:label "-8" ; rdf:value 3 ] , [ rdfs:label "-4" ; rdf:value 4 ] , [ rdfs:label "-2" ; rdf:value 5 ] , [ rdfs:label "-1" ; rdf:value 6 ] , [ rdfs:label "-1/2" ; rdf:value 7 ] , [ rdfs:label "-1/4" ; rdf:value 8 ] , [ rdfs:label "-1/8" ; rdf:value 9 ] , [ rdfs:label "-1/16" ; rdf:value 10 ] , [ rdfs:label "+1/16" ; rdf:value 11 ] , [ rdfs:label "+1/8" ; rdf:value 12 ] , [ rdfs:label "+1/4" ; rdf:value 13 ] , [ rdfs:label "+1/2" ; rdf:value 14 ] , [ rdfs:label "+1" ; rdf:value 15 ] , [ rdfs:label "+2" ; rdf:value 16 ] , [ rdfs:label "+4" ; rdf:value 17 ] , [ rdfs:label "+8" ; rdf:value 18 ] , [ rdfs:label "+16" ; rdf:value 19 ] , [ rdfs:label "+32" ; rdf:value 20 ] , [ rdfs:label "+64" ; rdf:value 21 ] ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 7 ; lv2:symbol "knob1" ; lv2:name "ECHO LEVEL" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 8 ; lv2:symbol "knob2" ; lv2:name "MOD" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 9 ; lv2:symbol "btn1" ; lv2:name "REV" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:portProperty lv2:toggled ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 10 ; lv2:symbol "btn2" ; lv2:name "FREEZE" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:portProperty lv2:toggled ] .
+
+<urn:proclub:fx:mobius_tri>
+    a lv2:Plugin , lv2:DelayPlugin ;
+    doap:name "PC MOBIUS TRI" ;
+    doap:license <LICENSE.txt> ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort , lv2:InputPort ; lv2:index 0 ; lv2:symbol "in_l" ; lv2:name "In L" ] ,
+        [ a lv2:AudioPort , lv2:InputPort ; lv2:index 1 ; lv2:symbol "in_r" ; lv2:name "In R" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 2 ; lv2:symbol "out_l" ; lv2:name "Out L" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 3 ; lv2:symbol "out_r" ; lv2:name "Out R" ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 4 ; lv2:symbol "bpm" ; lv2:name "BPM (0 = AUTO)" ; lv2:default 0.0 ; lv2:minimum 0.0 ; lv2:maximum 300.0 ; units:unit units:bpm ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 5 ; lv2:symbol "level" ; lv2:name "LEVEL/DEPTH" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 6 ; lv2:symbol "beat" ; lv2:name "BEAT" ; lv2:default 17 ; lv2:minimum 0 ; lv2:maximum 21 ; lv2:portProperty lv2:integer , lv2:enumeration ; lv2:scalePoint [ rdfs:label "-64" ; rdf:value 0 ] , [ rdfs:label "-32" ; rdf:value 1 ] , [ rdfs:label "-16" ; rdf:value 2 ] , [ rdfs:label "-8" ; rdf:value 3 ] , [ rdfs:label "-4" ; rdf:value 4 ] , [ rdfs:label "-2" ; rdf:value 5 ] , [ rdfs:label "-1" ; rdf:value 6 ] , [ rdfs:label "-1/2" ; rdf:value 7 ] , [ rdfs:label "-1/4" ; rdf:value 8 ] , [ rdfs:label "-1/8" ; rdf:value 9 ] , [ rdfs:label "-1/16" ; rdf:value 10 ] , [ rdfs:label "+1/16" ; rdf:value 11 ] , [ rdfs:label "+1/8" ; rdf:value 12 ] , [ rdfs:label "+1/4" ; rdf:value 13 ] , [ rdfs:label "+1/2" ; rdf:value 14 ] , [ rdfs:label "+1" ; rdf:value 15 ] , [ rdfs:label "+2" ; rdf:value 16 ] , [ rdfs:label "+4" ; rdf:value 17 ] , [ rdfs:label "+8" ; rdf:value 18 ] , [ rdfs:label "+16" ; rdf:value 19 ] , [ rdfs:label "+32" ; rdf:value 20 ] , [ rdfs:label "+64" ; rdf:value 21 ] ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 7 ; lv2:symbol "knob1" ; lv2:name "ECHO LEVEL" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 8 ; lv2:symbol "knob2" ; lv2:name "MOD" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 9 ; lv2:symbol "btn1" ; lv2:name "REV" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:portProperty lv2:toggled ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 10 ; lv2:symbol "btn2" ; lv2:name "FREEZE" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:portProperty lv2:toggled ] .
+
+<urn:proclub:fx:low_cut_echo>
+    a lv2:Plugin , lv2:DelayPlugin ;
+    doap:name "PC LOW CUT ECHO" ;
+    doap:license <LICENSE.txt> ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort , lv2:InputPort ; lv2:index 0 ; lv2:symbol "in_l" ; lv2:name "In L" ] ,
+        [ a lv2:AudioPort , lv2:InputPort ; lv2:index 1 ; lv2:symbol "in_r" ; lv2:name "In R" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 2 ; lv2:symbol "out_l" ; lv2:name "Out L" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 3 ; lv2:symbol "out_r" ; lv2:name "Out R" ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 4 ; lv2:symbol "bpm" ; lv2:name "BPM (0 = AUTO)" ; lv2:default 0.0 ; lv2:minimum 0.0 ; lv2:maximum 300.0 ; units:unit units:bpm ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 5 ; lv2:symbol "level" ; lv2:name "LEVEL/DEPTH" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 6 ; lv2:symbol "beat" ; lv2:name "BEAT" ; lv2:default 5 ; lv2:minimum 0 ; lv2:maximum 9 ; lv2:portProperty lv2:integer , lv2:enumeration ; lv2:scalePoint [ rdfs:label "1/16" ; rdf:value 0 ] , [ rdfs:label "1/8" ; rdf:value 1 ] , [ rdfs:label "1/4" ; rdf:value 2 ] , [ rdfs:label "1/2" ; rdf:value 3 ] , [ rdfs:label "3/4" ; rdf:value 4 ] , [ rdfs:label "1" ; rdf:value 5 ] , [ rdfs:label "2" ; rdf:value 6 ] , [ rdfs:label "4" ; rdf:value 7 ] , [ rdfs:label "8" ; rdf:value 8 ] , [ rdfs:label "16" ; rdf:value 9 ] ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 7 ; lv2:symbol "knob1" ; lv2:name "FEEDBACK" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 8 ; lv2:symbol "knob2" ; lv2:name "SWING" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 9 ; lv2:symbol "btn1" ; lv2:name "REV" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:portProperty lv2:toggled ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 10 ; lv2:symbol "btn2" ; lv2:name "FREEZE" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:portProperty lv2:toggled ] .
+
+<urn:proclub:fx:ping_pong>
+    a lv2:Plugin , lv2:DelayPlugin ;
+    doap:name "PC PING PONG" ;
+    doap:license <LICENSE.txt> ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort , lv2:InputPort ; lv2:index 0 ; lv2:symbol "in_l" ; lv2:name "In L" ] ,
+        [ a lv2:AudioPort , lv2:InputPort ; lv2:index 1 ; lv2:symbol "in_r" ; lv2:name "In R" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 2 ; lv2:symbol "out_l" ; lv2:name "Out L" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 3 ; lv2:symbol "out_r" ; lv2:name "Out R" ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 4 ; lv2:symbol "bpm" ; lv2:name "BPM (0 = AUTO)" ; lv2:default 0.0 ; lv2:minimum 0.0 ; lv2:maximum 300.0 ; units:unit units:bpm ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 5 ; lv2:symbol "level" ; lv2:name "LEVEL/DEPTH" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 6 ; lv2:symbol "beat" ; lv2:name "BEAT" ; lv2:default 5 ; lv2:minimum 0 ; lv2:maximum 9 ; lv2:portProperty lv2:integer , lv2:enumeration ; lv2:scalePoint [ rdfs:label "1/16" ; rdf:value 0 ] , [ rdfs:label "1/8" ; rdf:value 1 ] , [ rdfs:label "1/4" ; rdf:value 2 ] , [ rdfs:label "1/2" ; rdf:value 3 ] , [ rdfs:label "3/4" ; rdf:value 4 ] , [ rdfs:label "1" ; rdf:value 5 ] , [ rdfs:label "2" ; rdf:value 6 ] , [ rdfs:label "4" ; rdf:value 7 ] , [ rdfs:label "8" ; rdf:value 8 ] , [ rdfs:label "16" ; rdf:value 9 ] ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 7 ; lv2:symbol "knob1" ; lv2:name "FEEDBACK" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 8 ; lv2:symbol "knob2" ; lv2:name "FILTER" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 9 ; lv2:symbol "btn1" ; lv2:name "REV" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:portProperty lv2:toggled ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 10 ; lv2:symbol "btn2" ; lv2:name "FREEZE" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:portProperty lv2:toggled ] .
+
+<urn:proclub:fx:helix>
+    a lv2:Plugin , lv2:DelayPlugin ;
+    doap:name "PC HELIX" ;
+    doap:license <LICENSE.txt> ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort , lv2:InputPort ; lv2:index 0 ; lv2:symbol "in_l" ; lv2:name "In L" ] ,
+        [ a lv2:AudioPort , lv2:InputPort ; lv2:index 1 ; lv2:symbol "in_r" ; lv2:name "In R" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 2 ; lv2:symbol "out_l" ; lv2:name "Out L" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 3 ; lv2:symbol "out_r" ; lv2:name "Out R" ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 4 ; lv2:symbol "bpm" ; lv2:name "BPM (0 = AUTO)" ; lv2:default 0.0 ; lv2:minimum 0.0 ; lv2:maximum 300.0 ; units:unit units:bpm ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 5 ; lv2:symbol "level" ; lv2:name "LEVEL/DEPTH" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 6 ; lv2:symbol "beat" ; lv2:name "BEAT" ; lv2:default 4 ; lv2:minimum 0 ; lv2:maximum 8 ; lv2:portProperty lv2:integer , lv2:enumeration ; lv2:scalePoint [ rdfs:label "1/16" ; rdf:value 0 ] , [ rdfs:label "1/8" ; rdf:value 1 ] , [ rdfs:label "1/4" ; rdf:value 2 ] , [ rdfs:label "1/2" ; rdf:value 3 ] , [ rdfs:label "1" ; rdf:value 4 ] , [ rdfs:label "2" ; rdf:value 5 ] , [ rdfs:label "4" ; rdf:value 6 ] , [ rdfs:label "8" ; rdf:value 7 ] , [ rdfs:label "16" ; rdf:value 8 ] ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 7 ; lv2:symbol "knob1" ; lv2:name "TIME" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 8 ; lv2:symbol "knob2" ; lv2:name "SPEED" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 9 ; lv2:symbol "btn1" ; lv2:name "LOW CUT" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:portProperty lv2:toggled ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 10 ; lv2:symbol "btn2" ; lv2:name "HI CUT" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:portProperty lv2:toggled ] .
+
+<urn:proclub:fx:vinyl_brake>
+    a lv2:Plugin , lv2:DelayPlugin ;
+    doap:name "PC VINYL BRAKE" ;
+    doap:license <LICENSE.txt> ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort , lv2:InputPort ; lv2:index 0 ; lv2:symbol "in_l" ; lv2:name "In L" ] ,
+        [ a lv2:AudioPort , lv2:InputPort ; lv2:index 1 ; lv2:symbol "in_r" ; lv2:name "In R" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 2 ; lv2:symbol "out_l" ; lv2:name "Out L" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 3 ; lv2:symbol "out_r" ; lv2:name "Out R" ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 4 ; lv2:symbol "bpm" ; lv2:name "BPM (0 = AUTO)" ; lv2:default 0.0 ; lv2:minimum 0.0 ; lv2:maximum 300.0 ; units:unit units:bpm ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 5 ; lv2:symbol "level" ; lv2:name "LEVEL/DEPTH" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 6 ; lv2:symbol "beat" ; lv2:name "BEAT" ; lv2:default 6 ; lv2:minimum 0 ; lv2:maximum 8 ; lv2:portProperty lv2:integer , lv2:enumeration ; lv2:scalePoint [ rdfs:label "1/16" ; rdf:value 0 ] , [ rdfs:label "1/8" ; rdf:value 1 ] , [ rdfs:label "1/4" ; rdf:value 2 ] , [ rdfs:label "1/2" ; rdf:value 3 ] , [ rdfs:label "1" ; rdf:value 4 ] , [ rdfs:label "2" ; rdf:value 5 ] , [ rdfs:label "4" ; rdf:value 6 ] , [ rdfs:label "8" ; rdf:value 7 ] , [ rdfs:label "16" ; rdf:value 8 ] ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 7 ; lv2:symbol "knob1" ; lv2:name "REPEAT" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 8 ; lv2:symbol "knob2" ; lv2:name "ECHO" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 9 ; lv2:symbol "btn1" ; lv2:name "ON" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:portProperty lv2:toggled ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 10 ; lv2:symbol "btn2" ; lv2:name "BPF" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:portProperty lv2:toggled ] .
+
+<urn:proclub:fx:stretch>
+    a lv2:Plugin , lv2:DelayPlugin ;
+    doap:name "PC STRETCH" ;
+    doap:license <LICENSE.txt> ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort , lv2:InputPort ; lv2:index 0 ; lv2:symbol "in_l" ; lv2:name "In L" ] ,
+        [ a lv2:AudioPort , lv2:InputPort ; lv2:index 1 ; lv2:symbol "in_r" ; lv2:name "In R" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 2 ; lv2:symbol "out_l" ; lv2:name "Out L" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 3 ; lv2:symbol "out_r" ; lv2:name "Out R" ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 4 ; lv2:symbol "bpm" ; lv2:name "BPM (0 = AUTO)" ; lv2:default 0.0 ; lv2:minimum 0.0 ; lv2:maximum 300.0 ; units:unit units:bpm ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 5 ; lv2:symbol "level" ; lv2:name "LEVEL/DEPTH" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 6 ; lv2:symbol "beat" ; lv2:name "BEAT" ; lv2:default 5 ; lv2:minimum 0 ; lv2:maximum 8 ; lv2:portProperty lv2:integer , lv2:enumeration ; lv2:scalePoint [ rdfs:label "1/16" ; rdf:value 0 ] , [ rdfs:label "1/8" ; rdf:value 1 ] , [ rdfs:label "1/4" ; rdf:value 2 ] , [ rdfs:label "1/2" ; rdf:value 3 ] , [ rdfs:label "1" ; rdf:value 4 ] , [ rdfs:label "2" ; rdf:value 5 ] , [ rdfs:label "4" ; rdf:value 6 ] , [ rdfs:label "8" ; rdf:value 7 ] , [ rdfs:label "16" ; rdf:value 8 ] ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 7 ; lv2:symbol "knob1" ; lv2:name "LOW / HI CUT" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 8 ; lv2:symbol "btn1" ; lv2:name "REPITCH" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:portProperty lv2:toggled ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 9 ; lv2:symbol "btn2" ; lv2:name "BPF" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:portProperty lv2:toggled ] .
+
+<urn:proclub:fx:bpf_echo>
+    a lv2:Plugin , lv2:DelayPlugin ;
+    doap:name "PC BPF ECHO" ;
+    doap:license <LICENSE.txt> ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort , lv2:InputPort ; lv2:index 0 ; lv2:symbol "in_l" ; lv2:name "In L" ] ,
+        [ a lv2:AudioPort , lv2:InputPort ; lv2:index 1 ; lv2:symbol "in_r" ; lv2:name "In R" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 2 ; lv2:symbol "out_l" ; lv2:name "Out L" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 3 ; lv2:symbol "out_r" ; lv2:name "Out R" ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 4 ; lv2:symbol "bpm" ; lv2:name "BPM (0 = AUTO)" ; lv2:default 0.0 ; lv2:minimum 0.0 ; lv2:maximum 300.0 ; units:unit units:bpm ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 5 ; lv2:symbol "level" ; lv2:name "LEVEL/DEPTH" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 6 ; lv2:symbol "knob1" ; lv2:name "ECHO MIX" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 7 ; lv2:symbol "knob2" ; lv2:name "MOD" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 8 ; lv2:symbol "btn1" ; lv2:name "REV" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:portProperty lv2:toggled ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 9 ; lv2:symbol "btn2" ; lv2:name "FREEZE" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:portProperty lv2:toggled ] .
+
+<urn:proclub:fx:noise>
+    a lv2:Plugin , lv2:DelayPlugin ;
+    doap:name "PC NOISE" ;
+    doap:license <LICENSE.txt> ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort , lv2:InputPort ; lv2:index 0 ; lv2:symbol "in_l" ; lv2:name "In L" ] ,
+        [ a lv2:AudioPort , lv2:InputPort ; lv2:index 1 ; lv2:symbol "in_r" ; lv2:name "In R" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 2 ; lv2:symbol "out_l" ; lv2:name "Out L" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 3 ; lv2:symbol "out_r" ; lv2:name "Out R" ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 4 ; lv2:symbol "bpm" ; lv2:name "BPM (0 = AUTO)" ; lv2:default 0.0 ; lv2:minimum 0.0 ; lv2:maximum 300.0 ; units:unit units:bpm ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 5 ; lv2:symbol "level" ; lv2:name "LEVEL/DEPTH" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 6 ; lv2:symbol "knob1" ; lv2:name "VOL" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 7 ; lv2:symbol "knob2" ; lv2:name "MOD" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 8 ; lv2:symbol "btn1" ; lv2:name "CRUSH" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:portProperty lv2:toggled ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 9 ; lv2:symbol "btn2" ; lv2:name "FREEZE" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:portProperty lv2:toggled ] .
+
+<urn:proclub:fx:spiral_up>
+    a lv2:Plugin , lv2:DelayPlugin ;
+    doap:name "PC SPIRAL UP" ;
+    doap:license <LICENSE.txt> ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort , lv2:InputPort ; lv2:index 0 ; lv2:symbol "in_l" ; lv2:name "In L" ] ,
+        [ a lv2:AudioPort , lv2:InputPort ; lv2:index 1 ; lv2:symbol "in_r" ; lv2:name "In R" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 2 ; lv2:symbol "out_l" ; lv2:name "Out L" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 3 ; lv2:symbol "out_r" ; lv2:name "Out R" ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 4 ; lv2:symbol "bpm" ; lv2:name "BPM (0 = AUTO)" ; lv2:default 0.0 ; lv2:minimum 0.0 ; lv2:maximum 300.0 ; units:unit units:bpm ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 5 ; lv2:symbol "level" ; lv2:name "LEVEL/DEPTH" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 6 ; lv2:symbol "knob1" ; lv2:name "ECHO MIX" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 7 ; lv2:symbol "knob2" ; lv2:name "PITCH" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 8 ; lv2:symbol "btn1" ; lv2:name "LOW CUT" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:portProperty lv2:toggled ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 9 ; lv2:symbol "btn2" ; lv2:name "HI CUT" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:portProperty lv2:toggled ] .
+
+<urn:proclub:fx:reverb_up>
+    a lv2:Plugin , lv2:DelayPlugin ;
+    doap:name "PC REVERB UP" ;
+    doap:license <LICENSE.txt> ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort , lv2:InputPort ; lv2:index 0 ; lv2:symbol "in_l" ; lv2:name "In L" ] ,
+        [ a lv2:AudioPort , lv2:InputPort ; lv2:index 1 ; lv2:symbol "in_r" ; lv2:name "In R" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 2 ; lv2:symbol "out_l" ; lv2:name "Out L" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 3 ; lv2:symbol "out_r" ; lv2:name "Out R" ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 4 ; lv2:symbol "bpm" ; lv2:name "BPM (0 = AUTO)" ; lv2:default 0.0 ; lv2:minimum 0.0 ; lv2:maximum 300.0 ; units:unit units:bpm ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 5 ; lv2:symbol "level" ; lv2:name "LEVEL/DEPTH" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 6 ; lv2:symbol "knob1" ; lv2:name "TIME" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 7 ; lv2:symbol "knob2" ; lv2:name "HPF" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 8 ; lv2:symbol "btn1" ; lv2:name "LOW CUT" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:portProperty lv2:toggled ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 9 ; lv2:symbol "btn2" ; lv2:name "HI CUT" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:portProperty lv2:toggled ] .
+
+<urn:proclub:fx:hpf_echo>
+    a lv2:Plugin , lv2:DelayPlugin ;
+    doap:name "PC HPF ECHO" ;
+    doap:license <LICENSE.txt> ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort , lv2:InputPort ; lv2:index 0 ; lv2:symbol "in_l" ; lv2:name "In L" ] ,
+        [ a lv2:AudioPort , lv2:InputPort ; lv2:index 1 ; lv2:symbol "in_r" ; lv2:name "In R" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 2 ; lv2:symbol "out_l" ; lv2:name "Out L" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 3 ; lv2:symbol "out_r" ; lv2:name "Out R" ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 4 ; lv2:symbol "bpm" ; lv2:name "BPM (0 = AUTO)" ; lv2:default 0.0 ; lv2:minimum 0.0 ; lv2:maximum 300.0 ; units:unit units:bpm ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 5 ; lv2:symbol "level" ; lv2:name "LEVEL/DEPTH" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 6 ; lv2:symbol "knob1" ; lv2:name "ECHO MIX" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 7 ; lv2:symbol "knob2" ; lv2:name "MOD" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 8 ; lv2:symbol "btn1" ; lv2:name "REV" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:portProperty lv2:toggled ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 9 ; lv2:symbol "btn2" ; lv2:name "FREEZE" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:portProperty lv2:toggled ] .
+
+<urn:proclub:fx:lpf_echo>
+    a lv2:Plugin , lv2:DelayPlugin ;
+    doap:name "PC LPF ECHO" ;
+    doap:license <LICENSE.txt> ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort , lv2:InputPort ; lv2:index 0 ; lv2:symbol "in_l" ; lv2:name "In L" ] ,
+        [ a lv2:AudioPort , lv2:InputPort ; lv2:index 1 ; lv2:symbol "in_r" ; lv2:name "In R" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 2 ; lv2:symbol "out_l" ; lv2:name "Out L" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 3 ; lv2:symbol "out_r" ; lv2:name "Out R" ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 4 ; lv2:symbol "bpm" ; lv2:name "BPM (0 = AUTO)" ; lv2:default 0.0 ; lv2:minimum 0.0 ; lv2:maximum 300.0 ; units:unit units:bpm ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 5 ; lv2:symbol "level" ; lv2:name "LEVEL/DEPTH" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 6 ; lv2:symbol "knob1" ; lv2:name "ECHO MIX" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 7 ; lv2:symbol "knob2" ; lv2:name "MOD" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 8 ; lv2:symbol "btn1" ; lv2:name "REV" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:portProperty lv2:toggled ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 9 ; lv2:symbol "btn2" ; lv2:name "FREEZE" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:portProperty lv2:toggled ] .
+
+<urn:proclub:fx:crush_echo>
+    a lv2:Plugin , lv2:DelayPlugin ;
+    doap:name "PC CRUSH ECHO" ;
+    doap:license <LICENSE.txt> ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort , lv2:InputPort ; lv2:index 0 ; lv2:symbol "in_l" ; lv2:name "In L" ] ,
+        [ a lv2:AudioPort , lv2:InputPort ; lv2:index 1 ; lv2:symbol "in_r" ; lv2:name "In R" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 2 ; lv2:symbol "out_l" ; lv2:name "Out L" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 3 ; lv2:symbol "out_r" ; lv2:name "Out R" ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 4 ; lv2:symbol "bpm" ; lv2:name "BPM (0 = AUTO)" ; lv2:default 0.0 ; lv2:minimum 0.0 ; lv2:maximum 300.0 ; units:unit units:bpm ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 5 ; lv2:symbol "level" ; lv2:name "LEVEL/DEPTH" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 6 ; lv2:symbol "knob1" ; lv2:name "ECHO MIX" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 7 ; lv2:symbol "knob2" ; lv2:name "MOD" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 8 ; lv2:symbol "btn1" ; lv2:name "REV" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:portProperty lv2:toggled ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 9 ; lv2:symbol "btn2" ; lv2:name "FREEZE" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:portProperty lv2:toggled ] .
+
+<urn:proclub:fx:spiral_down>
+    a lv2:Plugin , lv2:DelayPlugin ;
+    doap:name "PC SPIRAL DOWN" ;
+    doap:license <LICENSE.txt> ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort , lv2:InputPort ; lv2:index 0 ; lv2:symbol "in_l" ; lv2:name "In L" ] ,
+        [ a lv2:AudioPort , lv2:InputPort ; lv2:index 1 ; lv2:symbol "in_r" ; lv2:name "In R" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 2 ; lv2:symbol "out_l" ; lv2:name "Out L" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 3 ; lv2:symbol "out_r" ; lv2:name "Out R" ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 4 ; lv2:symbol "bpm" ; lv2:name "BPM (0 = AUTO)" ; lv2:default 0.0 ; lv2:minimum 0.0 ; lv2:maximum 300.0 ; units:unit units:bpm ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 5 ; lv2:symbol "level" ; lv2:name "LEVEL/DEPTH" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 6 ; lv2:symbol "knob1" ; lv2:name "ECHO MIX" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 7 ; lv2:symbol "knob2" ; lv2:name "PITCH" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 8 ; lv2:symbol "btn1" ; lv2:name "LOW CUT" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:portProperty lv2:toggled ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 9 ; lv2:symbol "btn2" ; lv2:name "HI CUT" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:portProperty lv2:toggled ] .
+
+<urn:proclub:fx:reverb_down>
+    a lv2:Plugin , lv2:DelayPlugin ;
+    doap:name "PC REVERB DOWN" ;
+    doap:license <LICENSE.txt> ;
+    lv2:optionalFeature lv2:hardRTCapable ;
+    lv2:port [ a lv2:AudioPort , lv2:InputPort ; lv2:index 0 ; lv2:symbol "in_l" ; lv2:name "In L" ] ,
+        [ a lv2:AudioPort , lv2:InputPort ; lv2:index 1 ; lv2:symbol "in_r" ; lv2:name "In R" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 2 ; lv2:symbol "out_l" ; lv2:name "Out L" ] ,
+        [ a lv2:AudioPort , lv2:OutputPort ; lv2:index 3 ; lv2:symbol "out_r" ; lv2:name "Out R" ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 4 ; lv2:symbol "bpm" ; lv2:name "BPM (0 = AUTO)" ; lv2:default 0.0 ; lv2:minimum 0.0 ; lv2:maximum 300.0 ; units:unit units:bpm ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 5 ; lv2:symbol "level" ; lv2:name "LEVEL/DEPTH" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 6 ; lv2:symbol "knob1" ; lv2:name "TIME" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 7 ; lv2:symbol "knob2" ; lv2:name "LPF" ; lv2:default 0.5 ; lv2:minimum 0.0 ; lv2:maximum 1.0 ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 8 ; lv2:symbol "btn1" ; lv2:name "LOW CUT" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:portProperty lv2:toggled ] ,
+        [ a lv2:ControlPort , lv2:InputPort ; lv2:index 9 ; lv2:symbol "btn2" ; lv2:name "HI CUT" ; lv2:default 0 ; lv2:minimum 0 ; lv2:maximum 1 ; lv2:portProperty lv2:toggled ] .
+

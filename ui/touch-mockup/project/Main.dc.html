@@ -1,0 +1,1015 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RPi-DJ screens: 7-inch touch + 14-inch portrait browser</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div style="font-family:Inter,system-ui,sans-serif;color:#E8EDF2;{{rootStyle}}">
+
+<div style="display:flex;flex-direction:column;gap:16px;width:800px">
+<sc-if value="{{showHdmi}}" hint-placeholder-val="{{ true }}"><div style="font-size:18px;font-weight:600;color:#8C99A6;letter-spacing:.06em">7″ TOUCHSCREEN · 800 × 480</div></sc-if>
+
+<div style="width:800px;height:480px;position:relative;overflow:hidden;background:#0A0C0F;display:flex;flex-direction:column;flex-shrink:0;{{touchFilter}}">
+
+<div style="height:44px;display:flex;align-items:center;gap:10px;padding:0 10px;background:#12161B;border-bottom:1px solid #222831;flex-shrink:0;box-sizing:border-box">
+<button style="min-height:36px;height:36px;border:1px solid #2A313B;background:#161B22;color:#E8EDF2;border-radius:8px;font-size:12px;font-weight:600;letter-spacing:.04em;padding:0 8px;font-family:inherit;cursor:pointer;display:flex;align-items:center;gap:8px" onClick="{{toggleFlx}}" aria-label="FLX-10 status, tap to simulate sleep or wake"><span style="width:10px;height:10px;border-radius:50%;{{flxDot}}"></span>{{flxText}}</button>
+<span style="font-size:11px;letter-spacing:.12em;color:#8C99A6;font-weight:600">SRC</span><span style="font-size:13px;font-weight:600;white-space:nowrap">{{srcLabel}}</span>
+<div style="flex:1;min-width:0;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;{{centerStyle}}">{{centerText}}</div>
+<sc-if value="{{rec}}" hint-placeholder-val="{{ false }}"><span style="color:#FF5A5F;font-weight:700;font-size:13px;white-space:nowrap">● REC {{recTime}}</span></sc-if>
+<button style="min-height:36px;height:36px;border:1px solid #2A313B;background:#161B22;color:#E8EDF2;border-radius:8px;font-size:12px;font-weight:600;letter-spacing:.04em;padding:0 8px;font-family:inherit;cursor:pointer" onClick="{{toggleFour}}">{{fourLabel}}</button>
+<button style="min-height:36px;height:36px;width:44px;border:1px solid #2A313B;background:#161B22;color:#E8EDF2;border-radius:8px;font-family:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center" onClick="{{goPower}}" aria-label="Power and system settings"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v9"></path><path d="M6.4 6.6a8 8 0 1 0 11.2 0"></path></svg></button>
+</div>
+
+<div style="flex:1;min-height:0;padding:10px;box-sizing:border-box;position:relative">
+
+<sc-if value="{{isDecks}}" hint-placeholder-val="{{ true }}">
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;height:100%">
+<sc-for list="{{visible}}" as="d" hint-placeholder-count="2">
+<div style="background:#12161B;border:1px solid #222831;border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px;min-width:0">
+<div style="display:flex;align-items:center;gap:8px">
+<button style="min-height:36px;border:0;color:#0A0C0F;border-radius:8px;font-size:12px;font-weight:700;letter-spacing:.04em;padding:0 8px;font-family:inherit;cursor:pointer;{{d.badgeStyle}}" onClick="{{d.swap}}" aria-label="{{d.swapLabel}}">{{d.label}} ⇄</button>
+<sc-if value="{{d.onAir}}" hint-placeholder-val="{{ false }}"><span style="font-size:11px;font-weight:700;color:#FF5A5F;border:1px solid #FF5A5F;border-radius:4px;padding:2px 6px">ON AIR</span></sc-if>
+<div style="flex:1"></div>
+<span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;font-weight:700;padding:3px 6px;border-radius:4px;{{d.energyStyle}}" title="Energy 1–10">E {{d.energy}}</span>
+<span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:20px;font-weight:700">{{d.bpm}}</span><span style="font-size:11px;letter-spacing:.12em;color:#8C99A6;font-weight:600">BPM</span>
+<span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:16px;font-weight:700;margin-left:4px;{{d.keyStyle}}">{{d.key}}</span>
+</div>
+<div style="min-width:0">
+<div style="font-size:15px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{d.title}}</div>
+<div style="font-size:12px;color:#8C99A6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{d.artist}}</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:2px">
+<div style="height:50px;display:flex;align-items:flex-end;gap:1px;background:#0A0C0F;border-radius:6px;padding:4px;box-sizing:border-box">
+<sc-for list="{{d.bars}}" as="bar" hint-placeholder-count="48"><button style="flex:1;min-width:0;padding:0;border:0;border-radius:1px;box-sizing:border-box;cursor:pointer;{{bar.style}}" onClick="{{bar.jump}}" aria-label="{{bar.label}}"></button></sc-for>
+</div>
+<div style="height:8px;display:flex;gap:1px;border-radius:2px;overflow:hidden" title="Song map: intro / build / drop / verse / break / outro. White box = Mix Point Link section"><sc-for list="{{d.band}}" as="sg" hint-placeholder-count="7"><div style="height:100%;{{sg.style}}"></div></sc-for></div>
+<div style="display:flex;gap:6px;align-items:center;min-height:18px;font-size:11px;font-weight:700;letter-spacing:.03em"><span style="font-family:'JetBrains Mono',ui-monospace,monospace;color:#8C99A6;white-space:nowrap">{{d.phraseLine}}</span><div style="flex:1"></div><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:2px 6px;border-radius:4px;{{d.mplStyle}}">{{d.mplLine}}</span></div>
+</div>
+<button style="min-height:32px;font-size:12px;text-align:left;background:transparent;border:0;padding:0;color:#8C99A6;font-family:inherit;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" onClick="{{d.togglePlay}}">{{d.playLabel}}</button>
+<div style="display:flex;gap:8px">
+<button style="flex:1.4;min-height:52px;border:1px solid #2A313B;background:#161B22;color:#E8EDF2;border-radius:8px;padding:0 8px;cursor:pointer;font-family:'JetBrains Mono',ui-monospace,monospace;display:flex;flex-direction:column;align-items:flex-start;justify-content:center" onClick="{{d.toggleTime}}" aria-label="Toggle elapsed or remaining time"><span style="font-size:22px;font-weight:700">{{d.time}}</span><span style="font-family:Inter,sans-serif;font-size:10px;letter-spacing:.12em;color:#8C99A6;font-weight:600">{{d.timeMode}}</span></button>
+<button style="flex:1;min-height:52px;border:1px solid #2A313B;background:#161B22;color:#E8EDF2;border-radius:8px;cursor:pointer;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:15px;font-weight:700" onClick="{{d.cycleRange}}" aria-label="Tempo range">{{d.range}}</button>
+<button style="flex:1;min-height:52px;border:1px solid #2A313B;background:#161B22;color:#E8EDF2;border-radius:8px;cursor:pointer;font-family:inherit;font-size:14px;font-weight:700;{{d.mtOn}}" onClick="{{d.toggleMt}}" aria-label="Master tempo (key lock)">MT</button>
+</div>
+<div style="display:flex;gap:6px">
+<button style="flex:1.2;min-height:52px;border:1px solid #2A313B;background:#161B22;color:#E8EDF2;border-radius:8px;font-size:12px;font-weight:600;letter-spacing:.04em;padding:0 6px;font-family:inherit;cursor:pointer" onClick="{{d.memory}}">MEMORY</button>
+<button style="flex:1;min-height:52px;border:1px solid #2A313B;background:#161B22;color:#E8EDF2;border-radius:8px;font-size:12px;font-weight:600;letter-spacing:.04em;padding:0 6px;font-family:inherit;cursor:pointer" onClick="{{d.del}}">DELETE</button>
+<div style="flex:1.6;display:flex;border:1px solid #2A313B;border-radius:8px;overflow:hidden;background:#161B22">
+<button style="width:36px;border:0;background:#161B22;color:#E8EDF2;font-size:18px;font-family:inherit;cursor:pointer" onClick="{{d.jMinus}}" aria-label="Smaller beat jump">−</button>
+<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center"><span style="font-size:10px;letter-spacing:.12em;color:#8C99A6;font-weight:600">JUMP</span><span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:15px;font-weight:700">{{d.jumpLabel}}</span></div>
+<button style="width:36px;border:0;background:#161B22;color:#E8EDF2;font-size:18px;font-family:inherit;cursor:pointer" onClick="{{d.jPlus}}" aria-label="Larger beat jump">+</button>
+</div>
+<button style="flex:1.3;min-height:52px;border:1px solid #2A313B;background:#161B22;color:#E8EDF2;border-radius:8px;font-size:12px;font-weight:600;letter-spacing:.04em;padding:0 6px;font-family:inherit;cursor:pointer;{{d.lockOn}}" onClick="{{d.toggleLock}}" aria-label="Load lock">{{d.lockLabel}}</button>
+</div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{isFour}}" hint-placeholder-val="{{ false }}">
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;height:100%">
+<sc-for list="{{all4}}" as="d" hint-placeholder-count="4">
+<div style="background:#12161B;border:1px solid #222831;border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:6px;min-width:0">
+<div style="display:flex;align-items:center;gap:8px">
+<span style="font-size:12px;font-weight:700;color:#0A0C0F;border-radius:6px;padding:4px 8px;{{d.badgeStyle}}">{{d.label}}</span>
+<sc-if value="{{d.onAir}}" hint-placeholder-val="{{ false }}"><span style="font-size:11px;font-weight:700;color:#FF5A5F">ON AIR</span></sc-if>
+<div style="flex:1"></div>
+<span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;font-weight:700;padding:2px 5px;border-radius:4px;{{d.energyStyle}}">E {{d.energy}}</span>
+<span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:16px;font-weight:700">{{d.bpm}}</span>
+<span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:14px;font-weight:700;{{d.keyStyle}}">{{d.key}}</span>
+</div>
+<div style="font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{d.title}}</div>
+<div style="height:40px;display:flex;align-items:flex-end;gap:1px;background:#0A0C0F;border-radius:4px;padding:3px;box-sizing:border-box">
+<sc-for list="{{d.bars}}" as="bar" hint-placeholder-count="48"><div style="flex:1;min-width:0;border-radius:1px;box-sizing:border-box;{{bar.style}}"></div></sc-for>
+</div>
+<div style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:16px">{{d.time}} <span style="font-family:Inter,sans-serif;font-size:11px;letter-spacing:.12em;color:#8C99A6;font-weight:600">{{d.timeMode}}</span></div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{isBrowse}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:10px;height:100%">
+<div style="display:flex;align-items:center;gap:8px"><span style="font-size:11px;letter-spacing:.12em;color:#8C99A6;font-weight:600;width:60px">SOURCE</span>
+<sc-for list="{{sources}}" as="s" hint-placeholder-count="4"><button style="flex:1;min-height:48px;border:1px solid #2A313B;background:#161B22;color:#E8EDF2;border-radius:8px;font-size:13px;font-weight:600;font-family:inherit;cursor:pointer;{{s.style}}" onClick="{{s.pick}}">{{s.label}}</button></sc-for>
+</div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;flex:1;min-height:0">
+<div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:11px;letter-spacing:.12em;color:#8C99A6;font-weight:600">PLAYLIST BANK</span>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;flex:1">
+<sc-for list="{{bank}}" as="p" hint-placeholder-count="4"><button style="border:1px solid #2A313B;background:#161B22;color:#E8EDF2;border-radius:8px;font-weight:600;font-family:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;padding:0 12px;{{p.style}}" onClick="{{p.pick}}"><span style="font-size:15px">{{p.label}}</span><span style="font-size:11px;font-weight:500">{{p.sub}}</span></button></sc-for>
+</div>
+<span style="font-size:11px;letter-spacing:.12em;color:#8C99A6;font-weight:600">KEY MATCH MODE</span>
+<div style="display:flex;gap:6px">
+<button style="flex:1.5;min-height:44px;border:1px solid #2A313B;background:#161B22;color:#E8EDF2;border-radius:8px;font-size:12px;font-weight:600;letter-spacing:.04em;font-family:inherit;cursor:pointer" onClick="{{toggleKeyMode}}">{{keyModeLabel}}</button>
+<button style="flex:1;min-height:44px;border:1px solid #2A313B;background:#161B22;color:#E8EDF2;border-radius:8px;font-size:12px;font-weight:600;letter-spacing:.04em;font-family:inherit;cursor:pointer;{{kcStyle}}" onClick="{{toggleKc}}">KEY CHANGES</button>
+</div>
+<div style="font-size:11px;color:#8C99A6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{keyModeHint}}</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:11px;letter-spacing:.12em;color:#8C99A6;font-weight:600">FIND</span>
+<button style="min-height:52px;border:1px solid #2A313B;background:#161B22;color:#E8EDF2;border-radius:8px;text-align:left;font-weight:500;font-size:14px;font-family:inherit;cursor:pointer;display:flex;align-items:center;gap:10px;padding:0 12px" onClick="{{openSearch}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>{{searchLabel}}</button>
+<div style="display:flex;gap:5px"><sc-for list="{{filters}}" as="f" hint-placeholder-count="4"><button style="flex:1;min-height:48px;border:1px solid #2A313B;background:#161B22;color:#E8EDF2;border-radius:8px;font-size:11px;font-weight:600;letter-spacing:.02em;padding:0 2px;font-family:inherit;cursor:pointer;{{f.style}}" onClick="{{f.pick}}">{{f.label}}</button></sc-for></div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px">
+<button style="min-height:48px;border:1px solid #2A313B;background:#161B22;color:#E8EDF2;border-radius:8px;font-size:12px;font-weight:600;letter-spacing:.04em;font-family:inherit;cursor:pointer" onClick="{{cycleSort}}">{{sortLabel}}</button>
+<button style="min-height:48px;border:1px solid #2A313B;background:#161B22;color:#E8EDF2;border-radius:8px;font-size:12px;font-weight:600;letter-spacing:.04em;font-family:inherit;cursor:pointer" onClick="{{tagAdd}}">TAG +</button>
+<button style="min-height:48px;border:1px solid #2A313B;background:#161B22;color:#E8EDF2;border-radius:8px;font-size:12px;font-weight:600;letter-spacing:.04em;font-family:inherit;cursor:pointer" onClick="{{tagList}}">{{tagListLabel}}</button>
+<button style="min-height:48px;border:1px solid #2A313B;background:#161B22;color:#E8EDF2;border-radius:8px;font-size:12px;font-weight:600;letter-spacing:.04em;font-family:inherit;cursor:pointer" onClick="{{history}}">HISTORY</button>
+</div>
+</div>
+</div>
+<div style="font-size:12px;color:#8C99A6;display:flex;align-items:center;gap:8px;white-space:nowrap;overflow:hidden"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path></svg><span style="overflow:hidden;text-overflow:ellipsis">{{hdmiLine}}</span></div>
+</div>
+</sc-if>
+
+<sc-if value="{{isKb}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:6px;height:100%">
+<div style="display:flex;gap:6px">
+<div style="flex:1;min-height:48px;border:1px solid #4DA3FF;border-radius:8px;display:flex;align-items:center;padding:0 12px;font-size:17px;background:#0A0C0F;box-sizing:border-box">{{q}}<span style="color:#4DA3FF">|</span></div>
+<button style="width:80px;min-height:48px;border:1px solid #2A313B;background:#161B22;color:#E8EDF2;border-radius:8px;font-size:12px;font-weight:600;font-family:inherit;cursor:pointer" onClick="{{clearQ}}">CLEAR</button>
+<button style="width:96px;min-height:48px;border:1px solid #4DA3FF;background:#4DA3FF;color:#0A0C0F;border-radius:8px;font-size:12px;font-weight:700;font-family:inherit;cursor:pointer" onClick="{{closeSearch}}">DONE</button>
+</div>
+<div style="font-size:12px;color:#8C99A6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{hdmiLine}}</div>
+<sc-for list="{{kbRows}}" as="row" hint-placeholder-count="4"><div style="display:flex;gap:6px;justify-content:center">
+<sc-for list="{{row.keys}}" as="k" hint-placeholder-count="10"><button style="flex:1;max-width:72px;min-height:56px;border:1px solid #2A313B;background:#161B22;color:#E8EDF2;border-radius:8px;font-size:18px;font-weight:600;font-family:inherit;cursor:pointer;{{k.style}}" onClick="{{k.press}}" aria-label="{{k.aria}}">{{k.label}}</button></sc-for>
+</div></sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{isCue}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:8px;height:100%">
+<div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
+<span style="font-size:11px;letter-spacing:.1em;color:#8C99A6;font-weight:600;width:58px;line-height:1.25">AUTO CUES</span>
+<sc-for list="{{presetSeg}}" as="o" hint-placeholder-count="3"><button style="flex:1;min-height:44px;border:1px solid #2A313B;background:#161B22;color:#E8EDF2;border-radius:8px;font-size:12px;font-weight:600;font-family:inherit;cursor:pointer;{{o.style}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for>
+<button style="flex:1.4;min-height:44px;border:1px solid #2A313B;background:#161B22;color:#E8EDF2;border-radius:8px;font-size:12px;font-weight:600;font-family:inherit;cursor:pointer" onClick="{{learn}}">{{learnLabel}}</button>
+</div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;flex:1;min-height:0">
+<sc-for list="{{visible}}" as="d" hint-placeholder-count="2">
+<div style="background:#12161B;border:1px solid #222831;border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:6px;min-width:0;min-height:0;box-sizing:border-box">
+<div style="display:flex;align-items:center;gap:8px"><span style="width:10px;height:10px;border-radius:2px;{{d.badgeStyle}}"></span><span style="font-weight:700;font-size:14px">{{d.label}}</span><span style="font-size:11px;letter-spacing:.1em;color:#8C99A6;font-weight:600">PADS {{d.padsFilled}}/8 · MEMORY {{d.cueCount}}</span></div>
+<div style="display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px"><sc-for list="{{d.pads}}" as="p" hint-placeholder-count="8"><div style="height:24px;border-radius:4px;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;box-sizing:border-box;{{p.style}}" title="{{p.title}}">{{p.letter}}</div></sc-for></div>
+<div style="flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:6px">
+<sc-if value="{{d.noCues}}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;color:#8C99A6;padding:8px 0">No memory cues yet. Tap MEMORY on the Decks tab to save one.</div></sc-if>
+<sc-for list="{{d.cues}}" as="c" hint-placeholder-count="2"><div style="display:flex;gap:6px">
+<button style="flex:1;min-height:48px;border:1px solid #2A313B;background:#161B22;color:#E8EDF2;border-radius:8px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:15px;cursor:pointer;text-align:left;display:flex;align-items:center;gap:10px;padding:0 12px" onClick="{{c.go}}"><span style="width:8px;height:8px;border-radius:50%;background:#FF5A5F"></span>{{c.label}}</button>
+<button style="width:48px;min-height:48px;border:1px solid #2A313B;background:#161B22;color:#E8EDF2;border-radius:8px;font-size:18px;font-family:inherit;cursor:pointer" onClick="{{c.del}}" aria-label="{{c.delLabel}}">×</button>
+</div></sc-for>
+</div>
+<span style="font-size:11px;letter-spacing:.12em;color:#8C99A6;font-weight:600">BEATGRID · {{d.gridMsg}}</span>
+<div style="display:flex;gap:6px">
+<button style="flex:1;min-height:44px;border:1px solid #2A313B;background:#161B22;color:#E8EDF2;border-radius:8px;font-size:12px;font-weight:600;font-family:inherit;cursor:pointer" onClick="{{d.gridL}}" aria-label="Shift beatgrid earlier">◀ GRID</button>
+<button style="flex:1;min-height:44px;border:1px solid #2A313B;background:#161B22;color:#E8EDF2;border-radius:8px;font-size:12px;font-weight:600;font-family:inherit;cursor:pointer" onClick="{{d.gridR}}" aria-label="Shift beatgrid later">GRID ▶</button>
+<button style="flex:1;min-height:44px;border:1px solid #2A313B;background:#161B22;color:#E8EDF2;border-radius:8px;font-size:12px;font-weight:600;font-family:inherit;cursor:pointer" onClick="{{d.setDown}}">SET 1.1</button>
+</div>
+<div style="display:flex;gap:6px">
+<button style="flex:1.3;min-height:44px;border:1px solid #2A313B;background:#161B22;color:#E8EDF2;border-radius:8px;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:13px;font-weight:700;cursor:pointer" onClick="{{d.tap}}">{{d.tapLabel}}</button>
+<button style="flex:1;min-height:44px;border:1px solid #2A313B;background:#161B22;color:#E8EDF2;border-radius:8px;font-size:12px;font-weight:600;font-family:inherit;cursor:pointer;{{d.gateOn}}" onClick="{{d.toggleGate}}">GATE CUE</button>
+<button style="flex:1.1;min-height:44px;border:1px solid #2A313B;background:#161B22;color:#E8EDF2;border-radius:8px;font-size:12px;font-weight:600;font-family:inherit;cursor:pointer" onClick="{{d.fillPads}}">FILL PADS</button>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isMixer}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:14px;height:100%">
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px">
+<div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:11px;letter-spacing:.12em;color:#8C99A6;font-weight:600">CROSSFADER CURVE</span><div style="display:flex;gap:6px"><sc-for list="{{xfSeg}}" as="o" hint-placeholder-count="3"><button style="flex:1;min-height:48px;border:1px solid #2A313B;background:#161B22;color:#E8EDF2;border-radius:8px;font-size:12px;font-weight:600;font-family:inherit;cursor:pointer;{{o.style}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for></div></div>
+<div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:11px;letter-spacing:.12em;color:#8C99A6;font-weight:600">CHANNEL FADER CURVE</span><div style="display:flex;gap:6px"><sc-for list="{{chSeg}}" as="o" hint-placeholder-count="3"><button style="flex:1;min-height:48px;border:1px solid #2A313B;background:#161B22;color:#E8EDF2;border-radius:8px;font-size:12px;font-weight:600;font-family:inherit;cursor:pointer;{{o.style}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for></div></div>
+<div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:11px;letter-spacing:.12em;color:#8C99A6;font-weight:600">MIC</span><button style="min-height:48px;border:1px solid #2A313B;background:#161B22;color:#E8EDF2;border-radius:8px;font-size:12px;font-weight:600;font-family:inherit;cursor:pointer;{{talkOn}}" onClick="{{toggleTalk}}">TALK-OVER</button></div>
+<div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:11px;letter-spacing:.12em;color:#8C99A6;font-weight:600">TALK-OVER LEVEL</span><div style="display:flex;gap:6px"><sc-for list="{{talkSeg}}" as="o" hint-placeholder-count="3"><button style="flex:1;min-height:48px;border:1px solid #2A313B;background:#161B22;color:#E8EDF2;border-radius:8px;font-size:12px;font-weight:600;font-family:inherit;cursor:pointer;{{o.style}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for></div></div>
+<div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:11px;letter-spacing:.12em;color:#8C99A6;font-weight:600">TRACK PREVIEW</span><button style="min-height:48px;border:1px solid #2A313B;background:#161B22;color:#E8EDF2;border-radius:8px;font-size:12px;font-weight:600;font-family:inherit;cursor:pointer;{{previewOn}}" onClick="{{togglePreview}}">PREVIEW → HEADPHONES</button></div>
+<div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:11px;letter-spacing:.12em;color:#8C99A6;font-weight:600">RECORDING</span><button style="min-height:48px;border:1px solid #2A313B;background:#161B22;color:#E8EDF2;border-radius:8px;font-size:12px;font-weight:600;font-family:inherit;cursor:pointer;{{recOn}}" onClick="{{toggleRec}}">{{recLabel}}</button></div>
+</div>
+<div style="font-size:12px;color:#8C99A6">Levels, EQ, Color FX, Beat FX and crossfader assign stay on the FLX-10 hardware.</div>
+</div>
+</sc-if>
+
+<sc-if value="{{isSystem}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:12px;height:100%">
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px">
+<div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:11px;letter-spacing:.12em;color:#8C99A6;font-weight:600">LOAD LOCK · ALL DECKS</span><button style="min-height:48px;border:1px solid #2A313B;background:#161B22;color:#E8EDF2;border-radius:8px;font-size:12px;font-weight:600;font-family:inherit;cursor:pointer;{{lockAllOn}}" onClick="{{toggleLockAll}}">{{lockAllLabel}}</button></div>
+<div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:11px;letter-spacing:.12em;color:#8C99A6;font-weight:600">AUTO STANDBY</span><div style="display:flex;gap:6px"><sc-for list="{{standbySeg}}" as="o" hint-placeholder-count="3"><button style="flex:1;min-height:48px;border:1px solid #2A313B;background:#161B22;color:#E8EDF2;border-radius:8px;font-size:12px;font-weight:600;font-family:inherit;cursor:pointer;{{o.style}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for></div></div>
+<div style="display:flex;flex-direction:column;gap:6px"><label for="bright" style="font-size:11px;letter-spacing:.12em;color:#8C99A6;font-weight:600">SCREEN BRIGHTNESS · {{bright}}%</label><input id="bright" type="range" min="20" max="100" value="{{bright}}" onChange="{{onBright}}" style="height:48px;accent-color:#4DA3FF;margin:0"></div>
+<div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:11px;letter-spacing:.12em;color:#8C99A6;font-weight:600">HDMI BROWSER ROTATION</span><div style="display:flex;gap:6px"><sc-for list="{{rotSeg}}" as="o" hint-placeholder-count="2"><button style="flex:1;min-height:48px;border:1px solid #2A313B;background:#161B22;color:#E8EDF2;border-radius:8px;font-size:12px;font-weight:600;font-family:inherit;cursor:pointer;{{o.style}}" onClick="{{o.pick}}">{{o.label}}</button></sc-for></div></div>
+<div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:11px;letter-spacing:.12em;color:#8C99A6;font-weight:600">STORAGE</span><div style="display:flex;gap:6px"><button style="flex:1.3;min-height:48px;border:1px solid #2A313B;background:#161B22;color:#E8EDF2;border-radius:8px;font-size:12px;font-weight:600;font-family:inherit;cursor:pointer;{{usbStyle}}" onClick="{{ejectUsb}}">{{usbLabel}}</button><button style="flex:1;min-height:48px;border:1px solid #2A313B;background:#161B22;color:#8C99A6;border-radius:8px;font-size:12px;font-weight:600;font-family:inherit" disabled="disabled">USB-2 EMPTY</button></div></div>
+<div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:11px;letter-spacing:.12em;color:#8C99A6;font-weight:600">CONTROLLER</span><div style="min-height:48px;display:flex;align-items:center;gap:8px;font-size:13px"><span style="width:10px;height:10px;border-radius:50%;flex-shrink:0;{{flxDot}}"></span>{{flxLine}}</div></div>
+<div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:11px;letter-spacing:.12em;color:#8C99A6;font-weight:600">TRACK ANALYSIS</span><div style="min-height:48px;display:flex;align-items:center;gap:8px"><div style="flex:1;min-width:0"><div style="font-size:12px;line-height:1.25">{{anLine}}</div><div style="height:6px;background:#1A1F26;border-radius:3px;margin-top:5px;overflow:hidden"><div style="height:100%;background:#3DDC84;{{anPct}}"></div></div></div><button style="width:96px;min-height:48px;border:1px solid #2A313B;background:#161B22;color:#E8EDF2;border-radius:8px;font-size:12px;font-weight:600;font-family:inherit;cursor:pointer" onClick="{{analyseNow}}">ANALYSE NOW</button></div></div>
+<div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:11px;letter-spacing:.12em;color:#8C99A6;font-weight:600">USB STICKS</span><button style="min-height:48px;border:1px solid #2A313B;background:#161B22;color:#E8EDF2;border-radius:8px;font-size:12px;font-weight:600;font-family:inherit;cursor:pointer;{{sidecarStyle}}" onClick="{{toggleSidecar}}">{{sidecarLabel}}</button></div>
+</div>
+<div style="display:flex;gap:10px;margin-top:auto">
+<button style="flex:1;min-height:48px;border:1px solid #2A313B;background:#161B22;color:#E8EDF2;border-radius:8px;font-size:14px;font-weight:600;font-family:inherit;cursor:pointer" onClick="{{goStandby}}">STANDBY</button>
+<button style="flex:1.4;min-height:48px;border:1px solid #FF5A5F;background:#161B22;color:#FF8A8D;border-radius:8px;font-size:14px;font-weight:600;font-family:inherit;cursor:pointer;position:relative;overflow:hidden;touch-action:none" onPointerDown="{{holdDown}}" onPointerUp="{{holdUp}}" onPointerLeave="{{holdUp}}" aria-label="Hold for 2 seconds to shut down"><span style="position:absolute;left:0;top:0;bottom:0;background:rgba(255,90,95,.3);{{holdStyle}}"></span><span style="position:relative">HOLD 2 S TO SHUT DOWN</span></button>
+</div>
+</div>
+</sc-if>
+
+</div>
+
+<nav style="height:56px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid #222831;background:#12161B;flex-shrink:0">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5"><button style="border:0;background:transparent;color:#8C99A6;font-size:13px;font-weight:700;letter-spacing:.08em;font-family:inherit;cursor:pointer;{{t.style}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for>
+</nav>
+
+<sc-if value="{{standby}}" hint-placeholder-val="{{ false }}"><button style="position:absolute;inset:0;background:#000;border:0;color:#8C99A6;font-size:14px;letter-spacing:.12em;font-family:inherit;cursor:pointer" onClick="{{wake}}">STANDBY · TOUCH TO WAKE</button></sc-if>
+<sc-if value="{{off}}" hint-placeholder-val="{{ false }}"><button style="position:absolute;inset:0;background:#000;border:0;color:#8C99A6;font-size:14px;letter-spacing:.08em;font-family:inherit;cursor:pointer" onClick="{{restart}}">SHUT DOWN SAFELY · mockup: tap to start again</button></sc-if>
+</div>
+
+<sc-if value="{{showHdmi}}" hint-placeholder-val="{{ true }}">
+<div style="background:#12161B;border:1px solid #222831;border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:12px">
+<div style="font-size:15px;font-weight:700;letter-spacing:.06em">FLX-10 BROWSE SECTION · SIMULATED FOR THIS MOCKUP</div>
+<div style="font-size:14px;color:#8C99A6">On the real unit these are the FLX-10 Browse knobs and buttons. You can also click folders and tracks on the HDMI screen.</div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px">
+<button style="min-height:56px;border:1px solid #2A313B;background:#161B22;color:#E8EDF2;border-radius:8px;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer" onClick="{{simUp}}">TURN ▲</button>
+<button style="min-height:56px;border:1px solid #2A313B;background:#161B22;color:#E8EDF2;border-radius:8px;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer" onClick="{{simDown}}">TURN ▼</button>
+<button style="min-height:56px;border:1px solid #2A313B;background:#161B22;color:#E8EDF2;border-radius:8px;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer" onClick="{{simBack}}">BACK</button>
+<button style="min-height:56px;border:1px solid #2A313B;background:#161B22;color:#E8EDF2;border-radius:8px;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer" onClick="{{simView}}">VIEW</button>
+<button style="grid-column:span 2;min-height:56px;border:1px solid #4DA3FF;background:#161B22;color:#E8EDF2;border-radius:8px;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer" onClick="{{simLoadL}}">{{loadLLabel}}</button>
+<button style="grid-column:span 2;min-height:56px;border:1px solid #FF9F43;background:#161B22;color:#E8EDF2;border-radius:8px;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer" onClick="{{simLoadR}}">{{loadRLabel}}</button>
+<button style="grid-column:span 2;min-height:56px;border:1px solid #2A313B;background:#161B22;color:#E8EDF2;border-radius:8px;font-size:14px;font-weight:600;font-family:inherit;cursor:pointer" onClick="{{simDeckL}}">{{deckLLabel}}</button>
+<button style="grid-column:span 2;min-height:56px;border:1px solid #2A313B;background:#161B22;color:#E8EDF2;border-radius:8px;font-size:14px;font-weight:600;font-family:inherit;cursor:pointer" onClick="{{simDeckR}}">{{deckRLabel}}</button>
+</div>
+<div style="font-size:15px;font-weight:700;letter-spacing:.06em;margin-top:8px">FLX-10 MIX POINT LINK · SIMULATED</div>
+<div style="font-size:14px;color:#8C99A6">Play the left deck and load the right. Each deck's SELECT picks its own section (left = mix out, right = mix in). SHIFT + SELECT steps through the best suggestions. LINK arms the mix at the next phrase of the chosen section. SHIFT + LINK = mix at the next phrase now (or stop a running mix). STYLE = long-press LINK.</div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px">
+<button style="min-height:56px;border:1px solid #4DA3FF;background:#161B22;color:#E8EDF2;border-radius:8px;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer" onClick="{{mplLPrev}}">L SELECT ◀</button>
+<button style="min-height:56px;border:1px solid #4DA3FF;background:#161B22;color:#E8EDF2;border-radius:8px;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer" onClick="{{mplLNext}}">L SELECT ▶</button>
+<button style="min-height:56px;border:1px solid #FF9F43;background:#161B22;color:#E8EDF2;border-radius:8px;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer" onClick="{{mplRPrev}}">R SELECT ◀</button>
+<button style="min-height:56px;border:1px solid #FF9F43;background:#161B22;color:#E8EDF2;border-radius:8px;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer" onClick="{{mplRNext}}">R SELECT ▶</button>
+<button style="min-height:56px;border:1px solid #2A313B;background:#161B22;color:#E8EDF2;border-radius:8px;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer;{{mplShiftStyle}}" onClick="{{toggleMplShift}}">SHIFT</button>
+<button style="grid-column:span 2;min-height:56px;border:1px solid #2A313B;background:#161B22;color:#E8EDF2;border-radius:8px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;{{mplLinkStyle}}" onClick="{{mplLinkBtn}}">{{mplLinkLabel}}</button>
+<button style="min-height:56px;border:1px solid #2A313B;background:#161B22;color:#E8EDF2;border-radius:8px;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer" onClick="{{mplStyleBtn}}">{{mplStyleLabel}}</button>
+</div>
+</div>
+</sc-if>
+</div>
+
+<sc-if value="{{showHdmi}}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:16px;width:1080px">
+<div style="font-size:18px;font-weight:600;color:#8C99A6;letter-spacing:.06em">14″ HDMI MONITOR · ROTATED 90° · 1080 × 1920</div>
+<div style="width:1080px;height:1920px;background:#0A0C0F;display:flex;flex-direction:column;overflow:hidden;border-radius:6px;box-shadow:0 0 0 2px #1E242C">
+
+<div style="padding:28px 32px 20px;display:flex;flex-direction:column;gap:14px;border-bottom:1px solid #222831;background:#12161B;flex-shrink:0">
+<div style="display:flex;align-items:baseline;gap:16px">
+<span style="font-size:14px;letter-spacing:.12em;color:#8C99A6;font-weight:600">BROWSER</span>
+<span style="font-size:30px;font-weight:700;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{crumb}}</span>
+<span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:20px;color:#8C99A6">{{countLabel}}</span>
+</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="3"><span style="font-size:15px;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid #2A313B;{{c.style}}">{{c.label}}</span></sc-for>
+</div>
+</div>
+
+<sc-if value="{{hasToast}}" hint-placeholder-val="{{ false }}"><div style="padding:14px 32px;background:#F5B942;color:#0A0C0F;font-size:20px;font-weight:700;flex-shrink:0">{{toast}}</div></sc-if>
+
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:16px 32px;border-bottom:1px solid #222831;flex-shrink:0">
+<sc-for list="{{strip}}" as="d" hint-placeholder-count="2"><div style="background:#12161B;border:1px solid #222831;border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;min-width:0">
+<div style="display:flex;align-items:center;gap:10px"><span style="font-size:13px;font-weight:700;color:#0A0C0F;border-radius:6px;padding:4px 8px;white-space:nowrap;{{d.badgeStyle}}">{{d.knob}}</span><span style="font-size:12px;letter-spacing:.1em;color:#8C99A6;font-weight:600;white-space:nowrap">{{d.state}}</span><div style="flex:1"></div><span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:14px;font-weight:700;padding:3px 7px;border-radius:5px;{{d.energyStyle}}">{{d.energy}}</span><span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:20px;font-weight:700">{{d.bpm}}</span><span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:18px;font-weight:700;{{d.keyStyle}}">{{d.key}}</span></div>
+<div style="font-size:20px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{d.title}}</div>
+<div style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:16px;color:#8C99A6">{{d.time}}</div>
+</div></sc-for>
+</div>
+
+<div style="flex:1;min-height:0;display:flex">
+<div style="width:260px;flex-shrink:0;border-right:1px solid #222831;display:flex;flex-direction:column;padding:12px 0;overflow-y:auto">
+<div style="font-size:13px;letter-spacing:.12em;color:#8C99A6;font-weight:700;padding:0 20px 8px;{{treeHeadStyle}}">SOURCES</div>
+<sc-for list="{{treeItems}}" as="n" hint-placeholder-count="12"><button style="min-height:52px;border:0;background:transparent;color:#E8EDF2;text-align:left;font-family:inherit;cursor:pointer;padding-right:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;{{n.style}}" onClick="{{n.pick}}">{{n.label}}</button></sc-for>
+</div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column">
+<div style="display:grid;grid-template-columns:56px minmax(0,1fr) 110px 124px 70px 84px;gap:10px;padding:12px 20px;border-bottom:1px solid #222831;font-size:13px;letter-spacing:.12em;color:#8C99A6;font-weight:700;flex-shrink:0;{{listHeadStyle}}"><span>#</span><span>TITLE / ARTIST</span><span>BPM</span><span>KEY</span><span>ENERGY</span><span>TIME</span></div>
+<sc-if value="{{isEmpty}}" hint-placeholder-val="{{ false }}"><div style="padding:32px 20px;font-size:20px;color:#8C99A6">{{emptyMsg}}</div></sc-if>
+<div style="flex:1;min-height:0;overflow-y:auto">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="12"><button style="width:100%;display:grid;grid-template-columns:56px minmax(0,1fr) 110px 124px 70px 84px;gap:10px;align-items:center;padding:8px 20px;min-height:72px;border:0;border-bottom:1px solid #161B22;background:transparent;color:#E8EDF2;text-align:left;font-family:inherit;cursor:pointer;box-sizing:border-box;{{r.rowStyle}}" onClick="{{r.pick}}">
+<span style="display:flex;flex-direction:column;gap:2px"><span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:16px;color:#8C99A6">{{r.num}}</span><span style="font-size:12px;font-weight:700;color:#4DA3FF">{{r.loaded}}</span></span>
+<span style="min-width:0;display:flex;flex-direction:column;gap:2px"><span style="font-size:22px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{r.title}}</span><span style="font-size:16px;color:#8C99A6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{r.artist}}</span></span>
+<span style="display:flex;flex-direction:column"><span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:22px;font-weight:700">{{r.bpm}}</span><span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:14px;color:#8C99A6">{{r.diff}}</span></span>
+<span><span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:18px;font-weight:700;padding:3px 8px;border-radius:6px;white-space:nowrap;{{r.keyStyle}}">{{r.key}}</span></span>
+<span><span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:18px;font-weight:700;padding:3px 8px;border-radius:6px;{{r.energyStyle}}">{{r.energy}}</span></span>
+<span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:20px">{{r.time}}</span>
+</button></sc-for>
+</div>
+</div>
+</div>
+
+<div style="border-top:1px solid #222831;background:#12161B;padding:24px 32px;display:flex;flex-direction:column;gap:14px;flex-shrink:0">
+<sc-if value="{{hasSel}}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;gap:24px;align-items:flex-start">
+<div style="flex:1;min-width:0"><div style="font-size:36px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{sel.title}}</div><div style="font-size:22px;color:#8C99A6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{sel.artist}}</div></div>
+<span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:28px;font-weight:700;padding:6px 12px;border-radius:8px;white-space:nowrap;{{sel.keyStyle}}">{{sel.key}}</span>
+<span style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:28px;font-weight:700;padding:6px 12px;border-radius:8px;white-space:nowrap;{{sel.energyStyle}}" title="Energy 1–10">E {{sel.energy}}</span>
+</div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px">
+<sc-for list="{{sel.facts}}" as="f" hint-placeholder-count="8"><div style="background:#0A0C0F;border-radius:8px;padding:10px 14px;min-width:0"><div style="font-size:12px;letter-spacing:.12em;color:#8C99A6;font-weight:600">{{f.k}}</div><div style="font-family:'JetBrains Mono',ui-monospace,monospace;font-size:21px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{f.v}}</div></div></sc-for>
+</div>
+<div style="position:relative;height:80px;display:flex;align-items:flex-end;gap:2px;background:#0A0C0F;border-radius:8px;padding:6px;box-sizing:border-box"><sc-for list="{{sel.bars}}" as="b" hint-placeholder-count="64"><div style="flex:1;min-width:0;border-radius:1px;{{b.style}}"></div></sc-for>
+<sc-for list="{{sel.cueMarks}}" as="c" hint-placeholder-count="8"><span style="position:absolute;top:-10px;width:26px;height:22px;border-radius:4px;color:#0A0C0F;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;{{c.style}}">{{c.label}}</span></sc-for></div>
+<sc-if value="{{hasMap}}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;align-items:center;gap:12px"><span style="width:92px;flex-shrink:0;font-size:12px;letter-spacing:.12em;color:#8C99A6;font-weight:600">SONG MAP</span><div style="flex:1;display:flex;gap:2px;height:28px;border-radius:6px;overflow:hidden"><sc-for list="{{sel.map}}" as="s" hint-placeholder-count="7"><div style="height:100%;display:flex;align-items:center;justify-content:center;color:#0A0C0F;font-size:12px;font-weight:700;overflow:hidden;min-width:0;{{s.style}}">{{s.label}}</div></sc-for></div></div>
+<div style="display:flex;align-items:center;gap:12px"><span style="width:92px;flex-shrink:0;font-size:12px;letter-spacing:.12em;color:#8C99A6;font-weight:600">PHRASE KEY</span><div style="flex:1;display:flex;gap:2px;height:28px;border-radius:6px;overflow:hidden"><sc-for list="{{sel.ribbon}}" as="k" hint-placeholder-count="2"><div style="height:100%;display:flex;align-items:center;justify-content:center;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:14px;font-weight:700;min-width:0;{{k.style}}">{{k.label}}</div></sc-for></div></div>
+</sc-if>
+<sc-if value="{{noMap}}" hint-placeholder-val="{{ false }}"><div style="font-size:17px;color:#F5B942">Song map, phrase key, energy and auto cues appear when analysis finishes. Loading it to a deck analyses it first.</div></sc-if>
+</sc-if>
+<sc-if value="{{noSel}}" hint-placeholder-val="{{ false }}"><div style="font-size:20px;color:#8C99A6">No track selected</div></sc-if>
+<div style="font-size:17px;color:#8C99A6">{{loadHint}}</div>
+</div>
+
+<div style="height:64px;display:flex;align-items:center;justify-content:space-around;border-top:1px solid #222831;font-size:16px;color:#8C99A6;flex-shrink:0">
+<span><span style="color:#E8EDF2;font-weight:700">TURN</span> move</span>
+<span><span style="color:#E8EDF2;font-weight:700">PRESS L / R</span> load</span>
+<span><span style="color:#E8EDF2;font-weight:700">BACK</span> up / tree</span>
+<span><span style="color:#E8EDF2;font-weight:700">VIEW</span> tree ↔ list</span>
+</div>
+
+</div>
+</div>
+</sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"startTab":{"editor":"enum","options":["decks","decks4","browse","search","cue","mixer","system"],"default":"decks"},"showHdmi":{"editor":"boolean","default":true},"$preview":{"width":2040,"height":2040}}'>
+class Component extends DCLogic {
+  state = {
+    tab: null, four: null, search: null, q: null,
+    layerL: 1, layerR: 2, flx: true, clock: new Date().toTimeString().slice(0, 5),
+    decks: this.initDecks(),
+    node: 'usb-all', treeCursor: 3, focus: 'list', cursor: 6,
+    fBpm: false, fKey: false, fTag: false, fKeyMode: 'mix', fEnergy: 0, fKc: false, sort: 0, tagged: [5, 9], history: [2, 1], toast: '',
+    cuePreset: 'club', learned: false, anDone: 1248, anTotal: 1250, sidecar: true,
+    xf: 'Sharp', ch: 'Linear', talk: false, talkLvl: '-12 dB', preview: true, rec: false, recSec: 0,
+    standbyAfter: '60 min', bright: 85, usb1: true, rot: '90°', standby: false, hold: 0, off: false,
+    mplSel: {}, mplArmed: false, mplAt: 0, mplStyle: 'auto', mplShift: false, mplRun: null
+  };
+
+  componentDidMount() { this.timer = setInterval(() => this.tick(), 1000); }
+  componentWillUnmount() { clearInterval(this.timer); clearInterval(this.holdT); clearTimeout(this.toastT); clearTimeout(this.anT); }
+
+  shiftKey(k, d) { const x = /(\d+)([AB])/.exec(k); return ((((Number(x[1]) - 1 + d) % 12) + 12) % 12 + 1) + x[2]; }
+
+  lib() {
+    if (this._lib) return this._lib;
+    const L = [
+      { id: 1, title: 'Track A', artist: 'Test track · RPi-DJ', bpm: 120, key: '8A', len: 330, genre: 'House', fmt: 'WAV', src: 'int', energy: 6.2 },
+      { id: 2, title: 'Track B', artist: 'Test track · RPi-DJ', bpm: 124, key: '9A', len: 300, genre: 'Groove', fmt: 'WAV', src: 'int', energy: 7.1 }
+    ];
+    const B = [126, 128, 122, 132, 118, 125, 127, 130, 121, 124, 129, 123, 126, 120];
+    const K = ['8A', '9A', '7A', '8B', '3A', '8A', '10A', '9B', '2B', '8A', '5A', '7B', '9A', '12A'];
+    const E = [7.8, 8.4, 6.1, 9.1, 4.6, 7.2, 8.0, 8.8, 5.4, 6.9, 8.6, 5.9, 7.5, 3.8];
+    const G = ['House', 'Tech House', 'Progressive', 'Deep House'], F = ['MP3 320', 'FLAC', 'AIFF', 'MP3 320'];
+    B.forEach((b, i) => L.push({ id: i + 3, title: 'Sample Track ' + String(i + 3).padStart(2, '0'), artist: 'Sample Artist ' + String.fromCharCode(65 + (i % 6)), bpm: b, key: K[i], len: 240 + ((i * 37) % 180), genre: G[i % 4], fmt: F[i % 4], src: 'usb', energy: E[i], status: i === 12 ? 'analysing' : (i === 13 ? 'queued' : 'ok') }));
+    this._lib = L.map(t => {
+      const kc = t.id % 5 === 3;
+      return {
+        ...t, seed: ((t.id * 0.77) % 3) + 0.3, status: t.status || 'ok', kc, kf: t.key, kl: kc ? this.shiftKey(t.key, t.id % 2 ? 1 : -2) : t.key,
+        di: Math.round(30 + t.energy * 6.5 - (t.id % 3) * 4), bb: Math.round(25 + t.energy * 6 + (t.id % 4) * 3), vd: Math.max(5, Math.round(62 - t.energy * 5 + (t.id % 5) * 4))
+      };
+    });
+    return this._lib;
+  }
+
+  trackById(id) { return this.lib().find(t => t.id === id); }
+
+  sectionColor(kind) { return { intro: '#28E214', buildup: '#FFB400', drop: '#E61428', verse: '#00B4FF', breakdown: '#3878FF', outro: '#A03CFF', groove: '#10B981', user: '#E8EDF2' }[kind] || '#3B4552'; }
+
+  sections(t) {
+    if (!t || t.status !== 'ok') return [];
+    const bar = 240 / t.bpm;
+    const plan = [['intro', 16], ['buildup', 8], ['drop', 16], [t.id % 2 ? 'verse' : 'breakdown', 16], ['buildup', 8], ['drop', 16], ['outro', 16]];
+    const k = t.len / (plan.reduce((a, p) => a + p[1], 0) * bar);
+    let s = 0;
+    return plan.map(([kind, b]) => { const d = b * bar * k; const o = { kind, start: s, end: s + d, vocal: kind === 'verse' }; s += d; return o; });
+  }
+
+  keySegs(t) {
+    if (!t || t.status !== 'ok') return [];
+    if (!t.kc) return [{ start: 0, end: t.len, key: t.key }];
+    const cut = this.sections(t)[3].start;
+    return [{ start: 0, end: cut, key: t.kf }, { start: cut, end: t.len, key: t.kl }];
+  }
+
+  autoCues(t, preset) {
+    const S = this.sections(t);
+    if (!S.length) return [];
+    const bar = 240 / t.bpm, beat = bar / 4;
+    const [b1, b2] = S.filter(x => x.kind === 'buildup'), [d1, d2] = S.filter(x => x.kind === 'drop');
+    const intro = S[0], mid = S[3], out = S[S.length - 1];
+    let P;
+    if (preset === 'mix') P = [['Mix In', 'intro', intro.start], ['Drop 1 -16b', 'buildup', d1.start - 16 * bar], ['Drop 1 -8b', 'buildup', d1.start - 8 * bar], ['1st Drop', 'drop', d1.start], ['Drop 2 -8b', 'buildup', d2.start - 8 * bar], ['2nd Drop', 'drop', d2.start], ['Mix Out -8b', 'groove', out.start - 8 * bar], ['Mix Out', 'outro', out.start]];
+    else if (preset === 'vocal') P = [['Mix In', 'intro', intro.start]].concat(mid.vocal ? [['Verse (Pickup)', 'verse', mid.start - beat]] : []).concat([['Mix Out', 'outro', out.start]]);
+    else if (preset === 'mine') P = [['Mix In', 'intro', intro.start], ['Drop 1 -8b', 'buildup', d1.start - 8 * bar], ['Drop 1', 'drop', d1.start], ['Drop 2', 'drop', d2.start], ['Mix Out', 'outro', out.start]];
+    else P = [['Mix In', 'intro', intro.start], ['Intro +8b', 'groove', intro.start + 8 * bar], ['Buildup 1', 'buildup', b1.start], ['Drop 1', 'drop', d1.start], [mid.vocal ? 'Verse (Pickup)' : 'Breakdown', mid.kind, mid.vocal ? mid.start - beat : mid.start], ['Buildup 2', 'buildup', b2.start], ['Drop 2', 'drop', d2.start], ['Mix Out', 'outro', out.start]];
+    return P.map(([name, kind, t0]) => ({ name, kind, t: Math.max(0, Math.round(t0)) })).sort((a, b) => a.t - b.t);
+  }
+
+  fillPads(pads, auto) { const out = pads.slice(); let j = 0; for (let i = 0; i < 8 && j < auto.length; i++) if (!out[i]) out[i] = auto[j++]; return out; }
+
+  trackFields(t) { return { tid: t.id, title: t.title, artist: t.artist, bpm: t.bpm, key: t.key, len: t.len, seed: t.seed, energy: t.energy, kc: t.kc, kf: t.kf, kl: t.kl, status: t.status }; }
+
+  initDecks() {
+    const empty8 = [null, null, null, null, null, null, null, null];
+    const base = { pos: 0, play: false, cues: [], range: 10, mt: true, jump: 4, lock: false, remain: true, grid: 0, down: '', gate: false, taps: [], tapBpm: null, tid: null, title: '', artist: '', bpm: 0, key: '', len: 0, seed: 1, energy: 0, kc: false, kf: '', kl: '', status: '', pads: empty8 };
+    const L = this.lib();
+    return {
+      1: { ...base, ...this.trackFields(L[0]), pos: 72, play: true, cues: [40, 160], jump: 8, lock: true, pads: this.fillPads(empty8, this.autoCues(L[0], 'club')) },
+      2: { ...base, ...this.trackFields(L[1]), cues: [32], range: 6, pads: [{ name: 'My cue', kind: 'user', t: 32 }, null, null, null, null, null, null, null] },
+      3: { ...base, seed: 0.4 }, 4: { ...base, seed: 2.1 }
+    };
+  }
+
+  keyAt(d) {
+    const segs = this.keySegs(this.trackById(d.tid));
+    const cur = segs.find(x => d.pos >= x.start && d.pos < x.end) || segs[segs.length - 1];
+    return cur ? cur.key : d.key;
+  }
+
+  matchKey(t, m, mode) {
+    if (!m || t.status !== 'ok') return false;
+    return mode === 'mix' ? this.compat(t.kf, m.keyLast) : this.compat(t.key, m.key);
+  }
+
+  tree() {
+    return [
+      { id: 'int', label: 'INTERNAL', lvl: 0 }, { id: 'int-all', label: 'All tracks', lvl: 1 },
+      { id: 'usb', label: 'USB-1', lvl: 0 }, { id: 'usb-all', label: 'All tracks', lvl: 1 }, { id: 'usb-pl', label: 'Playlists', lvl: 1 },
+      { id: 'bank1', label: 'Bank 1 · [playlist]', lvl: 2 }, { id: 'bank2', label: 'Bank 2 · [playlist]', lvl: 2 },
+      { id: 'bank3', label: 'Bank 3 · [playlist]', lvl: 2 }, { id: 'bank4', label: 'Bank 4 · [playlist]', lvl: 2 },
+      { id: 'usb2', label: 'USB-2', lvl: 0 }, { id: 'smb', label: 'SMB SHARE', lvl: 0 },
+      { id: 'tag', label: 'TAG LIST', lvl: 0 }, { id: 'hist', label: 'HISTORY', lvl: 0 }
+    ];
+  }
+
+  nodeTracks(id, s) {
+    const L = this.lib(), usb = L.filter(t => t.src === 'usb');
+    if (id.startsWith('int')) return L.filter(t => t.src === 'int');
+    if (id.startsWith('bank')) { const k = Number(id.slice(4)); return usb.filter(t => t.id % 4 === k - 1); }
+    if (id === 'usb' || id === 'usb-all' || id === 'usb-pl') return usb;
+    if (id === 'tag') return s.tagged.map(i => L.find(t => t.id === i));
+    if (id === 'hist') return s.history.map(i => L.find(t => t.id === i));
+    return [];
+  }
+
+  qOf(s) { return s.q ?? (this.props.startTab === 'search' ? 'track 1' : ''); }
+
+  master(s) {
+    const pick = n => { const d = s.decks[n]; return { n, bpm: d.bpm, key: d.key, keyLast: d.kl || d.key, keyNow: this.keyAt(d) }; };
+    for (const n of [1, 2, 3, 4]) { const d = s.decks[n]; if (d.play && d.len > 0) return pick(n); }
+    return s.decks[1].len > 0 ? pick(1) : null;
+  }
+
+  compat(a, b) {
+    const x = /(\d+)([AB])/.exec(a), y = /(\d+)([AB])/.exec(b);
+    if (!x || !y) return false;
+    const na = Number(x[1]), nb = Number(y[1]);
+    if (na === nb) return true;
+    const d = Math.abs(na - nb);
+    return x[2] === y[2] && (d === 1 || d === 11);
+  }
+
+  view(s) {
+    const q = this.qOf(s), L = this.lib(), m = this.master(s), T = this.tree();
+    const raw = q ? L.slice() : this.nodeTracks(s.node, s);
+    let list = raw;
+    if (q) list = list.filter(t => (t.title + ' ' + t.artist + ' ' + t.key + ' ' + t.bpm).toLowerCase().includes(q.toLowerCase()));
+    if (s.fBpm && m) list = list.filter(t => Math.abs(t.bpm - m.bpm) / m.bpm <= 0.06);
+    if (s.fKey && m) list = list.filter(t => this.matchKey(t, m, s.fKeyMode));
+    if (s.fEnergy) list = list.filter(t => t.status === 'ok' && t.energy >= s.fEnergy);
+    if (s.fKc) list = list.filter(t => t.status === 'ok' && t.kc);
+    if (s.fTag) list = list.filter(t => s.tagged.includes(t.id));
+    const kv = t => { const x = /(\d+)([AB])/.exec(t.key); return Number(x[1]) * 2 + (x[2] === 'B' ? 1 : 0); };
+    const cmp = [(a, b) => a.bpm - b.bpm, (a, b) => kv(a) - kv(b), (a, b) => a.title.localeCompare(b.title), (a, b) => a.artist.localeCompare(b.artist), (a, b) => b.id - a.id, (a, b) => (b.status === 'ok' ? b.energy : 0) - (a.status === 'ok' ? a.energy : 0)][s.sort];
+    if (q || s.node !== 'hist') list = list.slice().sort(cmp);
+    const cursor = list.length ? Math.max(0, Math.min(s.cursor, list.length - 1)) : -1;
+    const idx = T.findIndex(n => n.id === s.node);
+    const path = []; let lvl = 99;
+    for (let i = idx; i >= 0; i--) { if (T[i].lvl < lvl) { path.unshift(T[i].label); lvl = T[i].lvl; } }
+    return { list, raw, cursor, q, m, crumb: q ? 'Search › “' + q + '”' : path.join(' › '), top: q ? 'SEARCH' : (path[0] || '') };
+  }
+
+  tick() {
+    const s = this.state;
+    const decks = { ...s.decks };
+    [1, 2, 3, 4].forEach(n => {
+      const d = decks[n];
+      if (d.play && d.len > 0) { const pos = Math.min(d.len, d.pos + 1); decks[n] = { ...d, pos, play: pos < d.len }; }
+    });
+    const next = { decks, clock: new Date().toTimeString().slice(0, 5), recSec: s.rec ? s.recSec + 1 : s.recSec };
+    let msg = '';
+    if (s.mplArmed && !s.mplRun) {
+      const p = this.mplPlan({ ...s, decks });
+      if (p && decks[p.a].pos >= s.mplAt) {
+        decks[p.b] = { ...decks[p.b], pos: Math.round(p.in.start), play: true };
+        if (p.style === 'cut' || p.style === 'echo') decks[p.a] = { ...decks[p.a], play: false };
+        next.mplRun = { a: p.a, b: p.b, style: p.style, bars: p.bars, beat: p.beat, t: 0 };
+        next.mplArmed = false;
+        msg = 'MIX STARTED · ' + this.styleName(p.style) + (p.bars ? ' ' + p.bars + ' bars' : '') + ' · Deck ' + p.b + ' in on the downbeat';
+      }
+    } else if (s.mplRun) {
+      const r = { ...s.mplRun, t: s.mplRun.t + 1 };
+      const bars = r.t / (4 * r.beat);
+      if (bars >= r.bars || r.bars === 0) {
+        decks[r.a] = { ...decks[r.a], play: false };
+        next.mplRun = null;
+        next.mplSel = {};
+        msg = 'MIX DONE · Deck ' + r.b + ' is playing · Deck ' + r.a + ' stopped and reset, ready for the next track';
+      } else {
+        next.mplRun = r;
+      }
+    }
+    this.setState(next);
+    if (msg) this.toastMsg(msg);
+  }
+
+  // ---------------------------------------------------------------- Mix Point Link (plans/MIX-POINT-LINK.md)
+  secName(kind) { return { intro: 'INTRO', buildup: 'BUILD', drop: 'DROP', verse: 'VERSE', breakdown: 'BREAK', outro: 'OUTRO', groove: 'GROOVE' }[kind] || kind.toUpperCase(); }
+  styleName(st) { return { auto: 'AUTO', blend: 'BLEND', bass_swap: 'BASS SWAP', echo: 'ECHO OUT', cut: 'CUT', vocal_cut: 'VOCAL CUT', vocal_sustain: 'VOCAL SUSTAIN', drum_cut: 'DRUM CUT' }[st] || st.toUpperCase(); }
+  secEnergy(t, x) { const k = { drop: 1.2, buildup: 0.3, intro: -1.6, outro: -1.6, verse: -0.6, breakdown: -1.9 }[x.kind] || 0; return Math.max(1, Math.min(10, t.energy + k)); }
+  keyAtT(t, sec) { const g = this.keySegs(t); const c = g.find(x => sec >= x.start && sec < x.end) || g[g.length - 1]; return c ? c.key : t.key; }
+
+  mplRoles(S) {
+    const L = S.decks[S.layerL], R = S.decks[S.layerR];
+    const ok = d => d.len > 0 && d.status === 'ok';
+    if (!ok(L) || !ok(R)) return null;
+    if (S.mplRun) return { a: S.mplRun.a, b: S.mplRun.b };
+    if (R.play && !L.play) return { a: S.layerR, b: S.layerL };
+    return { a: S.layerL, b: S.layerR };
+  }
+
+  mplFit(S, an, as, bn, bs) {
+    const A = this.trackById(S.decks[an].tid), B = this.trackById(S.decks[bn].tid);
+    const ka = this.keyAtT(A, as.start), kb = this.keyAtT(B, bs.start);
+    const keyOk = this.compat(ka, kb), ea = this.secEnergy(A, as), eb = this.secEnergy(B, bs), vocal = !!(as.vocal && bs.vocal);
+    const pairing = ['outro', 'breakdown', 'verse', 'groove'].includes(as.kind) && ['intro', 'breakdown', 'groove'].includes(bs.kind) ? 2 : (as.kind === 'drop' && bs.kind === 'drop' ? 1.5 : 0);
+    return { ka, kb, keyOk, ea, eb, vocal, score: 3 * keyOk + pairing - 0.5 * Math.abs(ea - eb) - 2 * vocal };
+  }
+
+  mplOptions(S, n, role) {
+    const d = S.decks[n], t = this.trackById(d.tid);
+    return this.sections(t).map((x, i) => ({ ...x, i })).filter(x => (role === 'out' ? x.end > d.pos + 4 : x.start < 0.6 * t.len));
+  }
+
+  mplPlan(S) {
+    const r = this.mplRoles(S);
+    if (!r) return null;
+    const A = S.decks[r.a], B = S.decks[r.b];
+    const outs = this.mplOptions(S, r.a, 'out'), ins = this.mplOptions(S, r.b, 'in');
+    if (!outs.length || !ins.length) return null;
+    const out = outs.find(x => x.i === S.mplSel[r.a]) || outs.find(x => x.kind === 'outro') || outs[outs.length - 1];
+    const ranked = ins.map(x => ({ x, f: this.mplFit(S, r.a, out, r.b, x) })).sort((p, q) => q.f.score - p.f.score);
+    const inn = ins.find(x => x.i === S.mplSel[r.b]) || ranked[0].x;
+    const f = this.mplFit(S, r.a, out, r.b, inn);
+    const gap = A.bpm / B.bpm - 1;
+    const bothDrops = out.kind === 'drop' && inn.kind === 'drop';
+    let style = S.mplRun ? S.mplRun.style : S.mplStyle;
+    if (style === 'auto') {
+      style = Math.abs(gap) > 0.08 ? 'echo' : !f.keyOk ? (bothDrops ? 'cut' : 'echo') : bothDrops ? 'cut'
+        : (out.vocal && inn.vocal) ? 'vocal_cut' : out.vocal ? 'vocal_sustain'
+        : (['outro', 'breakdown', 'verse'].includes(out.kind) && ['intro', 'breakdown'].includes(inn.kind) ? 'blend' : 'bass_swap');
+    }
+    const beat = 60 / A.bpm, bar = 4 * beat;
+    const aLeft = Math.floor((A.len - Math.max(out.start, A.pos)) / bar), bLeft = Math.floor((B.len - inn.start) / (240 / B.bpm));
+    let bars = style === 'blend' ? 32 : style === 'bass_swap' ? 16 : ['vocal_cut', 'vocal_sustain', 'drum_cut'].includes(style) ? 8 : 0;
+    while (bars > 4 && (bars > aLeft || bars > bLeft)) bars /= 2;
+    if (bothDrops && bars > 8) bars = 8;
+    return { ...r, out, in: inn, outs, ins, ranked, f, gap, style, bars, beat, bar };
+  }
+
+  mplStartAt(S, p) { const ph = 16 * p.beat; return Math.max(p.out.start, Math.ceil((S.decks[p.a].pos + 0.5) / ph) * ph); }
+
+  mplSelect(side, dir) {
+    const S = this.state, n = side === 'L' ? S.layerL : S.layerR, p = this.mplPlan(S);
+    if (!p) { this.toastMsg('Mix Point Link needs analysed tracks on both sides'); return; }
+    if (S.mplRun) { this.toastMsg('A mix is running · SHIFT + LINK stops it'); return; }
+    const role = n === p.a ? 'out' : 'in';
+    let list = role === 'out' ? p.outs : p.ins;
+    if (S.mplShift) {
+      list = role === 'in' ? p.ranked.slice(0, 3).map(r => r.x)
+        : p.outs.map(x => ({ x, sc: Math.max(...p.ins.map(y => this.mplFit(S, p.a, x, p.b, y).score)) })).sort((a, b) => b.sc - a.sc).slice(0, 3).map(r => r.x);
+    }
+    const cur = role === 'out' ? p.out : p.in;
+    const at = list.findIndex(x => x.i === cur.i);
+    const k = at < 0 ? 0 : Math.max(0, Math.min(list.length - 1, at + dir));
+    const x = list[k];
+    const sel = { ...S.mplSel, [n]: x.i };
+    const p2 = this.mplPlan({ ...S, mplSel: sel });
+    this.setState({ mplSel: sel, mplAt: S.mplArmed ? this.mplStartAt(S, p2) : S.mplAt });
+    const t = this.trackById(S.decks[n].tid);
+    this.toastMsg('Deck ' + n + (role === 'out' ? ' MIX OUT from ' : ' MIX IN at ') + this.secName(x.kind) + ' ' + this.fmt(x.start) + ' · key ' + this.keyAtT(t, x.start) +
+      (S.mplShift ? ' · suggestion ' + (k + 1) + ' of ' + list.length : '') + ' · ' + (p2.f.keyOk ? 'keys fit' : 'KEY CLASH ' + p2.f.ka + '/' + p2.f.kb));
+  }
+
+  mplLink() {
+    const S = this.state;
+    if (S.mplShift) { this.mplNow(); return; }
+    if (S.mplRun) { this.toastMsg('Mixing · move any fader or EQ to take that control over · SHIFT + LINK stops'); return; }
+    const p = this.mplPlan(S);
+    if (!p) { this.toastMsg('Mix Point Link needs analysed tracks on both sides'); return; }
+    if (S.mplArmed) { this.setState({ mplArmed: false }); this.toastMsg('LINK cancelled'); return; }
+    if (!S.decks[p.a].play) { this.toastMsg('Play Deck ' + p.a + ' first · LINK mixes out of the playing deck'); return; }
+    if (S.decks[p.b].play) { this.toastMsg('Deck ' + p.b + ' is already playing'); return; }
+    const at = this.mplStartAt(S, p);
+    this.setState({ mplArmed: true, mplAt: at });
+    this.toastMsg('LINK ARMED · ' + this.styleName(p.style) + (p.bars ? ' ' + p.bars + ' bars' : '') + ' from Deck ' + p.a + ' ' + this.secName(p.out.kind) + ' into Deck ' + p.b + ' ' + this.secName(p.in.kind) + ' · starts at ' + this.fmt(at));
+  }
+
+  mplNow() {
+    const S = this.state;
+    if (S.mplRun) { this.setState({ mplRun: null, mplShift: false }); this.toastMsg('Mix stopped · both decks left as they are, finish by hand'); return; }
+    const p = this.mplPlan(S);
+    if (!p || !S.decks[p.a].play || S.decks[p.b].play) { this.toastMsg('MIX NOW needs Deck ' + (p ? p.a : '?') + ' playing and the other deck loaded'); return; }
+    const ph = 16 * p.beat, at = Math.ceil((S.decks[p.a].pos + 0.5) / ph) * ph;
+    this.setState({ mplArmed: true, mplAt: at, mplShift: false });
+    this.toastMsg('MIX NOW · starts at the next phrase in ' + Math.round(at - S.decks[p.a].pos) + ' s');
+  }
+
+  toastMsg(msg) {
+    this.setState({ toast: msg });
+    clearTimeout(this.toastT);
+    this.toastT = setTimeout(() => this.setState({ toast: '' }), 3500);
+  }
+
+  upd(n, p) {
+    this.setState(s => ({ decks: { ...s.decks, [n]: { ...s.decks[n], ...(typeof p === 'function' ? p(s.decks[n]) : p) } } }));
+  }
+
+  fmt(sec) {
+    const s = Math.max(0, Math.round(sec));
+    return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+  }
+
+  on(active, col) {
+    const c = col || '#4DA3FF';
+    return active ? 'background:' + c + ';color:#0A0C0F;border-color:' + c + ';' : '';
+  }
+
+  energyStyle(e) {
+    if (!e) return 'background:#1A1F26;color:#8C99A6;';
+    const c = e >= 8.5 ? '#FF5A5F' : e >= 7 ? '#F5B942' : e >= 5 ? '#3DDC84' : '#4DA3FF';
+    return 'background:' + c + ';color:#0A0C0F;';
+  }
+
+  browse(delta) {
+    this.setState(s => {
+      if (s.focus === 'tree') return { treeCursor: Math.max(0, Math.min(this.tree().length - 1, s.treeCursor + delta)) };
+      const v = this.view(s);
+      return { cursor: Math.max(0, Math.min(v.list.length - 1, v.cursor + delta)) };
+    });
+  }
+
+  enterOrToggle() {
+    this.setState(s => {
+      if (s.focus === 'tree') return { node: this.tree()[s.treeCursor].id, focus: 'list', cursor: 0, q: '' };
+      return { focus: 'tree', treeCursor: Math.max(0, this.tree().findIndex(n => n.id === s.node)) };
+    });
+  }
+
+  back() {
+    this.setState(s => {
+      if (this.qOf(s)) return { q: '', cursor: 0 };
+      const T = this.tree();
+      if (s.focus === 'list') return { focus: 'tree', treeCursor: Math.max(0, T.findIndex(n => n.id === s.node)) };
+      const cur = T[s.treeCursor];
+      for (let i = s.treeCursor - 1; i >= 0; i--) if (T[i].lvl < cur.lvl) return { treeCursor: i };
+      return {};
+    });
+  }
+
+  load(side) {
+    const s = this.state;
+    if (s.focus === 'tree') { this.enterOrToggle(); return; }
+    const v = this.view(s), t = v.list[v.cursor];
+    if (!t) { this.toastMsg('Nothing selected to load'); return; }
+    const n = side === 'L' ? s.layerL : s.layerR, d = s.decks[n];
+    if (d.play && d.lock) { this.toastMsg('Deck ' + n + ' is playing with LOAD LOCK on: load refused'); return; }
+    const empty8 = [null, null, null, null, null, null, null, null];
+    this.setState(st => ({
+      decks: { ...st.decks, [n]: { ...st.decks[n], ...this.trackFields(t), pos: 0, play: false, cues: [], down: '', grid: 0, tapBpm: null, taps: [], pads: this.fillPads(empty8, this.autoCues(t, st.cuePreset)) } },
+      history: [t.id, ...st.history.filter(i => i !== t.id)]
+    }));
+    if (t.status !== 'ok') {
+      t.status = 'analysing';
+      this.toastMsg('Loaded “' + t.title + '” to Deck ' + n + ' · not analysed yet, analysing it first');
+      clearTimeout(this.anT);
+      this.anT = setTimeout(() => {
+        t.status = 'ok';
+        this.setState(st => {
+          const d = st.decks[n];
+          return { anDone: st.anDone + 1, decks: { ...st.decks, [n]: d.tid === t.id ? { ...d, status: 'ok', pads: this.fillPads(d.pads, this.autoCues(t, st.cuePreset)) } : d } };
+        });
+        this.toastMsg('Analysis done: “' + t.title + '” · key, energy, song map, pads A–H ready');
+      }, 4000);
+    } else {
+      this.toastMsg('Loaded “' + t.title + '” to Deck ' + n + ' · empty pads filled with auto cues');
+    }
+  }
+
+  deck(n) {
+    const S = this.state, d = S.decks[n], loaded = d.len > 0;
+    const acc = n % 2 === 1 ? '#4DA3FF' : '#FF9F43';
+    const J = [0.5, 1, 2, 4, 8, 16, 32, 64], R = [6, 10, 16, 'WIDE'];
+    const ph = loaded ? Math.min(47, Math.floor(d.pos / d.len * 48)) : -1;
+    const cueBars = loaded ? d.cues.map(c => Math.min(47, Math.floor(c / d.len * 48))) : [];
+    const bars = [];
+    for (let i = 0; i < 48; i++) {
+      const h = loaded ? Math.round(16 + 78 * Math.abs(Math.sin(i * 0.61 + d.seed) * Math.cos(i * 0.19 + d.seed * 1.7))) : 4;
+      const col = i === ph ? '#FFFFFF' : (i < ph ? acc : '#3B4552');
+      const cue = cueBars.includes(i) ? 'border-top:3px solid #FF5A5F;' : '';
+      bars.push({
+        style: 'height:' + h + '%;background:' + col + ';' + cue,
+        label: 'Needle search deck ' + n + ' to ' + this.fmt(i / 48 * d.len),
+        jump: () => { const cur = this.state.decks[n]; if (cur.len > 0 && !cur.play) this.upd(n, { pos: Math.round(i / 48 * cur.len) }); }
+      });
+    }
+    const side = n % 2 === 1 ? 'L' : 'R';
+    const other = side === 'L' ? (n === 1 ? 3 : 1) : (n === 2 ? 4 : 2);
+    // Mix Point Link + Phrase Meter (plans/MIX-POINT-LINK.md)
+    const T = loaded ? this.trackById(d.tid) : null;
+    const secs = T && d.status === 'ok' ? this.sections(T) : [];
+    const mp = this.mplPlan(S);
+    const role = mp ? (n === mp.a ? 'out' : n === mp.b ? 'in' : null) : null;
+    const pick = role === 'out' ? mp.out : role === 'in' ? mp.in : null;
+    let phraseLine = '';
+    if (secs.length) {
+      const beat = 60 / d.bpm, cur = secs.find(x => d.pos >= x.start && d.pos < x.end) || secs[0];
+      const into = Math.max(0, d.pos - cur.start) / beat;
+      const nx = secs.find(x => x.start > d.pos + 0.01);
+      phraseLine = 'BAR ' + (Math.floor(into / 4) % 8 + 1) + '/8' + (nx ? ' · ' + Math.max(0, Math.ceil((nx.start - d.pos) / (4 * beat))) + ' → ' + this.secName(nx.kind) : '');
+    }
+    let mplLine = '', mplStyle = 'color:#5B6673;';
+    if (pick) {
+      const k = this.keyAtT(T, pick.start);
+      mplLine = (role === 'out' ? 'MIX OUT ▸ ' : 'MIX IN ▸ ') + this.secName(pick.kind) + ' ' + this.fmt(pick.start) + ' · ' + k;
+      mplStyle = role === 'out' ? 'background:#1A2B40;color:#4DA3FF;' : 'background:#3A2A14;color:#FF9F43;';
+      if (S.mplRun) {
+        const r = S.mplRun, done = Math.min(1, r.t / Math.max(1, 4 * r.beat * Math.max(1, r.bars)));
+        mplLine = (role === 'out' ? 'MIXING OUT ' : 'MIXING IN ') + this.styleName(r.style) + ' ' + Math.round(done * 100) + '%';
+        mplStyle = 'background:#3DDC84;color:#0A0C0F;';
+      } else if (S.mplArmed && role === 'out') {
+        mplLine = 'LINK ' + this.styleName(mp.style) + (mp.bars ? ' ' + mp.bars + ' BARS' : '') + ' · IN ' + this.fmt(Math.max(0, S.mplAt - d.pos));
+        mplStyle = 'background:#F5B942;color:#0A0C0F;';
+      } else if (role === 'in' && !mp.f.keyOk) {
+        mplLine += ' · KEY CLASH';
+        mplStyle = 'background:#3A1618;color:#FF5A5F;';
+      }
+    }
+    return {
+      phraseLine, mplLine, mplStyle,
+      n, label: 'DECK ' + n, badgeStyle: 'background:' + acc + ';', keyStyle: 'color:' + acc + ';',
+      title: loaded ? d.title : 'No track loaded',
+      artist: loaded ? d.artist : 'Press a Browse knob on the FLX-10 to load',
+      bpm: loaded ? d.bpm.toFixed(1) : '—', key: !loaded ? '—' : (d.status === 'ok' ? this.keyAt(d) : '…'), onAir: loaded && d.play,
+      energy: loaded && d.status === 'ok' ? d.energy.toFixed(1) : '–', energyStyle: this.energyStyle(loaded && d.status === 'ok' ? d.energy : 0),
+      band: secs.length ? secs.map((x, i) => ({ style: 'flex:' + (x.end - x.start).toFixed(1) + ';background:' + this.sectionColor(x.kind) + ';' +
+        (pick ? (i === pick.i ? 'box-shadow:inset 0 0 0 2px #FFFFFF;' : 'opacity:.35;') : '') })) : [{ style: 'flex:1;background:#1A1F26;' }],
+      pads: d.pads.map((p, i) => ({ letter: 'ABCDEFGH'[i], style: p ? 'background:' + this.sectionColor(p.kind) + ';color:#0A0C0F;' : 'background:#0A0C0F;color:#5B6673;border:1px dashed #2A313B;', title: p ? p.name + ' · ' + this.fmt(p.t) : 'empty pad' })),
+      padsFilled: d.pads.filter(Boolean).length,
+      fillPads: () => {
+        const x = this.state.decks[n];
+        if (!x.len) return;
+        const before = x.pads.filter(Boolean).length;
+        const pads = this.fillPads(x.pads, this.autoCues(this.trackById(x.tid), this.state.cuePreset));
+        this.upd(n, { pads });
+        const added = pads.filter(Boolean).length - before;
+        this.toastMsg(added ? 'Deck ' + n + ': filled ' + added + ' empty pads, your cues kept' : 'Deck ' + n + ': no empty pads to fill');
+      },
+      swap: () => this.setState(side === 'L' ? { layerL: other } : { layerR: other }),
+      swapLabel: 'Switch to deck ' + other + ' (same as FLX-10 Deck Select)',
+      bars,
+      time: loaded ? (d.remain ? '-' + this.fmt(d.len - d.pos) : this.fmt(d.pos)) : '--:--',
+      timeMode: d.remain ? 'REMAIN' : 'ELAPSED',
+      toggleTime: () => this.upd(n, x => ({ remain: !x.remain })),
+      range: d.range === 'WIDE' ? 'WIDE' : '±' + d.range + '%',
+      cycleRange: () => this.upd(n, x => ({ range: R[(R.indexOf(x.range) + 1) % R.length] })),
+      mtOn: this.on(d.mt, acc), toggleMt: () => this.upd(n, x => ({ mt: !x.mt })),
+      playLabel: !loaded ? 'Empty deck' : (d.play ? '▶ Playing' : '❚❚ Paused · tap wave to jump') + (() => {
+        if (d.status !== 'ok') return ' · analysing…';
+        if (!d.kc) return '';
+        const cut = this.keySegs(this.trackById(d.tid))[1].start;
+        return d.pos < cut ? ' · key ' + d.kf + '→' + d.kl + ' at ' + this.fmt(cut) : ' · key changed ' + d.kf + '→' + d.kl;
+      })(),
+      togglePlay: () => this.upd(n, x => (x.len > 0 ? { play: !x.play && x.pos < x.len } : {})),
+      memory: () => this.upd(n, x => (x.len > 0 && !x.cues.includes(x.pos) ? { cues: [...x.cues, x.pos].sort((a, b) => a - b) } : {})),
+      del: () => this.upd(n, x => {
+        if (!x.cues.length) return {};
+        const best = x.cues.reduce((a, c) => (Math.abs(c - x.pos) < Math.abs(a - x.pos) ? c : a));
+        return { cues: x.cues.filter(c => c !== best) };
+      }),
+      jumpLabel: d.jump === 0.5 ? '1/2' : String(d.jump),
+      jMinus: () => this.upd(n, x => ({ jump: J[Math.max(0, J.indexOf(x.jump) - 1)] })),
+      jPlus: () => this.upd(n, x => ({ jump: J[Math.min(J.length - 1, J.indexOf(x.jump) + 1)] })),
+      lockOn: this.on(d.lock, '#F5B942'), lockLabel: d.lock ? 'LOCKED' : 'LOCK',
+      toggleLock: () => this.upd(n, x => ({ lock: !x.lock })),
+      cueCount: d.cues.length, noCues: d.cues.length === 0,
+      cues: d.cues.map(c => ({
+        label: this.fmt(c),
+        go: () => { const cur = this.state.decks[n]; if (!cur.play) this.upd(n, { pos: c }); },
+        del: () => this.upd(n, x => ({ cues: x.cues.filter(y => y !== c) })),
+        delLabel: 'Delete memory cue at ' + this.fmt(c)
+      })),
+      gridMsg: 'offset ' + (d.grid > 0 ? '+' : '') + d.grid + ' ms' + (d.down ? ' · 1.1 at ' + d.down : ''),
+      gridL: () => this.upd(n, x => ({ grid: x.grid - 10 })),
+      gridR: () => this.upd(n, x => ({ grid: x.grid + 10 })),
+      setDown: () => this.upd(n, x => ({ down: this.fmt(x.pos) })),
+      tap: () => this.upd(n, x => {
+        const t = Date.now();
+        const taps = [...x.taps.filter(v => t - v < 3000), t].slice(-8);
+        let tapBpm = x.tapBpm;
+        if (taps.length >= 3) tapBpm = (60000 / ((taps[taps.length - 1] - taps[0]) / (taps.length - 1))).toFixed(1);
+        return { taps, tapBpm };
+      }),
+      tapLabel: d.tapBpm ? 'TAP · ' + d.tapBpm + ' BPM' : 'TAP BPM',
+      gateOn: this.on(d.gate, acc), toggleGate: () => this.upd(n, x => ({ gate: !x.gate }))
+    };
+  }
+
+  renderVals() {
+    const S = this.state;
+    const sp = this.props.startTab ?? 'decks';
+    const showHdmi = this.props.showHdmi ?? true;
+    const tab = S.tab ?? (sp === 'decks4' ? 'decks' : sp === 'search' ? 'browse' : sp);
+    const four = S.four ?? (sp === 'decks4');
+    const search = S.search ?? (sp === 'search');
+    const v = this.view(S), m = v.m, T = this.tree();
+    const seg = (key, opts) => opts.map(o => ({ label: o, style: this.on(S[key] === o), pick: () => this.setState({ [key]: o }) }));
+    const TABS = [['decks', 'DECKS'], ['browse', 'BROWSE'], ['cue', 'CUE / GRID'], ['mixer', 'MIXER'], ['system', 'SYSTEM']];
+    const SORTS = ['BPM', 'KEY', 'TITLE', 'ARTIST', 'DATE ADDED', 'ENERGY'];
+    const allLocked = [1, 2, 3, 4].every(n => S.decks[n].lock);
+    const typeKey = c => ({ label: c.toUpperCase(), aria: c, style: '', press: () => this.setState(s => ({ q: this.qOf(s) + c, cursor: 0 })) });
+    const kbRows = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'].map(r => ({ keys: r.split('').map(typeKey) }));
+    kbRows[2].keys.push({ label: '⌫', aria: 'Backspace', style: 'max-width:none;flex:1.6;', press: () => this.setState(s => ({ q: this.qOf(s).slice(0, -1), cursor: 0 })) });
+    kbRows.push({ keys: [typeKey('-'), { label: 'SPACE', aria: 'Space', style: 'max-width:none;flex:6;font-size:14px;', press: () => this.setState(s => ({ q: this.qOf(s) + ' ', cursor: 0 })) }, typeKey('.')] });
+    const goNode = id => this.setState({ node: id, focus: 'list', cursor: 0, q: '', treeCursor: Math.max(0, T.findIndex(n => n.id === id)) });
+    const selT = v.list[v.cursor];
+    const loadedOn = t => [1, 2, 3, 4].filter(n => S.decks[n].tid === t.id).map(n => 'D' + n).join(' ');
+    const diffOf = t => (m ? ((t.bpm - m.bpm) / m.bpm * 100) : null);
+    const diffTxt = t => { const x = diffOf(t); return x === null ? '' : (x >= 0 ? '+' : '') + x.toFixed(1) + '%'; };
+    const keyPill = t => (t.status !== 'ok' ? 'background:transparent;color:#8C99A6;font-size:13px;' : (this.matchKey(t, m, S.fKeyMode) ? 'background:#3DDC84;color:#0A0C0F;' : 'background:#1A1F26;color:#E8EDF2;'));
+    const keyLabel = t => (t.status === 'analysing' ? 'ANALYSING…' : t.status === 'queued' ? 'QUEUED' : (t.kc ? t.kf + '→' + t.kl : t.key));
+    const keyRef = m ? (S.fKeyMode === 'mix' ? m.keyLast : m.key) : '—';
+    const filtersOn = S.fBpm || S.fKey || S.fTag;
+    const nodeEmpty = { usb2: 'USB-2: not inserted', smb: 'SMB share: no tracks yet. Copy music to the "RPi-DJ Music" share from your PC.', tag: 'Tag List is empty. Use TAG + on the touchscreen.', hist: 'Nothing played yet' };
+    const chips = [];
+    if (v.q) chips.push({ label: 'SEARCH: ' + v.q, style: this.on(true) });
+    if (S.fBpm && m) chips.push({ label: 'BPM ±6% of ' + m.bpm.toFixed(1), style: this.on(true) });
+    if (S.fKey && m) chips.push({ label: S.fKeyMode === 'mix' ? 'KEY: STARTS IN TUNE WITH ' + keyRef + ' (DECK ' + m.n + ' MIX-OUT KEY)' : 'KEY MATCH ' + keyRef + ' (LONGEST)', style: this.on(true) });
+    if (S.fEnergy) chips.push({ label: 'ENERGY ' + S.fEnergy + '+', style: this.on(true) });
+    if (S.fKc) chips.push({ label: 'KEY CHANGES ONLY', style: this.on(true) });
+    if (S.fTag) chips.push({ label: 'TAGGED ONLY', style: this.on(true) });
+    chips.push({ label: 'SORT: ' + SORTS[S.sort], style: 'color:#E8EDF2;' });
+    chips.push({ label: 'FOCUS: ' + (S.focus === 'tree' ? 'SOURCES' : 'TRACKS'), style: 'color:#8C99A6;' });
+    const SECTION_NAMES = { intro: 'INTRO', buildup: 'BUILD', drop: 'DROP', verse: 'VERSE', breakdown: 'BREAK', outro: 'OUTRO' };
+    const selOk = !!selT && selT.status === 'ok';
+    const pend = 'analysing…';
+    const sel = selT ? {
+      title: selT.title, artist: selT.artist, key: keyLabel(selT), keyStyle: keyPill(selT),
+      energy: selOk ? selT.energy.toFixed(1) : '–', energyStyle: this.energyStyle(selOk ? selT.energy : 0),
+      facts: [['BPM', selT.bpm.toFixed(1)], ['TIME', this.fmt(selT.len)], ['VS MASTER', diffTxt(selT) || '—'], ['ON DECK', loadedOn(selT) || '—'],
+        ['DROP IMPACT', selOk ? selT.di + ' / 100' : pend], ['BASS BOUNCE', selOk ? selT.bb + ' / 100' : pend], ['VOCAL DRAG', selOk ? selT.vd + ' %' : pend], ['KEY', selOk ? (selT.kc ? selT.kf + ' → ' + selT.kl : selT.key + ' all through') : pend],
+        ['GENRE', selT.genre], ['FORMAT', selT.fmt], ['HISTORY', S.history.includes(selT.id) ? 'Played' : 'Not played'], ['TAG', S.tagged.includes(selT.id) ? 'Tagged' : '—']].map(([k, val]) => ({ k, v: val })),
+      bars: Array.from({ length: 64 }, (_, i) => ({ style: 'height:' + Math.round(14 + 80 * Math.abs(Math.sin(i * 0.45 + selT.seed) * Math.cos(i * 0.14 + selT.seed * 1.7))) + '%;background:' + (selOk ? '#4DA3FF' : '#3B4552') + ';' })),
+      map: this.sections(selT).map(x => ({ style: 'flex:' + (x.end - x.start).toFixed(1) + ';background:' + this.sectionColor(x.kind) + ';', label: SECTION_NAMES[x.kind] || '' })),
+      ribbon: this.keySegs(selT).map(x => ({ style: 'flex:' + (x.end - x.start).toFixed(1) + ';' + (m && this.compat(x.key, keyRef) ? 'background:#3DDC84;color:#0A0C0F;' : 'background:#1A1F26;color:#E8EDF2;'), label: x.key })),
+      cueMarks: this.autoCues(selT, S.cuePreset).map((c, i) => ({ style: 'left:calc(' + (c.t / selT.len * 100).toFixed(2) + '% - 13px);background:' + this.sectionColor(c.kind) + ';', label: 'ABCDEFGH'[i] }))
+    } : { title: '', artist: '', key: '', keyStyle: '', energy: '', energyStyle: '', facts: [], bars: [], map: [], ribbon: [], cueMarks: [] };
+    const otherOf = (side, n) => (side === 'L' ? (n === 1 ? 3 : 1) : (n === 2 ? 4 : 2));
+    return {
+      rootStyle: showHdmi ? 'width:2040px;height:2040px;padding:40px;box-sizing:border-box;display:flex;gap:80px;align-items:flex-start;background:#05070A;' : 'width:800px;height:480px;',
+      showHdmi,
+      touchFilter: 'filter:brightness(' + (0.4 + 0.6 * S.bright / 100).toFixed(2) + ');',
+      flxDot: 'background:' + (S.flx ? '#3DDC84' : '#F5B942') + ';',
+      flxText: S.flx ? 'FLX-10' : 'FLX-10 ASLEEP',
+      toggleFlx: () => this.setState(s => ({ flx: !s.flx })),
+      flxLine: S.flx ? 'DDJ-FLX10 connected · audio + MIDI OK' : 'DDJ-FLX10 asleep · touch any control on it to wake',
+      srcLabel: v.top || '—',
+      centerText: S.toast || S.clock,
+      centerStyle: S.toast ? 'color:#F5B942;font-size:12px;font-weight:700;' : "font-family:'JetBrains Mono',ui-monospace,monospace;font-size:15px;",
+      rec: S.rec, recTime: this.fmt(S.recSec),
+      fourLabel: four ? '2 DECK' : '4 DECK',
+      toggleFour: () => this.setState({ four: !four, tab: 'decks', search: false }),
+      goPower: () => this.setState({ tab: 'system', search: false }),
+      tabs: TABS.map(([id, l]) => ({ label: l, style: tab === id ? 'color:#E8EDF2;background:#1A1F26;box-shadow:inset 0 3px 0 #4DA3FF;' : '', pick: () => this.setState({ tab: id, search: false }) })),
+      isDecks: tab === 'decks' && !four, isFour: tab === 'decks' && four,
+      isBrowse: tab === 'browse' && !search, isKb: tab === 'browse' && search,
+      isCue: tab === 'cue', isMixer: tab === 'mixer', isSystem: tab === 'system',
+      visible: [this.deck(S.layerL), this.deck(S.layerR)],
+      all4: four ? [1, 2, 3, 4].map(n => this.deck(n)) : [],
+      sources: [['Internal', 'int-all', 'INTERNAL'], ['USB-1', 'usb-all', 'USB-1'], ['USB-2', 'usb2', 'USB-2'], ['SMB share', 'smb', 'SMB SHARE']].map(([l, id, top]) => ({ label: l, style: this.on(v.top === top, '#E8EDF2'), pick: () => goNode(id) })),
+      bank: [1, 2, 3, 4].map(i => ({ label: 'BANK ' + i, sub: '[assign a playlist]', style: this.on(S.node === 'bank' + i && !v.q), pick: () => goNode('bank' + i) })),
+      filters: [['fBpm', 'BPM ±6%'], ['fKey', 'KEY MATCH'], ['fTag', 'TAGGED']].map(([k, l]) => ({ label: l, style: this.on(S[k]), pick: () => this.setState(s => ({ [k]: !s[k], cursor: 0 })) }))
+        .concat([{ label: S.fEnergy ? 'ENERGY ' + S.fEnergy + '+' : 'ENERGY', style: this.on(!!S.fEnergy), pick: () => this.setState(s => ({ fEnergy: [0, 6, 7, 8][([0, 6, 7, 8].indexOf(s.fEnergy) + 1) % 4], cursor: 0 })) }]),
+      keyModeLabel: S.fKeyMode === 'mix' ? 'KEY: MIX-OUT → IN' : 'KEY: LONGEST',
+      toggleKeyMode: () => this.setState(s => ({ fKeyMode: s.fKeyMode === 'mix' ? 'longest' : 'mix', cursor: 0 })),
+      kcStyle: this.on(S.fKc), toggleKc: () => this.setState(s => ({ fKc: !s.fKc, cursor: 0 })),
+      keyModeHint: m ? (S.fKeyMode === 'mix' ? 'Green = track starts in a key that fits Deck ' + m.n + "'s ending key (" + keyRef + ')' : 'Green = longest key fits Deck ' + m.n + ' (' + keyRef + ')') : 'Load a deck to match keys',
+      presetSeg: [['club', 'CLUB A–H'], ['mix', 'MIX POINTS'], ['vocal', 'VOCALS']].concat(S.learned ? [['mine', 'MINE']] : []).map(([id, l]) => ({ label: l, style: this.on(S.cuePreset === id), pick: () => this.setState({ cuePreset: id }) })),
+      learnLabel: S.learned ? 'LEARNED ✓' : 'LEARN FROM MY CUES',
+      learn: () => { this.setState({ learned: true, cuePreset: 'mine' }); this.toastMsg('Learned preset “MINE” from your cues on 5 tracks'); },
+      anLine: S.anDone + ' / ' + S.anTotal + ' tracks analysed · ' + ([1, 2, 3, 4].some(n => S.decks[n].play) ? 'paused while a deck plays' : 'running in background'),
+      anPct: 'width:' + (S.anDone / S.anTotal * 100).toFixed(1) + '%;',
+      analyseNow: () => this.toastMsg('Analysing the ' + (S.anTotal - S.anDone) + ' remaining tracks now (low priority)'),
+      sidecarLabel: S.sidecar ? 'SAVE ANALYSIS ON USB: ON' : 'SAVE ANALYSIS ON USB: OFF',
+      sidecarStyle: this.on(S.sidecar, '#3DDC84'), toggleSidecar: () => this.setState(s => ({ sidecar: !s.sidecar })),
+      searchLabel: v.q ? 'Search: “' + v.q + '”' : 'Search title, artist, key, BPM…',
+      openSearch: () => this.setState({ search: true, tab: 'browse' }),
+      closeSearch: () => this.setState({ search: false }),
+      clearQ: () => this.setState({ q: '', cursor: 0 }),
+      q: v.q, kbRows,
+      hdmiLine: 'HDMI: ' + v.crumb + ' · ' + v.list.length + ' tracks',
+      sortLabel: 'SORT: ' + SORTS[S.sort], cycleSort: () => this.setState(s => ({ sort: (s.sort + 1) % SORTS.length, cursor: 0 })),
+      tagAdd: () => {
+        const t = this.view(this.state).list[this.view(this.state).cursor];
+        if (!t) { this.toastMsg('Select a track on the HDMI browser first'); return; }
+        this.setState(s => ({ tagged: s.tagged.includes(t.id) ? s.tagged : [...s.tagged, t.id] }));
+        this.toastMsg('Tagged “' + t.title + '”');
+      },
+      tagListLabel: 'TAG LIST (' + S.tagged.length + ')', tagList: () => goNode('tag'),
+      history: () => goNode('hist'),
+      xfSeg: seg('xf', ['Smooth', 'Medium', 'Sharp']), chSeg: seg('ch', ['Slow', 'Linear', 'Fast']),
+      talkSeg: seg('talkLvl', ['-6 dB', '-12 dB', '-18 dB']),
+      talkOn: this.on(S.talk, '#FF9F43'), toggleTalk: () => this.setState(s => ({ talk: !s.talk })),
+      previewOn: this.on(S.preview), togglePreview: () => this.setState(s => ({ preview: !s.preview })),
+      recOn: this.on(S.rec, '#FF5A5F'), recLabel: S.rec ? '● STOP · ' + this.fmt(S.recSec) : '● RECORD TO USB-1',
+      toggleRec: () => this.setState(s => ({ rec: !s.rec, recSec: s.rec ? s.recSec : 0 })),
+      lockAllOn: this.on(allLocked, '#F5B942'), lockAllLabel: allLocked ? 'ALL LOCKED' : 'LOCK ALL',
+      toggleLockAll: () => this.setState(s => { const decks = {}; [1, 2, 3, 4].forEach(n => { decks[n] = { ...s.decks[n], lock: !allLocked }; }); return { decks }; }),
+      standbySeg: seg('standbyAfter', ['Off', '30 min', '60 min']), rotSeg: seg('rot', ['90°', '270°']),
+      bright: S.bright, onBright: e => this.setState({ bright: Number(e.target.value) }),
+      usbLabel: S.usb1 ? 'EJECT USB-1' : 'USB-1 SAFE TO REMOVE', usbStyle: S.usb1 ? '' : 'color:#3DDC84;',
+      ejectUsb: () => this.setState(s => ({ usb1: !s.usb1 })),
+      goStandby: () => this.setState({ standby: true }), wake: () => this.setState({ standby: false }),
+      holdStyle: 'width:' + S.hold + '%;',
+      holdDown: () => {
+        clearInterval(this.holdT);
+        this.holdT = setInterval(() => this.setState(s => {
+          const h = s.hold + 5;
+          if (h >= 100) { clearInterval(this.holdT); return { hold: 0, off: true }; }
+          return { hold: h };
+        }), 100);
+      },
+      holdUp: () => { clearInterval(this.holdT); if (this.state.hold) this.setState({ hold: 0 }); },
+      standby: S.standby, off: S.off, restart: () => this.setState({ off: false, tab: 'decks' }),
+      mplLPrev: () => this.mplSelect('L', -1), mplLNext: () => this.mplSelect('L', 1),
+      mplRPrev: () => this.mplSelect('R', -1), mplRNext: () => this.mplSelect('R', 1),
+      mplShiftStyle: this.on(S.mplShift, '#F5B942'), toggleMplShift: () => this.setState(s => ({ mplShift: !s.mplShift })),
+      mplLinkBtn: () => this.mplLink(),
+      mplLinkLabel: S.mplShift ? (S.mplRun ? 'SHIFT + LINK · STOP MIX' : 'SHIFT + LINK · MIX NOW') : (S.mplRun ? 'LINK · MIXING…' : S.mplArmed ? 'LINK · ARMED (tap to cancel)' : 'LINK'),
+      mplLinkStyle: S.mplRun ? 'background:#3DDC84;color:#0A0C0F;' : S.mplArmed ? 'background:#F5B942;color:#0A0C0F;' : '',
+      mplStyleLabel: 'STYLE · ' + this.styleName(S.mplStyle),
+      mplStyleBtn: () => {
+        const L = ['auto', 'blend', 'bass_swap', 'vocal_cut', 'vocal_sustain', 'drum_cut', 'echo', 'cut'];
+        const nx = L[(L.indexOf(this.state.mplStyle) + 1) % L.length];
+        this.setState({ mplStyle: nx });
+        this.toastMsg('Mix style: ' + this.styleName(nx) + (nx === 'auto' ? ' (picked from keys, vocals and sections)' : ''));
+      },
+      simUp: () => this.browse(-1), simDown: () => this.browse(1),
+      simBack: () => this.back(), simView: () => this.enterOrToggle(),
+      simLoadL: () => this.load('L'), simLoadR: () => this.load('R'),
+      loadLLabel: 'PRESS LEFT KNOB → LOAD DECK ' + S.layerL, loadRLabel: 'PRESS RIGHT KNOB → LOAD DECK ' + S.layerR,
+      deckLLabel: 'DECK SELECT LEFT · ' + S.layerL + ' ⇄ ' + otherOf('L', S.layerL),
+      deckRLabel: 'DECK SELECT RIGHT · ' + S.layerR + ' ⇄ ' + otherOf('R', S.layerR),
+      simDeckL: () => this.setState(s => ({ layerL: otherOf('L', s.layerL) })),
+      simDeckR: () => this.setState(s => ({ layerR: otherOf('R', s.layerR) })),
+      crumb: v.crumb, countLabel: v.list.length + ' tracks', chips,
+      hasToast: !!S.toast, toast: S.toast,
+      strip: [['LEFT KNOB', S.layerL], ['RIGHT KNOB', S.layerR]].map(([kn, n]) => {
+        const d = S.decks[n], loaded = d.len > 0, acc = n % 2 === 1 ? '#4DA3FF' : '#FF9F43';
+        return {
+          knob: kn + ' → DECK ' + n, badgeStyle: 'background:' + acc + ';',
+          state: !loaded ? 'EMPTY' : (d.play ? 'PLAYING' : 'PAUSED') + (d.lock ? ' · LOCKED' : ''),
+          bpm: loaded ? d.bpm.toFixed(1) : '—', key: !loaded ? '—' : (d.status === 'ok' ? this.keyAt(d) : '…'), keyStyle: 'color:' + acc + ';',
+          energy: loaded && d.status === 'ok' ? 'E ' + d.energy.toFixed(1) : 'E –', energyStyle: this.energyStyle(loaded && d.status === 'ok' ? d.energy : 0),
+          title: loaded ? d.title : 'No track loaded',
+          time: loaded ? '-' + this.fmt(d.len - d.pos) + ' remaining' : '--:--'
+        };
+      }),
+      treeHeadStyle: S.focus === 'tree' ? 'color:#4DA3FF;' : '',
+      listHeadStyle: S.focus === 'list' ? 'color:#4DA3FF;' : '',
+      treeItems: T.map((n, i) => ({
+        label: n.label,
+        style: 'padding-left:' + (20 + n.lvl * 22) + 'px;' + (n.lvl === 0 ? 'font-size:15px;font-weight:700;letter-spacing:.08em;' : 'font-size:19px;font-weight:500;') +
+          (n.id === S.node && !v.q ? 'color:#4DA3FF;' : '') +
+          (i === S.treeCursor && S.focus === 'tree' ? 'background:#16263A;outline:2px solid #4DA3FF;outline-offset:-2px;' : ''),
+        pick: () => this.setState({ treeCursor: i, node: n.id, focus: 'list', cursor: 0, q: '' })
+      })),
+      isEmpty: v.list.length === 0,
+      emptyMsg: v.q ? 'No tracks match “' + v.q + '”' + (filtersOn ? ' with the active filters' : '') : (v.raw.length && filtersOn ? 'No tracks match the active filters' : (nodeEmpty[S.node] || 'No tracks here')),
+      rows: v.list.map((t, i) => ({
+        num: String(i + 1).padStart(2, '0'), title: t.title,
+        artist: t.artist + (S.tagged.includes(t.id) ? '  · tagged' : ''),
+        bpm: t.bpm.toFixed(1), diff: diffTxt(t), key: keyLabel(t), keyStyle: keyPill(t),
+        energy: t.status === 'ok' ? t.energy.toFixed(1) : '–', energyStyle: this.energyStyle(t.status === 'ok' ? t.energy : 0),
+        time: this.fmt(t.len), loaded: loadedOn(t),
+        rowStyle: i === v.cursor ? (S.focus === 'list' ? 'background:#16263A;outline:2px solid #4DA3FF;outline-offset:-2px;' : 'background:#1A1F26;') : '',
+        pick: () => this.setState({ cursor: i, focus: 'list' })
+      })),
+      hasSel: !!selT, noSel: !selT, sel, hasMap: selOk, noMap: !!selT && !selOk,
+      loadHint: 'Left knob loads Deck ' + S.layerL + ' · right knob loads Deck ' + S.layerR + ' · empty pads get ' + ({ club: 'CLUB A–H', mix: 'MIX POINTS', vocal: 'VOCALS', mine: 'MINE' }[S.cuePreset]) + ' auto cues · ' + (m ? 'green key fits Deck ' + m.n + ' (' + keyRef + ')' : '')
+    };
+  }
+}
+</script>
+</body>
+</html>

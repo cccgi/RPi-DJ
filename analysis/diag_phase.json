@@ -1,0 +1,2962 @@
+[
+ {
+  "id": "01e042d4f7394977",
+  "bpm": 138.0,
+  "kick_off_ms": -12.5,
+  "kick_off_beats": -0.029,
+  "pc_beat_phase": -0.036,
+  "pc_bar_phase": 1.96,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -28.3
+ },
+ {
+  "id": "023206f2f9f97e99",
+  "bpm": 140.0,
+  "kick_off_ms": -45.3,
+  "kick_off_beats": -0.106,
+  "pc_beat_phase": 0.02,
+  "pc_bar_phase": -0.98,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -36.8
+ },
+ {
+  "id": "0278f9e818f9de7d",
+  "bpm": 138.0,
+  "kick_off_ms": -28.0,
+  "kick_off_beats": -0.064,
+  "pc_beat_phase": -0.007,
+  "pc_bar_phase": -0.01,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -31.3
+ },
+ {
+  "id": "02f8837f2c76e259",
+  "bpm": 138.0,
+  "kick_off_ms": -35.5,
+  "kick_off_beats": -0.082,
+  "pc_beat_phase": 0.464,
+  "pc_bar_phase": 0.46,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": 165.8
+ },
+ {
+  "id": "03a242c54eae976c",
+  "bpm": 138.0,
+  "kick_off_ms": -37.5,
+  "kick_off_beats": -0.086,
+  "pc_beat_phase": 0.025,
+  "pc_bar_phase": -0.98,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -26.5
+ },
+ {
+  "id": "03decee1eb7ee410",
+  "bpm": 135.0,
+  "kick_off_ms": -16.8,
+  "kick_off_beats": -0.038,
+  "pc_beat_phase": -0.013,
+  "pc_bar_phase": 0.99,
+  "pc_bpm": 135.0,
+  "pc_kick_off_ms": -22.6
+ },
+ {
+  "id": "045a0784a8426e11",
+  "bpm": 140.0,
+  "kick_off_ms": -45.1,
+  "kick_off_beats": -0.105,
+  "pc_beat_phase": 0.022,
+  "pc_bar_phase": -0.98,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -35.5
+ },
+ {
+  "id": "05861034174840f5",
+  "bpm": 140.0,
+  "kick_off_ms": -20.5,
+  "kick_off_beats": -0.048,
+  "pc_beat_phase": 0.001,
+  "pc_bar_phase": -1.0,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -20.3
+ },
+ {
+  "id": "05a4f5a9a082e3e7",
+  "bpm": 142.0,
+  "kick_off_ms": -142.1,
+  "kick_off_beats": -0.336,
+  "pc_beat_phase": 0.291,
+  "pc_bar_phase": -1.71,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -10.8
+ },
+ {
+  "id": "05f26a448b352224",
+  "bpm": 138.0,
+  "kick_off_ms": -26.4,
+  "kick_off_beats": -0.061,
+  "pc_beat_phase": -0.021,
+  "pc_bar_phase": -0.02,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -34.7
+ },
+ {
+  "id": "076b8d4aeb227207",
+  "bpm": 140.0,
+  "kick_off_ms": -40.0,
+  "kick_off_beats": -0.093,
+  "pc_beat_phase": 0.01,
+  "pc_bar_phase": 0.01,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -35.4
+ },
+ {
+  "id": "07adc5e8da4fe284",
+  "bpm": 138.0,
+  "kick_off_ms": -38.7,
+  "kick_off_beats": -0.089,
+  "pc_beat_phase": 0.016,
+  "pc_bar_phase": 1.02,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -32.3
+ },
+ {
+  "id": "07da5dd57c86da07",
+  "bpm": 140.0,
+  "kick_off_ms": -40.5,
+  "kick_off_beats": -0.094,
+  "pc_beat_phase": 0.015,
+  "pc_bar_phase": 1.02,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -34.0
+ },
+ {
+  "id": "07db277c3d94553e",
+  "bpm": 139.0,
+  "kick_off_ms": -28.0,
+  "kick_off_beats": -0.065,
+  "pc_beat_phase": 0.006,
+  "pc_bar_phase": -0.99,
+  "pc_bpm": 139.0,
+  "pc_kick_off_ms": -25.2
+ },
+ {
+  "id": "0987f6a1a42ad972",
+  "bpm": 130.0,
+  "kick_off_ms": -31.4,
+  "kick_off_beats": -0.068,
+  "pc_beat_phase": -0.013,
+  "pc_bar_phase": -1.01,
+  "pc_bpm": 130.0,
+  "pc_kick_off_ms": -37.2
+ },
+ {
+  "id": "09cf6ca4a3693172",
+  "bpm": 135.0,
+  "kick_off_ms": -16.5,
+  "kick_off_beats": -0.037,
+  "pc_beat_phase": -0.026,
+  "pc_bar_phase": 0.97,
+  "pc_bpm": 135.0,
+  "pc_kick_off_ms": -28.2
+ },
+ {
+  "id": "0b5ef8168779fdda",
+  "bpm": 140.0,
+  "kick_off_ms": -24.3,
+  "kick_off_beats": -0.057,
+  "pc_beat_phase": -0.031,
+  "pc_bar_phase": -0.03,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -38.3
+ },
+ {
+  "id": "0b9374b3aa11d5d6",
+  "bpm": 138.0,
+  "kick_off_ms": -23.4,
+  "kick_off_beats": -0.054,
+  "pc_beat_phase": -0.026,
+  "pc_bar_phase": 1.97,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -34.8
+ },
+ {
+  "id": "0b9aebc1b0d4c9f1",
+  "bpm": 138.0,
+  "kick_off_ms": -33.6,
+  "kick_off_beats": -0.077,
+  "pc_beat_phase": -0.006,
+  "pc_bar_phase": 1.99,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -36.3
+ },
+ {
+  "id": "101db10ed0011655",
+  "bpm": 140.0,
+  "kick_off_ms": -35.0,
+  "kick_off_beats": -0.082,
+  "pc_beat_phase": -0.019,
+  "pc_bar_phase": -1.02,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -43.6
+ },
+ {
+  "id": "1074025eeb697384",
+  "bpm": 140.0,
+  "kick_off_ms": -19.6,
+  "kick_off_beats": -0.046,
+  "pc_beat_phase": -0.019,
+  "pc_bar_phase": -1.02,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -27.9
+ },
+ {
+  "id": "13bf6e043ee3f2b0",
+  "bpm": 135.0,
+  "kick_off_ms": -16.2,
+  "kick_off_beats": -0.036,
+  "pc_beat_phase": 0.447,
+  "pc_bar_phase": 1.45,
+  "pc_bpm": 135.0,
+  "pc_kick_off_ms": 182.3
+ },
+ {
+  "id": "13e7d0cd62fede57",
+  "bpm": 138.0,
+  "kick_off_ms": -25.5,
+  "kick_off_beats": -0.059,
+  "pc_beat_phase": -0.005,
+  "pc_bar_phase": 1.0,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -27.5
+ },
+ {
+  "id": "140ebbd91fc6670c",
+  "bpm": 140.0,
+  "kick_off_ms": -19.4,
+  "kick_off_beats": -0.045,
+  "pc_beat_phase": -0.026,
+  "pc_bar_phase": 1.97,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -30.5
+ },
+ {
+  "id": "1619049e255cd754",
+  "bpm": 140.0,
+  "kick_off_ms": -25.8,
+  "kick_off_beats": -0.06,
+  "pc_beat_phase": -0.011,
+  "pc_bar_phase": 1.99,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -30.3
+ },
+ {
+  "id": "1663aa97e68a8d76",
+  "bpm": 125.0,
+  "kick_off_ms": -24.5,
+  "kick_off_beats": -0.051,
+  "pc_beat_phase": -0.031,
+  "pc_bar_phase": 1.97,
+  "pc_bpm": 125.0,
+  "pc_kick_off_ms": -39.7
+ },
+ {
+  "id": "1727bb02cfa713e2",
+  "bpm": 138.0,
+  "kick_off_ms": -30.7,
+  "kick_off_beats": -0.071,
+  "pc_beat_phase": -0.011,
+  "pc_bar_phase": -1.01,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -35.1
+ },
+ {
+  "id": "17942fcdf3833930",
+  "bpm": 140.0,
+  "kick_off_ms": 209.0,
+  "kick_off_beats": 0.488,
+  "pc_beat_phase": 0.483,
+  "pc_bar_phase": 0.48,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -15.6
+ },
+ {
+  "id": "17f450cef3708d75",
+  "bpm": 140.0,
+  "kick_off_ms": -17.3,
+  "kick_off_beats": -0.04,
+  "pc_beat_phase": -0.028,
+  "pc_bar_phase": 0.97,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -29.2
+ },
+ {
+  "id": "181a4eb3ab88635a",
+  "bpm": 138.0,
+  "kick_off_ms": -30.7,
+  "kick_off_beats": -0.071,
+  "pc_beat_phase": 0.025,
+  "pc_bar_phase": 0.03,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -20.3
+ },
+ {
+  "id": "182bc8a846de2c4b",
+  "bpm": 130.0,
+  "kick_off_ms": -22.7,
+  "kick_off_beats": -0.049,
+  "pc_beat_phase": -0.038,
+  "pc_bar_phase": 0.96,
+  "pc_bpm": 130.0,
+  "pc_kick_off_ms": -40.3
+ },
+ {
+  "id": "183b115e882d1e56",
+  "bpm": 137.0,
+  "kick_off_ms": -26.6,
+  "kick_off_beats": -0.061,
+  "pc_beat_phase": -0.001,
+  "pc_bar_phase": -0.0,
+  "pc_bpm": 137.0,
+  "pc_kick_off_ms": -27.0
+ },
+ {
+  "id": "1aed6a4e1644bbec",
+  "bpm": 138.0,
+  "kick_off_ms": -23.7,
+  "kick_off_beats": -0.054,
+  "pc_beat_phase": -0.012,
+  "pc_bar_phase": 0.99,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -28.9
+ },
+ {
+  "id": "1d987508eaa6fe0c",
+  "bpm": 138.0,
+  "kick_off_ms": -40.6,
+  "kick_off_beats": -0.093,
+  "pc_beat_phase": 0.02,
+  "pc_bar_phase": 0.02,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -32.6
+ },
+ {
+  "id": "1ecca884c2bd68e7",
+  "bpm": 138.0,
+  "kick_off_ms": -26.7,
+  "kick_off_beats": -0.061,
+  "pc_beat_phase": 0.008,
+  "pc_bar_phase": -1.99,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -23.2
+ },
+ {
+  "id": "20563e742780d2c2",
+  "bpm": 138.0,
+  "kick_off_ms": -10.8,
+  "kick_off_beats": -0.025,
+  "pc_beat_phase": 0.002,
+  "pc_bar_phase": 1.0,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -9.9
+ },
+ {
+  "id": "21b9b716462e856f",
+  "bpm": 135.0,
+  "kick_off_ms": -18.6,
+  "kick_off_beats": -0.042,
+  "pc_beat_phase": -0.037,
+  "pc_bar_phase": 0.96,
+  "pc_bpm": 135.0,
+  "pc_kick_off_ms": -35.2
+ },
+ {
+  "id": "23cd945f94e10386",
+  "bpm": 138.0,
+  "kick_off_ms": -30.2,
+  "kick_off_beats": -0.069,
+  "pc_beat_phase": -0.014,
+  "pc_bar_phase": -0.01,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -36.7
+ },
+ {
+  "id": "266677113b0e2775",
+  "bpm": 140.0,
+  "kick_off_ms": -40.0,
+  "kick_off_beats": -0.093,
+  "pc_beat_phase": 0.021,
+  "pc_bar_phase": 0.02,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -32.2
+ },
+ {
+  "id": "2688842d0deb6381",
+  "bpm": 141.0,
+  "kick_off_ms": -39.0,
+  "kick_off_beats": -0.092,
+  "pc_beat_phase": 0.014,
+  "pc_bar_phase": 0.01,
+  "pc_bpm": 141.0,
+  "pc_kick_off_ms": -33.1
+ },
+ {
+  "id": "26c079a1c3096aac",
+  "bpm": 140.0,
+  "kick_off_ms": -18.7,
+  "kick_off_beats": -0.044,
+  "pc_beat_phase": -0.009,
+  "pc_bar_phase": -0.01,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -23.0
+ },
+ {
+  "id": "287e4b2e439ea318",
+  "bpm": 138.0,
+  "kick_off_ms": -31.4,
+  "kick_off_beats": -0.072,
+  "pc_beat_phase": -0.005,
+  "pc_bar_phase": -1.01,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -33.6
+ },
+ {
+  "id": "29029161f18c8114",
+  "bpm": 140.0,
+  "kick_off_ms": -32.7,
+  "kick_off_beats": -0.076,
+  "pc_beat_phase": -0.013,
+  "pc_bar_phase": 0.99,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -38.3
+ },
+ {
+  "id": "29bc46971552a88a",
+  "bpm": 141.0,
+  "kick_off_ms": -39.6,
+  "kick_off_beats": -0.093,
+  "pc_beat_phase": 0.229,
+  "pc_bar_phase": -0.77,
+  "pc_bpm": 141.0,
+  "pc_kick_off_ms": 57.9
+ },
+ {
+  "id": "29d520dbe848e8a6",
+  "bpm": 140.0,
+  "kick_off_ms": -14.8,
+  "kick_off_beats": -0.034,
+  "pc_beat_phase": -0.032,
+  "pc_bar_phase": 1.97,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -28.8
+ },
+ {
+  "id": "2a25fff4e9df140c",
+  "bpm": 140.0,
+  "kick_off_ms": -23.4,
+  "kick_off_beats": -0.055,
+  "pc_beat_phase": -0.498,
+  "pc_bar_phase": -0.5,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": 191.6
+ },
+ {
+  "id": "2b3502a79f8802ef",
+  "bpm": 138.0,
+  "kick_off_ms": -22.3,
+  "kick_off_beats": -0.051,
+  "pc_beat_phase": -0.013,
+  "pc_bar_phase": 1.99,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -27.9
+ },
+ {
+  "id": "2d085b2e92c2bb8d",
+  "bpm": 140.0,
+  "kick_off_ms": -17.6,
+  "kick_off_beats": -0.041,
+  "pc_beat_phase": -0.053,
+  "pc_bar_phase": -0.05,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -40.4
+ },
+ {
+  "id": "2d57418b160d73f7",
+  "bpm": 140.0,
+  "kick_off_ms": -35.0,
+  "kick_off_beats": -0.082,
+  "pc_beat_phase": -0.005,
+  "pc_bar_phase": -0.01,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -37.8
+ },
+ {
+  "id": "2f1194b3fde1e2da",
+  "bpm": 140.0,
+  "kick_off_ms": -34.8,
+  "kick_off_beats": -0.081,
+  "pc_beat_phase": 0.004,
+  "pc_bar_phase": 1.0,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -33.4
+ },
+ {
+  "id": "2f4278dba495018b",
+  "bpm": 140.0,
+  "kick_off_ms": -19.1,
+  "kick_off_beats": -0.045,
+  "pc_beat_phase": -0.002,
+  "pc_bar_phase": 2.0,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -19.8
+ },
+ {
+  "id": "318219472cb8313f",
+  "bpm": 132.0,
+  "kick_off_ms": -22.8,
+  "kick_off_beats": -0.05,
+  "pc_beat_phase": 0.222,
+  "pc_bar_phase": 0.22,
+  "pc_bpm": 132.0,
+  "pc_kick_off_ms": 78.0
+ },
+ {
+  "id": "31ffaa9367305aa6",
+  "bpm": 140.0,
+  "kick_off_ms": -16.8,
+  "kick_off_beats": -0.039,
+  "pc_beat_phase": -0.042,
+  "pc_bar_phase": 1.96,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -34.7
+ },
+ {
+  "id": "3208200362d245c5",
+  "bpm": 138.0,
+  "kick_off_ms": -20.6,
+  "kick_off_beats": -0.047,
+  "pc_beat_phase": 0.454,
+  "pc_bar_phase": 1.45,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": 176.8
+ },
+ {
+  "id": "32c55fd22b735c23",
+  "bpm": 138.0,
+  "kick_off_ms": -52.1,
+  "kick_off_beats": -0.12,
+  "pc_beat_phase": 0.04,
+  "pc_bar_phase": 1.04,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -35.0
+ },
+ {
+  "id": "336491c6a46ca4af",
+  "bpm": 135.0,
+  "kick_off_ms": -26.4,
+  "kick_off_beats": -0.059,
+  "pc_beat_phase": -0.017,
+  "pc_bar_phase": 0.98,
+  "pc_bpm": 135.0,
+  "pc_kick_off_ms": -33.6
+ },
+ {
+  "id": "37b78895f7cfca8f",
+  "bpm": 140.0,
+  "kick_off_ms": -39.1,
+  "kick_off_beats": -0.091,
+  "pc_beat_phase": 0.025,
+  "pc_bar_phase": 1.03,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -28.1
+ },
+ {
+  "id": "391f100ace647400",
+  "bpm": 140.0,
+  "kick_off_ms": -24.4,
+  "kick_off_beats": -0.057,
+  "pc_beat_phase": -0.019,
+  "pc_bar_phase": 0.98,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -33.0
+ },
+ {
+  "id": "39fde69f2cba2e90",
+  "bpm": 135.0,
+  "kick_off_ms": -21.6,
+  "kick_off_beats": -0.049,
+  "pc_beat_phase": -0.034,
+  "pc_bar_phase": -1.03,
+  "pc_bpm": 135.0,
+  "pc_kick_off_ms": -36.5
+ },
+ {
+  "id": "3a91a7135340aa32",
+  "bpm": 138.0,
+  "kick_off_ms": -23.4,
+  "kick_off_beats": -0.054,
+  "pc_beat_phase": -0.027,
+  "pc_bar_phase": -1.03,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -35.3
+ },
+ {
+  "id": "3b25ca12cd427186",
+  "bpm": 140.0,
+  "kick_off_ms": -34.4,
+  "kick_off_beats": -0.08,
+  "pc_beat_phase": 0.008,
+  "pc_bar_phase": 1.01,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -31.5
+ },
+ {
+  "id": "3bc4a682e7662724",
+  "bpm": 140.0,
+  "kick_off_ms": -19.4,
+  "kick_off_beats": -0.045,
+  "pc_beat_phase": -0.017,
+  "pc_bar_phase": 0.98,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -26.8
+ },
+ {
+  "id": "3ca6d374b9db6245",
+  "bpm": 142.0,
+  "kick_off_ms": 176.5,
+  "kick_off_beats": 0.418,
+  "pc_beat_phase": 0.482,
+  "pc_bar_phase": 1.48,
+  "pc_bpm": 142.0,
+  "pc_kick_off_ms": -41.8
+ },
+ {
+  "id": "3d5cf5113dfd3f57",
+  "bpm": 126.0,
+  "kick_off_ms": 3.4,
+  "kick_off_beats": 0.007,
+  "pc_beat_phase": -0.039,
+  "pc_bar_phase": 0.96,
+  "pc_bpm": 126.0,
+  "pc_kick_off_ms": -15.2
+ },
+ {
+  "id": "3dadb569823028c4",
+  "bpm": 138.27,
+  "kick_off_ms": -34.3,
+  "kick_off_beats": -0.079,
+  "pc_beat_phase": -0.032,
+  "pc_bar_phase": -1.03,
+  "pc_bpm": 138.27,
+  "pc_kick_off_ms": -29.2
+ },
+ {
+  "id": "3dbe638dc6251157",
+  "bpm": 138.39,
+  "kick_off_ms": 116.8,
+  "kick_off_beats": 0.269,
+  "pc_beat_phase": -0.48,
+  "pc_bar_phase": 1.52,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": 186.0
+ },
+ {
+  "id": "3e5accff69756853",
+  "bpm": 130.0,
+  "kick_off_ms": -27.2,
+  "kick_off_beats": -0.059,
+  "pc_beat_phase": -0.023,
+  "pc_bar_phase": -1.02,
+  "pc_bpm": 130.0,
+  "pc_kick_off_ms": -38.2
+ },
+ {
+  "id": "3e63cf5cd88a706e",
+  "bpm": 137.0,
+  "kick_off_ms": -34.1,
+  "kick_off_beats": -0.078,
+  "pc_beat_phase": 0.003,
+  "pc_bar_phase": 0.0,
+  "pc_bpm": 137.0,
+  "pc_kick_off_ms": -32.9
+ },
+ {
+  "id": "3ea19c6a04a1b94e",
+  "bpm": 140.0,
+  "kick_off_ms": -33.9,
+  "kick_off_beats": -0.079,
+  "pc_beat_phase": 0.01,
+  "pc_bar_phase": 0.01,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -29.3
+ },
+ {
+  "id": "3f7ed2a11dcc1172",
+  "bpm": 140.0,
+  "kick_off_ms": -19.6,
+  "kick_off_beats": -0.046,
+  "pc_beat_phase": -0.045,
+  "pc_bar_phase": 0.96,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -38.8
+ },
+ {
+  "id": "3ff2ae29de681175",
+  "bpm": 141.59,
+  "kick_off_ms": -14.4,
+  "kick_off_beats": -0.034,
+  "pc_beat_phase": -0.43,
+  "pc_bar_phase": -0.43,
+  "pc_bpm": 141.65,
+  "pc_kick_off_ms": -177.7
+ },
+ {
+  "id": "405420efb3ffc75d",
+  "bpm": 138.0,
+  "kick_off_ms": -11.4,
+  "kick_off_beats": -0.026,
+  "pc_beat_phase": -0.057,
+  "pc_bar_phase": 1.94,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -36.7
+ },
+ {
+  "id": "40837f5cb00337f1",
+  "bpm": 138.0,
+  "kick_off_ms": -30.5,
+  "kick_off_beats": -0.07,
+  "pc_beat_phase": 0.022,
+  "pc_bar_phase": -1.98,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -21.1
+ },
+ {
+  "id": "4228b25e3b4858dd",
+  "bpm": 130.0,
+  "kick_off_ms": -34.5,
+  "kick_off_beats": -0.075,
+  "pc_beat_phase": -0.007,
+  "pc_bar_phase": 0.99,
+  "pc_bpm": 130.0,
+  "pc_kick_off_ms": -37.9
+ },
+ {
+  "id": "445520e4fc79875a",
+  "bpm": 138.0,
+  "kick_off_ms": -38.3,
+  "kick_off_beats": -0.088,
+  "pc_beat_phase": 0.023,
+  "pc_bar_phase": 1.02,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -28.0
+ },
+ {
+  "id": "450841b5b8270d05",
+  "bpm": 130.0,
+  "kick_off_ms": -25.3,
+  "kick_off_beats": -0.055,
+  "pc_beat_phase": -0.013,
+  "pc_bar_phase": -0.01,
+  "pc_bpm": 130.0,
+  "pc_kick_off_ms": -31.3
+ },
+ {
+  "id": "45290f0579129247",
+  "bpm": 138.0,
+  "kick_off_ms": -28.8,
+  "kick_off_beats": -0.066,
+  "pc_beat_phase": 0.001,
+  "pc_bar_phase": -1.0,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -28.4
+ },
+ {
+  "id": "4a0ad45eb0086ce6",
+  "bpm": 126.0,
+  "kick_off_ms": -32.8,
+  "kick_off_beats": -0.069,
+  "pc_beat_phase": -0.002,
+  "pc_bar_phase": -1.0,
+  "pc_bpm": 126.0,
+  "pc_kick_off_ms": -33.6
+ },
+ {
+  "id": "4a366bb8e3b2b3e6",
+  "bpm": 135.0,
+  "kick_off_ms": -46.8,
+  "kick_off_beats": -0.105,
+  "pc_beat_phase": 0.031,
+  "pc_bar_phase": 0.03,
+  "pc_bpm": 135.0,
+  "pc_kick_off_ms": -33.3
+ },
+ {
+  "id": "4be80473aadc0d68",
+  "bpm": 138.0,
+  "kick_off_ms": 8.0,
+  "kick_off_beats": 0.018,
+  "pc_beat_phase": -0.119,
+  "pc_bar_phase": 0.88,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -44.0
+ },
+ {
+  "id": "4cb9850c497531e0",
+  "bpm": 130.0,
+  "kick_off_ms": -23.8,
+  "kick_off_beats": -0.052,
+  "pc_beat_phase": -0.032,
+  "pc_bar_phase": -1.03,
+  "pc_bpm": 130.0,
+  "pc_kick_off_ms": -38.8
+ },
+ {
+  "id": "4cfc76da75eabafa",
+  "bpm": 136.0,
+  "kick_off_ms": -14.7,
+  "kick_off_beats": -0.033,
+  "pc_beat_phase": -0.018,
+  "pc_bar_phase": -1.02,
+  "pc_bpm": 136.0,
+  "pc_kick_off_ms": -23.2
+ },
+ {
+  "id": "4d29f036b4d19afb",
+  "bpm": 140.0,
+  "kick_off_ms": -23.3,
+  "kick_off_beats": -0.054,
+  "pc_beat_phase": -0.024,
+  "pc_bar_phase": 0.98,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -33.7
+ },
+ {
+  "id": "4ed329cfa9cbb484",
+  "bpm": 138.0,
+  "kick_off_ms": -16.1,
+  "kick_off_beats": -0.037,
+  "pc_beat_phase": -0.004,
+  "pc_bar_phase": -1.0,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -18.2
+ },
+ {
+  "id": "501df73df17dc3c8",
+  "bpm": 138.0,
+  "kick_off_ms": -32.4,
+  "kick_off_beats": -0.075,
+  "pc_beat_phase": 0.024,
+  "pc_bar_phase": 1.02,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -21.8
+ },
+ {
+  "id": "509e92dbff7e76b2",
+  "bpm": 136.0,
+  "kick_off_ms": -26.8,
+  "kick_off_beats": -0.061,
+  "pc_beat_phase": -0.031,
+  "pc_bar_phase": 1.97,
+  "pc_bpm": 136.0,
+  "pc_kick_off_ms": -40.0
+ },
+ {
+  "id": "523b1a96dd75c5c5",
+  "bpm": 140.0,
+  "kick_off_ms": -37.8,
+  "kick_off_beats": -0.088,
+  "pc_beat_phase": 0.001,
+  "pc_bar_phase": -1.0,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -36.9
+ },
+ {
+  "id": "52c998cd4a6d607c",
+  "bpm": 140.0,
+  "kick_off_ms": -33.2,
+  "kick_off_beats": -0.077,
+  "pc_beat_phase": 0.023,
+  "pc_bar_phase": -0.98,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -23.4
+ },
+ {
+  "id": "533f3244c70555a8",
+  "bpm": 140.0,
+  "kick_off_ms": -23.2,
+  "kick_off_beats": -0.054,
+  "pc_beat_phase": 0.311,
+  "pc_bar_phase": 0.31,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": 110.3
+ },
+ {
+  "id": "53c60ef65861ec26",
+  "bpm": 130.0,
+  "kick_off_ms": -27.5,
+  "kick_off_beats": -0.06,
+  "pc_beat_phase": -0.026,
+  "pc_bar_phase": -0.03,
+  "pc_bpm": 130.0,
+  "pc_kick_off_ms": -39.5
+ },
+ {
+  "id": "540d48b006e2b2cb",
+  "bpm": 130.0,
+  "kick_off_ms": -21.3,
+  "kick_off_beats": -0.046,
+  "pc_beat_phase": -0.036,
+  "pc_bar_phase": 1.96,
+  "pc_bpm": 130.0,
+  "pc_kick_off_ms": -37.9
+ },
+ {
+  "id": "5427efba40ea8050",
+  "bpm": 138.0,
+  "kick_off_ms": -14.9,
+  "kick_off_beats": -0.034,
+  "pc_beat_phase": 0.024,
+  "pc_bar_phase": 0.02,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -3.5
+ },
+ {
+  "id": "544bbb72d59e934a",
+  "bpm": 135.0,
+  "kick_off_ms": -19.8,
+  "kick_off_beats": -0.045,
+  "pc_beat_phase": -0.016,
+  "pc_bar_phase": 0.98,
+  "pc_bpm": 135.0,
+  "pc_kick_off_ms": -27.0
+ },
+ {
+  "id": "546cfe0658e625e8",
+  "bpm": 138.0,
+  "kick_off_ms": -21.1,
+  "kick_off_beats": -0.049,
+  "pc_beat_phase": -0.021,
+  "pc_bar_phase": 0.98,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -30.0
+ },
+ {
+  "id": "54a2470f9941eb50",
+  "bpm": 141.0,
+  "kick_off_ms": -28.7,
+  "kick_off_beats": -0.067,
+  "pc_beat_phase": -0.011,
+  "pc_bar_phase": 0.99,
+  "pc_bpm": 141.0,
+  "pc_kick_off_ms": -33.3
+ },
+ {
+  "id": "55ddae7c9a521350",
+  "bpm": 140.0,
+  "kick_off_ms": -32.0,
+  "kick_off_beats": -0.075,
+  "pc_beat_phase": -0.006,
+  "pc_bar_phase": 0.99,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -33.8
+ },
+ {
+  "id": "560967f6be316d4c",
+  "bpm": 140.0,
+  "kick_off_ms": -39.2,
+  "kick_off_beats": -0.091,
+  "pc_beat_phase": 0.092,
+  "pc_bar_phase": 1.09,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": 0.8
+ },
+ {
+  "id": "56c222a2dbd4349c",
+  "bpm": 140.0,
+  "kick_off_ms": -21.1,
+  "kick_off_beats": -0.049,
+  "pc_beat_phase": -0.024,
+  "pc_bar_phase": 0.98,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -32.6
+ },
+ {
+  "id": "5915afbd786c8dfa",
+  "bpm": 137.0,
+  "kick_off_ms": -15.9,
+  "kick_off_beats": -0.036,
+  "pc_beat_phase": -0.038,
+  "pc_bar_phase": 1.96,
+  "pc_bpm": 137.0,
+  "pc_kick_off_ms": -32.7
+ },
+ {
+  "id": "5994c198b52ae30c",
+  "bpm": 140.0,
+  "kick_off_ms": -32.7,
+  "kick_off_beats": -0.076,
+  "pc_beat_phase": -0.011,
+  "pc_bar_phase": 0.99,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -37.3
+ },
+ {
+  "id": "5b11ea1d5a6c8ea9",
+  "bpm": 140.0,
+  "kick_off_ms": -43.7,
+  "kick_off_beats": -0.102,
+  "pc_beat_phase": 0.028,
+  "pc_bar_phase": -0.97,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -31.8
+ },
+ {
+  "id": "5c04a3d82db6b661",
+  "bpm": 140.0,
+  "kick_off_ms": -56.9,
+  "kick_off_beats": -0.133,
+  "pc_beat_phase": 0.048,
+  "pc_bar_phase": -1.95,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -36.2
+ },
+ {
+  "id": "5ccc7449af44f714",
+  "bpm": 138.0,
+  "kick_off_ms": -33.1,
+  "kick_off_beats": -0.076,
+  "pc_beat_phase": -0.002,
+  "pc_bar_phase": 1.0,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -33.9
+ },
+ {
+  "id": "5dca720f261f8804",
+  "bpm": 138.0,
+  "kick_off_ms": -28.3,
+  "kick_off_beats": -0.065,
+  "pc_beat_phase": -0.019,
+  "pc_bar_phase": -1.02,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -36.4
+ },
+ {
+  "id": "5ed423e74abbe5ba",
+  "bpm": 138.0,
+  "kick_off_ms": -23.1,
+  "kick_off_beats": -0.053,
+  "pc_beat_phase": -0.011,
+  "pc_bar_phase": -1.01,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -28.0
+ },
+ {
+  "id": "5f4d46337fbc214b",
+  "bpm": 140.0,
+  "kick_off_ms": -18.8,
+  "kick_off_beats": -0.044,
+  "pc_beat_phase": 0.004,
+  "pc_bar_phase": 1.0,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -17.1
+ },
+ {
+  "id": "5fad462e26826f8b",
+  "bpm": 138.0,
+  "kick_off_ms": -17.3,
+  "kick_off_beats": -0.04,
+  "pc_beat_phase": -0.022,
+  "pc_bar_phase": 0.98,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -27.1
+ },
+ {
+  "id": "6010b1f7c81eef86",
+  "bpm": 150.0,
+  "kick_off_ms": -47.5,
+  "kick_off_beats": -0.119,
+  "pc_beat_phase": -0.465,
+  "pc_bar_phase": 1.53,
+  "pc_bpm": 150.0,
+  "pc_kick_off_ms": 166.4
+ },
+ {
+  "id": "60661ad6b695f7ed",
+  "bpm": 140.0,
+  "kick_off_ms": -24.1,
+  "kick_off_beats": -0.056,
+  "pc_beat_phase": -0.026,
+  "pc_bar_phase": 0.97,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -35.3
+ },
+ {
+  "id": "6316f61a645cfe0e",
+  "bpm": 128.0,
+  "kick_off_ms": -32.8,
+  "kick_off_beats": -0.07,
+  "pc_beat_phase": 0.041,
+  "pc_bar_phase": 0.04,
+  "pc_bpm": 128.0,
+  "pc_kick_off_ms": -13.6
+ },
+ {
+  "id": "633e9a66660960b2",
+  "bpm": 140.0,
+  "kick_off_ms": -34.0,
+  "kick_off_beats": -0.079,
+  "pc_beat_phase": 0.007,
+  "pc_bar_phase": 1.01,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -31.2
+ },
+ {
+  "id": "6517de9e8c0afd30",
+  "bpm": 135.0,
+  "kick_off_ms": -31.6,
+  "kick_off_beats": -0.071,
+  "pc_beat_phase": -0.008,
+  "pc_bar_phase": -1.01,
+  "pc_bpm": 135.0,
+  "pc_kick_off_ms": -34.9
+ },
+ {
+  "id": "655a4dd2365aca35",
+  "bpm": 140.0,
+  "kick_off_ms": -33.8,
+  "kick_off_beats": -0.079,
+  "pc_beat_phase": 0.014,
+  "pc_bar_phase": -0.99,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -27.7
+ },
+ {
+  "id": "6637502ee0b4890b",
+  "bpm": 138.0,
+  "kick_off_ms": -23.8,
+  "kick_off_beats": -0.055,
+  "pc_beat_phase": -0.026,
+  "pc_bar_phase": -1.03,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -35.0
+ },
+ {
+  "id": "666d3330968ee48a",
+  "bpm": 140.0,
+  "kick_off_ms": -18.9,
+  "kick_off_beats": -0.044,
+  "pc_beat_phase": 0.041,
+  "pc_bar_phase": 1.04,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": 0.4
+ },
+ {
+  "id": "66c7f96f7ecb1132",
+  "bpm": 140.0,
+  "kick_off_ms": -22.3,
+  "kick_off_beats": -0.052,
+  "pc_beat_phase": -0.022,
+  "pc_bar_phase": -1.02,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -32.2
+ },
+ {
+  "id": "6881f51f6b084d0f",
+  "bpm": 137.0,
+  "kick_off_ms": -10.4,
+  "kick_off_beats": -0.024,
+  "pc_beat_phase": -0.05,
+  "pc_bar_phase": 1.95,
+  "pc_bpm": 137.0,
+  "pc_kick_off_ms": -32.4
+ },
+ {
+  "id": "697991dc1c939c86",
+  "bpm": 140.0,
+  "kick_off_ms": -17.9,
+  "kick_off_beats": -0.042,
+  "pc_beat_phase": -0.011,
+  "pc_bar_phase": 0.99,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -22.6
+ },
+ {
+  "id": "69c81f28462c81b6",
+  "bpm": 140.0,
+  "kick_off_ms": -34.6,
+  "kick_off_beats": -0.081,
+  "pc_beat_phase": 0.016,
+  "pc_bar_phase": 0.02,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -27.8
+ },
+ {
+  "id": "6a7d6b89a25c050a",
+  "bpm": 143.0,
+  "kick_off_ms": -36.7,
+  "kick_off_beats": -0.087,
+  "pc_beat_phase": 0.019,
+  "pc_bar_phase": 1.02,
+  "pc_bpm": 143.0,
+  "pc_kick_off_ms": -28.3
+ },
+ {
+  "id": "6a9c4f578b0d240b",
+  "bpm": 138.0,
+  "kick_off_ms": -20.1,
+  "kick_off_beats": -0.046,
+  "pc_beat_phase": -0.021,
+  "pc_bar_phase": -1.02,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -28.8
+ },
+ {
+  "id": "6b76b618e4f3903e",
+  "bpm": 136.0,
+  "kick_off_ms": -28.2,
+  "kick_off_beats": -0.064,
+  "pc_beat_phase": -0.018,
+  "pc_bar_phase": -1.02,
+  "pc_bpm": 136.0,
+  "pc_kick_off_ms": -35.8
+ },
+ {
+  "id": "6da9309275a25011",
+  "bpm": 138.0,
+  "kick_off_ms": -22.0,
+  "kick_off_beats": -0.051,
+  "pc_beat_phase": -0.018,
+  "pc_bar_phase": 0.98,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -29.5
+ },
+ {
+  "id": "6f149ef3fbeeb5c3",
+  "bpm": 140.0,
+  "kick_off_ms": -27.3,
+  "kick_off_beats": -0.064,
+  "pc_beat_phase": -0.023,
+  "pc_bar_phase": -0.02,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -38.0
+ },
+ {
+  "id": "74549da4330f0951",
+  "bpm": 140.0,
+  "kick_off_ms": -26.0,
+  "kick_off_beats": -0.061,
+  "pc_beat_phase": -0.011,
+  "pc_bar_phase": -0.01,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -30.4
+ },
+ {
+  "id": "7507b9ed8cab49e8",
+  "bpm": 132.0,
+  "kick_off_ms": -34.4,
+  "kick_off_beats": -0.076,
+  "pc_beat_phase": 0.026,
+  "pc_bar_phase": 0.03,
+  "pc_bpm": 132.0,
+  "pc_kick_off_ms": -22.8
+ },
+ {
+  "id": "752b267a670c3a72",
+  "bpm": 130.0,
+  "kick_off_ms": -42.9,
+  "kick_off_beats": -0.093,
+  "pc_beat_phase": 0.01,
+  "pc_bar_phase": 1.01,
+  "pc_bpm": 130.0,
+  "pc_kick_off_ms": -38.6
+ },
+ {
+  "id": "755af4b1ee741372",
+  "bpm": 140.0,
+  "kick_off_ms": -17.9,
+  "kick_off_beats": -0.042,
+  "pc_beat_phase": -0.042,
+  "pc_bar_phase": -1.04,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -35.9
+ },
+ {
+  "id": "766de456b3a58297",
+  "bpm": 140.0,
+  "kick_off_ms": -35.6,
+  "kick_off_beats": -0.083,
+  "pc_beat_phase": 0.0,
+  "pc_bar_phase": -1.0,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -35.6
+ },
+ {
+  "id": "7795ef76a80655ac",
+  "bpm": 138.0,
+  "kick_off_ms": -25.1,
+  "kick_off_beats": -0.058,
+  "pc_beat_phase": -0.019,
+  "pc_bar_phase": -1.02,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -33.4
+ },
+ {
+  "id": "796a6b163a7dc2c7",
+  "bpm": 138.0,
+  "kick_off_ms": -24.6,
+  "kick_off_beats": -0.057,
+  "pc_beat_phase": 0.014,
+  "pc_bar_phase": 0.01,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -18.6
+ },
+ {
+  "id": "7a863003138dfeb7",
+  "bpm": 138.0,
+  "kick_off_ms": -18.1,
+  "kick_off_beats": -0.042,
+  "pc_beat_phase": 0.004,
+  "pc_bar_phase": -1.0,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -16.6
+ },
+ {
+  "id": "7b2c005a54fa68c2",
+  "bpm": 140.0,
+  "kick_off_ms": -19.4,
+  "kick_off_beats": -0.045,
+  "pc_beat_phase": -0.054,
+  "pc_bar_phase": 1.95,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -42.3
+ },
+ {
+  "id": "7b6cb813dd19cd92",
+  "bpm": 140.0,
+  "kick_off_ms": -39.4,
+  "kick_off_beats": -0.092,
+  "pc_beat_phase": 0.027,
+  "pc_bar_phase": -0.97,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -27.7
+ },
+ {
+  "id": "7c2a458ef472cf21",
+  "bpm": 150.0,
+  "kick_off_ms": -25.1,
+  "kick_off_beats": -0.063,
+  "pc_beat_phase": 0.015,
+  "pc_bar_phase": 1.02,
+  "pc_bpm": 150.0,
+  "pc_kick_off_ms": -18.9
+ },
+ {
+  "id": "7c40f64a25f7d065",
+  "bpm": 140.0,
+  "kick_off_ms": -30.4,
+  "kick_off_beats": -0.071,
+  "pc_beat_phase": -0.014,
+  "pc_bar_phase": -0.01,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -36.5
+ },
+ {
+  "id": "7ce8d870c2fe4799",
+  "bpm": 138.0,
+  "kick_off_ms": -22.4,
+  "kick_off_beats": -0.052,
+  "pc_beat_phase": -0.019,
+  "pc_bar_phase": -1.02,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -31.3
+ },
+ {
+  "id": "7d0741a61386dc44",
+  "bpm": 138.0,
+  "kick_off_ms": -15.6,
+  "kick_off_beats": -0.036,
+  "pc_beat_phase": -0.01,
+  "pc_bar_phase": -1.01,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -19.7
+ },
+ {
+  "id": "7e57f36e13bcaa3a",
+  "bpm": 135.0,
+  "kick_off_ms": -29.3,
+  "kick_off_beats": -0.066,
+  "pc_beat_phase": -0.002,
+  "pc_bar_phase": -1.0,
+  "pc_bpm": 135.0,
+  "pc_kick_off_ms": -30.4
+ },
+ {
+  "id": "818bb0311a60149a",
+  "bpm": 140.0,
+  "kick_off_ms": -19.8,
+  "kick_off_beats": -0.046,
+  "pc_beat_phase": 0.019,
+  "pc_bar_phase": -1.98,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -12.5
+ },
+ {
+  "id": "8276c10f3490d48c",
+  "bpm": 140.0,
+  "kick_off_ms": -24.9,
+  "kick_off_beats": -0.058,
+  "pc_beat_phase": -0.015,
+  "pc_bar_phase": -1.02,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -31.6
+ },
+ {
+  "id": "829c182cd41aad86",
+  "bpm": 140.0,
+  "kick_off_ms": -26.6,
+  "kick_off_beats": -0.062,
+  "pc_beat_phase": 0.001,
+  "pc_bar_phase": -1.0,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -26.4
+ },
+ {
+  "id": "83380dfe23236266",
+  "bpm": 140.0,
+  "kick_off_ms": -45.9,
+  "kick_off_beats": -0.107,
+  "pc_beat_phase": 0.02,
+  "pc_bar_phase": -0.98,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -37.7
+ },
+ {
+  "id": "8594689e76cea0fc",
+  "bpm": 140.0,
+  "kick_off_ms": -31.1,
+  "kick_off_beats": -0.073,
+  "pc_beat_phase": -0.01,
+  "pc_bar_phase": 0.99,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -35.2
+ },
+ {
+  "id": "85df497f5dd66dba",
+  "bpm": 128.0,
+  "kick_off_ms": -32.1,
+  "kick_off_beats": -0.069,
+  "pc_beat_phase": 0.002,
+  "pc_bar_phase": 0.0,
+  "pc_bpm": 128.0,
+  "pc_kick_off_ms": -30.6
+ },
+ {
+  "id": "85e6aa211a32b0b3",
+  "bpm": 142.0,
+  "kick_off_ms": -22.7,
+  "kick_off_beats": -0.054,
+  "pc_beat_phase": -0.033,
+  "pc_bar_phase": -1.03,
+  "pc_bpm": 142.0,
+  "pc_kick_off_ms": -37.0
+ },
+ {
+  "id": "873addf08fba1d3c",
+  "bpm": 138.0,
+  "kick_off_ms": -20.7,
+  "kick_off_beats": -0.048,
+  "pc_beat_phase": -0.014,
+  "pc_bar_phase": 1.99,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -26.7
+ },
+ {
+  "id": "88f1be06a62df695",
+  "bpm": 138.0,
+  "kick_off_ms": -13.7,
+  "kick_off_beats": -0.032,
+  "pc_beat_phase": -0.036,
+  "pc_bar_phase": -1.04,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -29.2
+ },
+ {
+  "id": "89082541924fcba8",
+  "bpm": 126.0,
+  "kick_off_ms": -27.1,
+  "kick_off_beats": -0.057,
+  "pc_beat_phase": -0.014,
+  "pc_bar_phase": 0.99,
+  "pc_bpm": 126.0,
+  "pc_kick_off_ms": -33.6
+ },
+ {
+  "id": "890b2fc9a3eb5d90",
+  "bpm": 140.0,
+  "kick_off_ms": -28.9,
+  "kick_off_beats": -0.067,
+  "pc_beat_phase": 0.056,
+  "pc_bar_phase": 0.06,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -1.2
+ },
+ {
+  "id": "8912774c829b7344",
+  "bpm": 140.0,
+  "kick_off_ms": -38.7,
+  "kick_off_beats": -0.09,
+  "pc_beat_phase": 0.013,
+  "pc_bar_phase": -0.99,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -33.0
+ },
+ {
+  "id": "89e2af6e77741f64",
+  "bpm": 125.47,
+  "kick_off_ms": -195.0,
+  "kick_off_beats": -0.408,
+  "pc_beat_phase": 0.188,
+  "pc_bar_phase": -0.81,
+  "pc_bpm": 101.55,
+  "pc_kick_off_ms": -233.7
+ },
+ {
+  "id": "8b44f122763a77de",
+  "bpm": 140.0,
+  "kick_off_ms": -32.8,
+  "kick_off_beats": -0.076,
+  "pc_beat_phase": 0.012,
+  "pc_bar_phase": 0.01,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -27.5
+ },
+ {
+  "id": "8b87a6fc908ec03f",
+  "bpm": 136.0,
+  "kick_off_ms": -25.8,
+  "kick_off_beats": -0.059,
+  "pc_beat_phase": -0.021,
+  "pc_bar_phase": -0.02,
+  "pc_bpm": 136.0,
+  "pc_kick_off_ms": -34.5
+ },
+ {
+  "id": "8d0e9c4e094da57a",
+  "bpm": 138.0,
+  "kick_off_ms": -37.0,
+  "kick_off_beats": -0.085,
+  "pc_beat_phase": 0.014,
+  "pc_bar_phase": 0.01,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -30.9
+ },
+ {
+  "id": "8dc6ac7ac00b6808",
+  "bpm": 140.0,
+  "kick_off_ms": -31.1,
+  "kick_off_beats": -0.073,
+  "pc_beat_phase": -0.005,
+  "pc_bar_phase": 2.0,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -33.2
+ },
+ {
+  "id": "913ae62b1270cb3d",
+  "bpm": 140.0,
+  "kick_off_ms": 202.5,
+  "kick_off_beats": 0.472,
+  "pc_beat_phase": 0.45,
+  "pc_bar_phase": -0.55,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -33.7
+ },
+ {
+  "id": "9219cc16496b24d1",
+  "bpm": 138.0,
+  "kick_off_ms": -31.4,
+  "kick_off_beats": -0.072,
+  "pc_beat_phase": 0.013,
+  "pc_bar_phase": 0.01,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -25.8
+ },
+ {
+  "id": "9263acefb2329e45",
+  "bpm": 138.0,
+  "kick_off_ms": -50.3,
+  "kick_off_beats": -0.116,
+  "pc_beat_phase": 0.04,
+  "pc_bar_phase": -1.96,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -33.0
+ },
+ {
+  "id": "92bc0f5d473c9d38",
+  "bpm": 138.0,
+  "kick_off_ms": -20.0,
+  "kick_off_beats": -0.046,
+  "pc_beat_phase": -0.032,
+  "pc_bar_phase": 0.97,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -33.4
+ },
+ {
+  "id": "92f7c945b8c52f6c",
+  "bpm": 140.0,
+  "kick_off_ms": -16.7,
+  "kick_off_beats": -0.039,
+  "pc_beat_phase": -0.011,
+  "pc_bar_phase": -0.01,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -21.4
+ },
+ {
+  "id": "93bcf7091f9479a7",
+  "bpm": 140.0,
+  "kick_off_ms": 101.2,
+  "kick_off_beats": 0.236,
+  "pc_beat_phase": -0.318,
+  "pc_bar_phase": 0.68,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -34.7
+ },
+ {
+  "id": "9434f88f5f28438b",
+  "bpm": 142.0,
+  "kick_off_ms": -27.1,
+  "kick_off_beats": -0.064,
+  "pc_beat_phase": -0.009,
+  "pc_bar_phase": -0.01,
+  "pc_bpm": 142.0,
+  "pc_kick_off_ms": -31.1
+ },
+ {
+  "id": "955d6c73746f24a7",
+  "bpm": 140.0,
+  "kick_off_ms": -16.8,
+  "kick_off_beats": -0.039,
+  "pc_beat_phase": -0.033,
+  "pc_bar_phase": -0.03,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -31.0
+ },
+ {
+  "id": "95be3d61d51e70ff",
+  "bpm": 130.0,
+  "kick_off_ms": -28.3,
+  "kick_off_beats": -0.061,
+  "pc_beat_phase": -0.078,
+  "pc_bar_phase": 0.92,
+  "pc_bpm": 130.0,
+  "pc_kick_off_ms": -64.2
+ },
+ {
+  "id": "961632fad6d32fb8",
+  "bpm": 138.0,
+  "kick_off_ms": -41.9,
+  "kick_off_beats": -0.096,
+  "pc_beat_phase": 0.016,
+  "pc_bar_phase": 0.02,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -34.8
+ },
+ {
+  "id": "974c2a6c3da68b7e",
+  "bpm": 138.0,
+  "kick_off_ms": -28.1,
+  "kick_off_beats": -0.065,
+  "pc_beat_phase": 0.007,
+  "pc_bar_phase": 0.01,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -25.2
+ },
+ {
+  "id": "981bcdf0fa42e70e",
+  "bpm": 140.0,
+  "kick_off_ms": -22.7,
+  "kick_off_beats": -0.053,
+  "pc_beat_phase": 0.004,
+  "pc_bar_phase": -2.0,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -21.2
+ },
+ {
+  "id": "98271eed25c65cec",
+  "bpm": 140.0,
+  "kick_off_ms": -14.1,
+  "kick_off_beats": -0.033,
+  "pc_beat_phase": -0.028,
+  "pc_bar_phase": 1.97,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -26.2
+ },
+ {
+  "id": "983393a6a6d508e7",
+  "bpm": 136.0,
+  "kick_off_ms": -16.3,
+  "kick_off_beats": -0.037,
+  "pc_beat_phase": -0.022,
+  "pc_bar_phase": 1.98,
+  "pc_bpm": 136.0,
+  "pc_kick_off_ms": -25.9
+ },
+ {
+  "id": "985f324d58ea4482",
+  "bpm": 135.0,
+  "kick_off_ms": -15.6,
+  "kick_off_beats": -0.035,
+  "pc_beat_phase": -0.023,
+  "pc_bar_phase": 0.98,
+  "pc_bpm": 135.0,
+  "pc_kick_off_ms": -25.5
+ },
+ {
+  "id": "988c8792b8364724",
+  "bpm": 140.0,
+  "kick_off_ms": -53.0,
+  "kick_off_beats": -0.124,
+  "pc_beat_phase": 0.045,
+  "pc_bar_phase": 0.05,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -33.5
+ },
+ {
+  "id": "99bf520ceb9bf19e",
+  "bpm": 140.0,
+  "kick_off_ms": -35.5,
+  "kick_off_beats": -0.083,
+  "pc_beat_phase": -0.004,
+  "pc_bar_phase": 1.0,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -36.9
+ },
+ {
+  "id": "9a2993e7b7c99270",
+  "bpm": 138.0,
+  "kick_off_ms": -38.0,
+  "kick_off_beats": -0.088,
+  "pc_beat_phase": -0.009,
+  "pc_bar_phase": -0.01,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -41.5
+ },
+ {
+  "id": "9a96af8f93880f1f",
+  "bpm": 141.0,
+  "kick_off_ms": -82.8,
+  "kick_off_beats": -0.195,
+  "pc_beat_phase": 0.485,
+  "pc_bar_phase": -1.51,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -33.0
+ },
+ {
+  "id": "9a9e41b5216ab152",
+  "bpm": 118.0,
+  "kick_off_ms": -21.7,
+  "kick_off_beats": -0.043,
+  "pc_beat_phase": -0.027,
+  "pc_bar_phase": -1.03,
+  "pc_bpm": 118.0,
+  "pc_kick_off_ms": -35.1
+ },
+ {
+  "id": "9b1ccf3aa7ae1566",
+  "bpm": 138.39,
+  "kick_off_ms": 116.8,
+  "kick_off_beats": 0.269,
+  "pc_beat_phase": -0.48,
+  "pc_bar_phase": 1.52,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": 186.1
+ },
+ {
+  "id": "9b9cb16984cb61c9",
+  "bpm": 140.0,
+  "kick_off_ms": -28.9,
+  "kick_off_beats": -0.068,
+  "pc_beat_phase": -0.004,
+  "pc_bar_phase": -1.0,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -31.0
+ },
+ {
+  "id": "9dadefcfdeffff70",
+  "bpm": 126.0,
+  "kick_off_ms": -26.6,
+  "kick_off_beats": -0.056,
+  "pc_beat_phase": -0.238,
+  "pc_bar_phase": -0.24,
+  "pc_bpm": 126.72,
+  "pc_kick_off_ms": 111.7
+ },
+ {
+  "id": "9db69e5b823f5caf",
+  "bpm": 135.0,
+  "kick_off_ms": -34.3,
+  "kick_off_beats": -0.077,
+  "pc_beat_phase": 0.014,
+  "pc_bar_phase": 0.01,
+  "pc_bpm": 135.0,
+  "pc_kick_off_ms": -27.9
+ },
+ {
+  "id": "a0307d1d0a4b088f",
+  "bpm": 140.0,
+  "kick_off_ms": -24.5,
+  "kick_off_beats": -0.057,
+  "pc_beat_phase": 0.4,
+  "pc_bar_phase": 1.4,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": 146.5
+ },
+ {
+  "id": "a0d6005f6b9d20fd",
+  "bpm": 135.0,
+  "kick_off_ms": -33.9,
+  "kick_off_beats": -0.076,
+  "pc_beat_phase": -0.008,
+  "pc_bar_phase": 0.99,
+  "pc_bpm": 135.0,
+  "pc_kick_off_ms": -37.8
+ },
+ {
+  "id": "a339d5b981947ed5",
+  "bpm": 135.0,
+  "kick_off_ms": -30.2,
+  "kick_off_beats": -0.068,
+  "pc_beat_phase": 0.012,
+  "pc_bar_phase": 1.01,
+  "pc_bpm": 135.0,
+  "pc_kick_off_ms": -24.7
+ },
+ {
+  "id": "a394837636d1ae0f",
+  "bpm": 138.0,
+  "kick_off_ms": -37.3,
+  "kick_off_beats": -0.086,
+  "pc_beat_phase": 0.008,
+  "pc_bar_phase": 0.01,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -33.4
+ },
+ {
+  "id": "a3a503728673f2f4",
+  "bpm": 140.0,
+  "kick_off_ms": -38.2,
+  "kick_off_beats": -0.089,
+  "pc_beat_phase": 0.012,
+  "pc_bar_phase": 0.01,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -32.7
+ },
+ {
+  "id": "a4eade1862e73d09",
+  "bpm": 130.0,
+  "kick_off_ms": -30.2,
+  "kick_off_beats": -0.065,
+  "pc_beat_phase": -0.008,
+  "pc_bar_phase": -1.01,
+  "pc_bpm": 130.0,
+  "pc_kick_off_ms": -34.1
+ },
+ {
+  "id": "a5920920fc0651d8",
+  "bpm": 140.0,
+  "kick_off_ms": -14.7,
+  "kick_off_beats": -0.034,
+  "pc_beat_phase": -0.022,
+  "pc_bar_phase": -1.02,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -23.9
+ },
+ {
+  "id": "a8454c235bd61808",
+  "bpm": 136.0,
+  "kick_off_ms": -44.3,
+  "kick_off_beats": -0.101,
+  "pc_beat_phase": 0.043,
+  "pc_bar_phase": 0.04,
+  "pc_bpm": 136.0,
+  "pc_kick_off_ms": -26.1
+ },
+ {
+  "id": "abccab817ef2ab8f",
+  "bpm": 135.0,
+  "kick_off_ms": -35.4,
+  "kick_off_beats": -0.08,
+  "pc_beat_phase": 0.012,
+  "pc_bar_phase": -1.99,
+  "pc_bpm": 135.0,
+  "pc_kick_off_ms": -30.0
+ },
+ {
+  "id": "ac0e9b718afcf9cc",
+  "bpm": 140.0,
+  "kick_off_ms": -38.2,
+  "kick_off_beats": -0.089,
+  "pc_beat_phase": 0.027,
+  "pc_bar_phase": -0.97,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -26.6
+ },
+ {
+  "id": "aceb0f7c487eba06",
+  "bpm": 140.0,
+  "kick_off_ms": -25.3,
+  "kick_off_beats": -0.059,
+  "pc_beat_phase": -0.031,
+  "pc_bar_phase": 1.97,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -38.6
+ },
+ {
+  "id": "ad38725ad1423543",
+  "bpm": 139.0,
+  "kick_off_ms": -21.9,
+  "kick_off_beats": -0.051,
+  "pc_beat_phase": -0.025,
+  "pc_bar_phase": 0.98,
+  "pc_bpm": 139.0,
+  "pc_kick_off_ms": -32.8
+ },
+ {
+  "id": "ad9185d56cb47def",
+  "bpm": 138.0,
+  "kick_off_ms": -39.3,
+  "kick_off_beats": -0.09,
+  "pc_beat_phase": 0.013,
+  "pc_bar_phase": 0.01,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -33.6
+ },
+ {
+  "id": "adae5c938e88a582",
+  "bpm": 140.0,
+  "kick_off_ms": -27.5,
+  "kick_off_beats": -0.064,
+  "pc_beat_phase": -0.02,
+  "pc_bar_phase": 0.98,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -35.9
+ },
+ {
+  "id": "ae36981364a8270c",
+  "bpm": 150.0,
+  "kick_off_ms": -35.3,
+  "kick_off_beats": -0.088,
+  "pc_beat_phase": 0.01,
+  "pc_bar_phase": -0.99,
+  "pc_bpm": 150.0,
+  "pc_kick_off_ms": -31.6
+ },
+ {
+  "id": "b01548db16bb86bc",
+  "bpm": 138.0,
+  "kick_off_ms": -25.6,
+  "kick_off_beats": -0.059,
+  "pc_beat_phase": 0.494,
+  "pc_bar_phase": -1.51,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": 189.0
+ },
+ {
+  "id": "b1f95923dfcee536",
+  "bpm": 140.0,
+  "kick_off_ms": -27.8,
+  "kick_off_beats": -0.065,
+  "pc_beat_phase": 0.031,
+  "pc_bar_phase": -0.97,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -14.2
+ },
+ {
+  "id": "b30d009e87eb3885",
+  "bpm": 135.0,
+  "kick_off_ms": -25.3,
+  "kick_off_beats": -0.057,
+  "pc_beat_phase": 0.019,
+  "pc_bar_phase": 1.02,
+  "pc_bpm": 135.0,
+  "pc_kick_off_ms": -17.2
+ },
+ {
+  "id": "b349655f3526f546",
+  "bpm": 142.0,
+  "kick_off_ms": -13.9,
+  "kick_off_beats": -0.033,
+  "pc_beat_phase": -0.062,
+  "pc_bar_phase": -0.06,
+  "pc_bpm": 142.0,
+  "pc_kick_off_ms": -39.1
+ },
+ {
+  "id": "b3d180dc03234325",
+  "bpm": 138.0,
+  "kick_off_ms": -21.1,
+  "kick_off_beats": -0.049,
+  "pc_beat_phase": -0.013,
+  "pc_bar_phase": -1.01,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -26.8
+ },
+ {
+  "id": "b420e99b25cb4125",
+  "bpm": 140.0,
+  "kick_off_ms": -39.5,
+  "kick_off_beats": -0.092,
+  "pc_beat_phase": 0.009,
+  "pc_bar_phase": -0.99,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -35.4
+ },
+ {
+  "id": "b43944eeaa4f6b4d",
+  "bpm": 128.0,
+  "kick_off_ms": -12.4,
+  "kick_off_beats": -0.026,
+  "pc_beat_phase": -0.033,
+  "pc_bar_phase": 1.97,
+  "pc_bpm": 128.0,
+  "pc_kick_off_ms": -27.9
+ },
+ {
+  "id": "b51296e121ab7b53",
+  "bpm": 136.0,
+  "kick_off_ms": -31.3,
+  "kick_off_beats": -0.071,
+  "pc_beat_phase": 0.027,
+  "pc_bar_phase": 0.03,
+  "pc_bpm": 136.0,
+  "pc_kick_off_ms": -19.3
+ },
+ {
+  "id": "b5c25dcc3464f190",
+  "bpm": 140.0,
+  "kick_off_ms": -19.7,
+  "kick_off_beats": -0.046,
+  "pc_beat_phase": 0.001,
+  "pc_bar_phase": -1.0,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -19.3
+ },
+ {
+  "id": "b788ff0a6df492f3",
+  "bpm": 140.0,
+  "kick_off_ms": -25.1,
+  "kick_off_beats": -0.059,
+  "pc_beat_phase": -0.022,
+  "pc_bar_phase": 1.98,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -34.1
+ },
+ {
+  "id": "b8e3d45154820d97",
+  "bpm": 130.0,
+  "kick_off_ms": -24.0,
+  "kick_off_beats": -0.052,
+  "pc_beat_phase": 0.474,
+  "pc_bar_phase": 1.47,
+  "pc_bpm": 130.0,
+  "pc_kick_off_ms": 194.1
+ },
+ {
+  "id": "b921741b16b7f12e",
+  "bpm": 138.0,
+  "kick_off_ms": -33.1,
+  "kick_off_beats": -0.076,
+  "pc_beat_phase": -0.002,
+  "pc_bar_phase": 1.0,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -33.9
+ },
+ {
+  "id": "b950316365c8d175",
+  "bpm": 128.0,
+  "kick_off_ms": -9.6,
+  "kick_off_beats": -0.021,
+  "pc_beat_phase": -0.015,
+  "pc_bar_phase": -0.01,
+  "pc_bpm": 128.0,
+  "pc_kick_off_ms": -16.4
+ },
+ {
+  "id": "bb39a872f9bf7281",
+  "bpm": 143.0,
+  "kick_off_ms": -37.6,
+  "kick_off_beats": -0.09,
+  "pc_beat_phase": 0.006,
+  "pc_bar_phase": -0.99,
+  "pc_bpm": 144.5,
+  "pc_kick_off_ms": -97.3
+ },
+ {
+  "id": "bc6933431772df87",
+  "bpm": 138.0,
+  "kick_off_ms": -33.6,
+  "kick_off_beats": -0.077,
+  "pc_beat_phase": 0.01,
+  "pc_bar_phase": 1.01,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -29.3
+ },
+ {
+  "id": "bcf87573a1cef099",
+  "bpm": 140.0,
+  "kick_off_ms": -22.3,
+  "kick_off_beats": -0.052,
+  "pc_beat_phase": 0.096,
+  "pc_bar_phase": 0.1,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": 18.8
+ },
+ {
+  "id": "bd65f494356fda3b",
+  "bpm": 140.0,
+  "kick_off_ms": -38.5,
+  "kick_off_beats": -0.09,
+  "pc_beat_phase": 0.015,
+  "pc_bar_phase": -0.98,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -32.2
+ },
+ {
+  "id": "be5f8f55d36453b9",
+  "bpm": 136.0,
+  "kick_off_ms": -34.6,
+  "kick_off_beats": -0.078,
+  "pc_beat_phase": -0.009,
+  "pc_bar_phase": -0.01,
+  "pc_bpm": 136.0,
+  "pc_kick_off_ms": -39.1
+ },
+ {
+  "id": "bf48384511cd49c7",
+  "bpm": 140.0,
+  "kick_off_ms": -28.1,
+  "kick_off_beats": -0.066,
+  "pc_beat_phase": -0.014,
+  "pc_bar_phase": -0.01,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -34.1
+ },
+ {
+  "id": "c0a8ea241febff4a",
+  "bpm": 140.0,
+  "kick_off_ms": -26.4,
+  "kick_off_beats": -0.062,
+  "pc_beat_phase": -0.021,
+  "pc_bar_phase": -1.02,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -34.9
+ },
+ {
+  "id": "c1bf7b376a301931",
+  "bpm": 140.0,
+  "kick_off_ms": -34.4,
+  "kick_off_beats": -0.08,
+  "pc_beat_phase": 0.003,
+  "pc_bar_phase": 0.0,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -33.2
+ },
+ {
+  "id": "c21ac4bc125af93a",
+  "bpm": 140.0,
+  "kick_off_ms": -36.7,
+  "kick_off_beats": -0.086,
+  "pc_beat_phase": 0.011,
+  "pc_bar_phase": -0.99,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -32.5
+ },
+ {
+  "id": "c28d0cabd439b718",
+  "bpm": 140.0,
+  "kick_off_ms": -47.6,
+  "kick_off_beats": -0.111,
+  "pc_beat_phase": 0.023,
+  "pc_bar_phase": 0.02,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -38.1
+ },
+ {
+  "id": "c299e172e81701cb",
+  "bpm": 138.0,
+  "kick_off_ms": -29.0,
+  "kick_off_beats": -0.067,
+  "pc_beat_phase": 0.022,
+  "pc_bar_phase": -0.98,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -19.0
+ },
+ {
+  "id": "c2f06b9881b48779",
+  "bpm": 140.0,
+  "kick_off_ms": -56.2,
+  "kick_off_beats": -0.131,
+  "pc_beat_phase": 0.052,
+  "pc_bar_phase": 1.05,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -33.6
+ },
+ {
+  "id": "c5f108cc0d788c0d",
+  "bpm": 140.0,
+  "kick_off_ms": -42.1,
+  "kick_off_beats": -0.098,
+  "pc_beat_phase": 0.021,
+  "pc_bar_phase": 1.02,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -33.3
+ },
+ {
+  "id": "c74d3051d1f2354a",
+  "bpm": 140.0,
+  "kick_off_ms": -30.4,
+  "kick_off_beats": -0.071,
+  "pc_beat_phase": -0.017,
+  "pc_bar_phase": -1.02,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -38.3
+ },
+ {
+  "id": "c87993972021c883",
+  "bpm": 140.0,
+  "kick_off_ms": -19.6,
+  "kick_off_beats": -0.046,
+  "pc_beat_phase": -0.033,
+  "pc_bar_phase": -1.03,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -33.4
+ },
+ {
+  "id": "c8ec75d6f79dbc89",
+  "bpm": 140.0,
+  "kick_off_ms": -40.3,
+  "kick_off_beats": -0.094,
+  "pc_beat_phase": 0.019,
+  "pc_bar_phase": 0.02,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -33.0
+ },
+ {
+  "id": "c8fe9526585cbdf1",
+  "bpm": 140.0,
+  "kick_off_ms": 165.0,
+  "kick_off_beats": 0.385,
+  "pc_beat_phase": -0.47,
+  "pc_bar_phase": 0.53,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -35.3
+ },
+ {
+  "id": "c99e63f2b5c2e0cc",
+  "bpm": 136.0,
+  "kick_off_ms": -35.6,
+  "kick_off_beats": -0.081,
+  "pc_beat_phase": -0.008,
+  "pc_bar_phase": -1.01,
+  "pc_bpm": 136.0,
+  "pc_kick_off_ms": -39.1
+ },
+ {
+  "id": "cace9c80acf93447",
+  "bpm": 138.0,
+  "kick_off_ms": -35.0,
+  "kick_off_beats": -0.08,
+  "pc_beat_phase": 0.025,
+  "pc_bar_phase": 0.02,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -24.4
+ },
+ {
+  "id": "cc63ab4e84fd8cee",
+  "bpm": 138.0,
+  "kick_off_ms": -21.3,
+  "kick_off_beats": -0.049,
+  "pc_beat_phase": -0.001,
+  "pc_bar_phase": -1.0,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -22.0
+ },
+ {
+  "id": "ce700977ea95d663",
+  "bpm": 138.0,
+  "kick_off_ms": -33.6,
+  "kick_off_beats": -0.077,
+  "pc_beat_phase": 0.005,
+  "pc_bar_phase": 0.0,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -32.0
+ },
+ {
+  "id": "ce9bb392feed7aeb",
+  "bpm": 140.0,
+  "kick_off_ms": -20.5,
+  "kick_off_beats": -0.048,
+  "pc_beat_phase": -0.012,
+  "pc_bar_phase": 0.99,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -25.6
+ },
+ {
+  "id": "cf9aa6156f3dde2d",
+  "bpm": 140.0,
+  "kick_off_ms": -40.2,
+  "kick_off_beats": -0.094,
+  "pc_beat_phase": 0.014,
+  "pc_bar_phase": 0.01,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -34.3
+ },
+ {
+  "id": "cfb7dfce96601519",
+  "bpm": 140.0,
+  "kick_off_ms": -26.5,
+  "kick_off_beats": -0.062,
+  "pc_beat_phase": -0.006,
+  "pc_bar_phase": 0.99,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -28.4
+ },
+ {
+  "id": "d1ce2408be680488",
+  "bpm": 140.0,
+  "kick_off_ms": -38.0,
+  "kick_off_beats": -0.089,
+  "pc_beat_phase": 0.009,
+  "pc_bar_phase": -0.99,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -33.8
+ },
+ {
+  "id": "d278522bafbe380b",
+  "bpm": 140.0,
+  "kick_off_ms": -38.8,
+  "kick_off_beats": -0.091,
+  "pc_beat_phase": 0.013,
+  "pc_bar_phase": 0.01,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -33.3
+ },
+ {
+  "id": "d2f36d24fd6404de",
+  "bpm": 138.0,
+  "kick_off_ms": -39.1,
+  "kick_off_beats": -0.09,
+  "pc_beat_phase": 0.009,
+  "pc_bar_phase": 0.01,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -34.7
+ },
+ {
+  "id": "d3326ffcef037d6f",
+  "bpm": 155.0,
+  "kick_off_ms": -55.3,
+  "kick_off_beats": -0.143,
+  "pc_beat_phase": 0.07,
+  "pc_bar_phase": -0.93,
+  "pc_bpm": 155.0,
+  "pc_kick_off_ms": -28.2
+ },
+ {
+  "id": "d54376f75460ba13",
+  "bpm": 140.0,
+  "kick_off_ms": -27.1,
+  "kick_off_beats": -0.063,
+  "pc_beat_phase": 0.012,
+  "pc_bar_phase": 0.01,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -22.0
+ },
+ {
+  "id": "d62c54c028b474d1",
+  "bpm": 140.0,
+  "kick_off_ms": -48.5,
+  "kick_off_beats": -0.113,
+  "pc_beat_phase": 0.018,
+  "pc_bar_phase": 1.02,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -40.3
+ },
+ {
+  "id": "d64ae51057aa492b",
+  "bpm": 140.0,
+  "kick_off_ms": -27.9,
+  "kick_off_beats": -0.065,
+  "pc_beat_phase": -0.024,
+  "pc_bar_phase": 0.98,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -38.5
+ },
+ {
+  "id": "d68d4814a748db1f",
+  "bpm": 140.0,
+  "kick_off_ms": -26.1,
+  "kick_off_beats": -0.061,
+  "pc_beat_phase": 0.027,
+  "pc_bar_phase": 1.03,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -14.7
+ },
+ {
+  "id": "d7a6f8329b33afbc",
+  "bpm": 138.0,
+  "kick_off_ms": -22.6,
+  "kick_off_beats": -0.052,
+  "pc_beat_phase": -0.039,
+  "pc_bar_phase": -0.04,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -39.8
+ },
+ {
+  "id": "d84a583853318db4",
+  "bpm": 130.0,
+  "kick_off_ms": -34.9,
+  "kick_off_beats": -0.076,
+  "pc_beat_phase": -0.007,
+  "pc_bar_phase": 0.99,
+  "pc_bpm": 130.0,
+  "pc_kick_off_ms": -37.7
+ },
+ {
+  "id": "d9832838553ffd37",
+  "bpm": 140.0,
+  "kick_off_ms": -35.3,
+  "kick_off_beats": -0.082,
+  "pc_beat_phase": 0.005,
+  "pc_bar_phase": 1.0,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -33.4
+ },
+ {
+  "id": "d98b38d6fecec6b6",
+  "bpm": 140.0,
+  "kick_off_ms": -33.0,
+  "kick_off_beats": -0.077,
+  "pc_beat_phase": 0.035,
+  "pc_bar_phase": -1.96,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -17.7
+ },
+ {
+  "id": "da56362877c1dd31",
+  "bpm": 140.0,
+  "kick_off_ms": -47.3,
+  "kick_off_beats": -0.11,
+  "pc_beat_phase": 0.036,
+  "pc_bar_phase": 0.04,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -32.4
+ },
+ {
+  "id": "daa4b536e6eecc59",
+  "bpm": 135.0,
+  "kick_off_ms": -27.1,
+  "kick_off_beats": -0.061,
+  "pc_beat_phase": -0.015,
+  "pc_bar_phase": -1.01,
+  "pc_bpm": 135.0,
+  "pc_kick_off_ms": -33.5
+ },
+ {
+  "id": "db9c87e398e79310",
+  "bpm": 140.0,
+  "kick_off_ms": -33.4,
+  "kick_off_beats": -0.078,
+  "pc_beat_phase": -0.003,
+  "pc_bar_phase": 1.0,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -34.6
+ },
+ {
+  "id": "dc615e298b8af391",
+  "bpm": 140.0,
+  "kick_off_ms": -31.2,
+  "kick_off_beats": -0.073,
+  "pc_beat_phase": -0.007,
+  "pc_bar_phase": 0.99,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -33.9
+ },
+ {
+  "id": "de7096dd1dc1c57d",
+  "bpm": 140.0,
+  "kick_off_ms": -44.9,
+  "kick_off_beats": -0.105,
+  "pc_beat_phase": 0.03,
+  "pc_bar_phase": -1.97,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -32.1
+ },
+ {
+  "id": "df488747d8f948e5",
+  "bpm": 140.0,
+  "kick_off_ms": -26.2,
+  "kick_off_beats": -0.061,
+  "pc_beat_phase": -0.016,
+  "pc_bar_phase": -1.02,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -33.0
+ },
+ {
+  "id": "e08e52c48e6be4ec",
+  "bpm": 138.0,
+  "kick_off_ms": -37.2,
+  "kick_off_beats": -0.086,
+  "pc_beat_phase": 0.005,
+  "pc_bar_phase": 1.0,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -35.0
+ },
+ {
+  "id": "e0e51d190ae0531c",
+  "bpm": 140.0,
+  "kick_off_ms": -21.2,
+  "kick_off_beats": -0.05,
+  "pc_beat_phase": -0.025,
+  "pc_bar_phase": 0.97,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -32.2
+ },
+ {
+  "id": "e197c678bc83888b",
+  "bpm": 138.0,
+  "kick_off_ms": -29.4,
+  "kick_off_beats": -0.068,
+  "pc_beat_phase": 0.001,
+  "pc_bar_phase": -1.0,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -29.1
+ },
+ {
+  "id": "e1f62ec83b085de5",
+  "bpm": 132.0,
+  "kick_off_ms": -30.1,
+  "kick_off_beats": -0.066,
+  "pc_beat_phase": -0.01,
+  "pc_bar_phase": -1.01,
+  "pc_bpm": 132.0,
+  "pc_kick_off_ms": -34.4
+ },
+ {
+  "id": "e485b36eca460962",
+  "bpm": 140.0,
+  "kick_off_ms": -24.4,
+  "kick_off_beats": -0.057,
+  "pc_beat_phase": -0.026,
+  "pc_bar_phase": 0.97,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -35.8
+ },
+ {
+  "id": "e4c6590c1662c9b2",
+  "bpm": 138.0,
+  "kick_off_ms": -29.2,
+  "kick_off_beats": -0.067,
+  "pc_beat_phase": -0.012,
+  "pc_bar_phase": 0.99,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -34.4
+ },
+ {
+  "id": "e7279dfc165dfe4a",
+  "bpm": 142.0,
+  "kick_off_ms": -24.5,
+  "kick_off_beats": -0.058,
+  "pc_beat_phase": -0.02,
+  "pc_bar_phase": -1.02,
+  "pc_bpm": 142.0,
+  "pc_kick_off_ms": -32.8
+ },
+ {
+  "id": "e7bbc478a086df85",
+  "bpm": 135.0,
+  "kick_off_ms": -15.0,
+  "kick_off_beats": -0.034,
+  "pc_beat_phase": -0.058,
+  "pc_bar_phase": -0.06,
+  "pc_bpm": 135.0,
+  "pc_kick_off_ms": -40.2
+ },
+ {
+  "id": "e7c77a08c77e4078",
+  "bpm": 131.0,
+  "kick_off_ms": -34.0,
+  "kick_off_beats": -0.074,
+  "pc_beat_phase": -0.003,
+  "pc_bar_phase": -1.0,
+  "pc_bpm": 131.0,
+  "pc_kick_off_ms": -35.1
+ },
+ {
+  "id": "e85db562ab3ffb99",
+  "bpm": 140.0,
+  "kick_off_ms": -30.4,
+  "kick_off_beats": -0.071,
+  "pc_beat_phase": -0.017,
+  "pc_bar_phase": -1.02,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -38.3
+ },
+ {
+  "id": "e922ea6fb1eab18e",
+  "bpm": 128.0,
+  "kick_off_ms": -29.9,
+  "kick_off_beats": -0.064,
+  "pc_beat_phase": -0.011,
+  "pc_bar_phase": -1.01,
+  "pc_bpm": 128.0,
+  "pc_kick_off_ms": -35.2
+ },
+ {
+  "id": "e9a8a27f8bdac24f",
+  "bpm": 138.0,
+  "kick_off_ms": -32.9,
+  "kick_off_beats": -0.076,
+  "pc_beat_phase": 0.004,
+  "pc_bar_phase": -1.0,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -30.9
+ },
+ {
+  "id": "e9f055936b49c886",
+  "bpm": 140.0,
+  "kick_off_ms": -36.7,
+  "kick_off_beats": -0.086,
+  "pc_beat_phase": 0.001,
+  "pc_bar_phase": 1.0,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -36.2
+ },
+ {
+  "id": "ea70eaa9d85612fb",
+  "bpm": 140.0,
+  "kick_off_ms": -31.4,
+  "kick_off_beats": -0.073,
+  "pc_beat_phase": -0.011,
+  "pc_bar_phase": -1.01,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -35.7
+ },
+ {
+  "id": "eadf55557bc25342",
+  "bpm": 143.0,
+  "kick_off_ms": -19.4,
+  "kick_off_beats": -0.046,
+  "pc_beat_phase": -0.034,
+  "pc_bar_phase": 1.97,
+  "pc_bpm": 143.0,
+  "pc_kick_off_ms": -33.7
+ },
+ {
+  "id": "eaf9726a8eb407f7",
+  "bpm": 160.0,
+  "kick_off_ms": -38.9,
+  "kick_off_beats": -0.104,
+  "pc_beat_phase": -0.416,
+  "pc_bar_phase": -1.42,
+  "pc_bpm": 160.0,
+  "pc_kick_off_ms": 178.2
+ },
+ {
+  "id": "ebbe2c1a03f7b05e",
+  "bpm": 140.0,
+  "kick_off_ms": -30.6,
+  "kick_off_beats": -0.071,
+  "pc_beat_phase": -0.004,
+  "pc_bar_phase": -1.0,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -32.4
+ },
+ {
+  "id": "ebe0c5e6ad737a91",
+  "bpm": 140.0,
+  "kick_off_ms": -17.8,
+  "kick_off_beats": -0.042,
+  "pc_beat_phase": -0.021,
+  "pc_bar_phase": 1.98,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -26.9
+ },
+ {
+  "id": "ec005ac1ade64e4b",
+  "bpm": 138.0,
+  "kick_off_ms": -36.5,
+  "kick_off_beats": -0.084,
+  "pc_beat_phase": 0.006,
+  "pc_bar_phase": -1.99,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -34.1
+ },
+ {
+  "id": "ec188dc6f1e4e6b1",
+  "bpm": 137.0,
+  "kick_off_ms": -24.4,
+  "kick_off_beats": -0.056,
+  "pc_beat_phase": 0.002,
+  "pc_bar_phase": -2.0,
+  "pc_bpm": 137.0,
+  "pc_kick_off_ms": -23.4
+ },
+ {
+  "id": "ecda6d51a76771d2",
+  "bpm": 135.0,
+  "kick_off_ms": -35.8,
+  "kick_off_beats": -0.081,
+  "pc_beat_phase": -0.006,
+  "pc_bar_phase": -0.01,
+  "pc_bpm": 135.0,
+  "pc_kick_off_ms": -38.6
+ },
+ {
+  "id": "ed0ff17551077e58",
+  "bpm": 135.0,
+  "kick_off_ms": -33.6,
+  "kick_off_beats": -0.076,
+  "pc_beat_phase": 0.0,
+  "pc_bar_phase": 0.0,
+  "pc_bpm": 135.0,
+  "pc_kick_off_ms": -33.6
+ },
+ {
+  "id": "edb557ba453f8245",
+  "bpm": 140.0,
+  "kick_off_ms": -21.6,
+  "kick_off_beats": -0.05,
+  "pc_beat_phase": -0.023,
+  "pc_bar_phase": -0.02,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -32.1
+ },
+ {
+  "id": "edccdf15d577e064",
+  "bpm": 140.0,
+  "kick_off_ms": -24.4,
+  "kick_off_beats": -0.057,
+  "pc_beat_phase": -0.03,
+  "pc_bar_phase": 1.97,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -37.6
+ },
+ {
+  "id": "edf9d087e4eb020b",
+  "bpm": 140.0,
+  "kick_off_ms": -45.7,
+  "kick_off_beats": -0.107,
+  "pc_beat_phase": 0.026,
+  "pc_bar_phase": 0.03,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -34.4
+ },
+ {
+  "id": "ee5a3cfb2f77a9ff",
+  "bpm": 138.0,
+  "kick_off_ms": -13.3,
+  "kick_off_beats": -0.031,
+  "pc_beat_phase": -0.02,
+  "pc_bar_phase": 0.98,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -22.4
+ },
+ {
+  "id": "eec15dca89ccdb6d",
+  "bpm": 138.0,
+  "kick_off_ms": -35.6,
+  "kick_off_beats": -0.082,
+  "pc_beat_phase": 0.002,
+  "pc_bar_phase": 1.0,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -34.7
+ },
+ {
+  "id": "f000208ba9497f9b",
+  "bpm": 140.0,
+  "kick_off_ms": -31.9,
+  "kick_off_beats": -0.074,
+  "pc_beat_phase": 0.009,
+  "pc_bar_phase": -0.99,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -27.5
+ },
+ {
+  "id": "f1bde2f78a1fa53d",
+  "bpm": 140.0,
+  "kick_off_ms": 209.0,
+  "kick_off_beats": 0.488,
+  "pc_beat_phase": 0.481,
+  "pc_bar_phase": -1.52,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -15.6
+ },
+ {
+  "id": "f27bfcddad4424f7",
+  "bpm": 138.0,
+  "kick_off_ms": -19.7,
+  "kick_off_beats": -0.045,
+  "pc_beat_phase": -0.032,
+  "pc_bar_phase": 0.97,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -33.2
+ },
+ {
+  "id": "f293e3e79f3e3c75",
+  "bpm": 137.0,
+  "kick_off_ms": -27.5,
+  "kick_off_beats": -0.063,
+  "pc_beat_phase": 0.002,
+  "pc_bar_phase": -1.0,
+  "pc_bpm": 137.0,
+  "pc_kick_off_ms": -26.7
+ },
+ {
+  "id": "f4de9e4e8ea5cc50",
+  "bpm": 138.0,
+  "kick_off_ms": -28.2,
+  "kick_off_beats": -0.065,
+  "pc_beat_phase": -0.019,
+  "pc_bar_phase": -1.02,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -36.9
+ },
+ {
+  "id": "f55eadddff0cc533",
+  "bpm": 140.0,
+  "kick_off_ms": -28.8,
+  "kick_off_beats": -0.067,
+  "pc_beat_phase": -0.007,
+  "pc_bar_phase": 1.99,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -32.1
+ },
+ {
+  "id": "f56242d713e1dd8f",
+  "bpm": 140.0,
+  "kick_off_ms": -13.1,
+  "kick_off_beats": -0.031,
+  "pc_beat_phase": 0.012,
+  "pc_bar_phase": 1.01,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -5.9
+ },
+ {
+  "id": "f62eca210d3880ab",
+  "bpm": 138.0,
+  "kick_off_ms": -20.7,
+  "kick_off_beats": -0.048,
+  "pc_beat_phase": -0.034,
+  "pc_bar_phase": -1.03,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -34.9
+ },
+ {
+  "id": "f6ced92a0f1f0efa",
+  "bpm": 140.0,
+  "kick_off_ms": -38.5,
+  "kick_off_beats": -0.09,
+  "pc_beat_phase": -0.301,
+  "pc_bar_phase": -0.3,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -167.6
+ },
+ {
+  "id": "f812866ccb34eb15",
+  "bpm": 140.0,
+  "kick_off_ms": -30.3,
+  "kick_off_beats": -0.071,
+  "pc_beat_phase": 0.014,
+  "pc_bar_phase": 0.01,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -24.3
+ },
+ {
+  "id": "f98b10203bb741ea",
+  "bpm": 138.0,
+  "kick_off_ms": 196.4,
+  "kick_off_beats": 0.452,
+  "pc_beat_phase": 0.469,
+  "pc_bar_phase": 0.47,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -34.5
+ },
+ {
+  "id": "f99c5874317db9b4",
+  "bpm": 138.0,
+  "kick_off_ms": -21.7,
+  "kick_off_beats": -0.05,
+  "pc_beat_phase": -0.026,
+  "pc_bar_phase": -0.03,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -33.0
+ },
+ {
+  "id": "f9ecc12310b88901",
+  "bpm": 140.0,
+  "kick_off_ms": -53.4,
+  "kick_off_beats": -0.124,
+  "pc_beat_phase": 0.034,
+  "pc_bar_phase": 1.03,
+  "pc_bpm": 140.0,
+  "pc_kick_off_ms": -39.1
+ },
+ {
+  "id": "f9f4ec0f4fe9d9cd",
+  "bpm": 136.0,
+  "kick_off_ms": -28.3,
+  "kick_off_beats": -0.064,
+  "pc_beat_phase": -0.015,
+  "pc_bar_phase": -1.02,
+  "pc_bpm": 136.0,
+  "pc_kick_off_ms": -35.0
+ },
+ {
+  "id": "fa0b7c8e4f39d967",
+  "bpm": 138.0,
+  "kick_off_ms": -38.1,
+  "kick_off_beats": -0.088,
+  "pc_beat_phase": 0.014,
+  "pc_bar_phase": 0.01,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -32.1
+ },
+ {
+  "id": "fcedf4a95681b737",
+  "bpm": 138.0,
+  "kick_off_ms": -27.0,
+  "kick_off_beats": -0.062,
+  "pc_beat_phase": -0.007,
+  "pc_bar_phase": 0.99,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -29.9
+ },
+ {
+  "id": "fd638e8a77326b6d",
+  "bpm": 132.0,
+  "kick_off_ms": -28.0,
+  "kick_off_beats": -0.062,
+  "pc_beat_phase": -0.018,
+  "pc_bar_phase": 0.98,
+  "pc_bpm": 132.0,
+  "pc_kick_off_ms": -36.3
+ },
+ {
+  "id": "fefa2277f56e42f3",
+  "bpm": 138.0,
+  "kick_off_ms": -22.1,
+  "kick_off_beats": -0.051,
+  "pc_beat_phase": 0.006,
+  "pc_bar_phase": -1.99,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -19.6
+ },
+ {
+  "id": "ffb3e4416bae4d3b",
+  "bpm": 138.0,
+  "kick_off_ms": -29.1,
+  "kick_off_beats": -0.067,
+  "pc_beat_phase": -0.022,
+  "pc_bar_phase": 1.98,
+  "pc_bpm": 138.0,
+  "pc_kick_off_ms": -39.0
+ }
+]

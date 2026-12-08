@@ -1,0 +1,24 @@
+# rpi-dj-core: library, browser state, deck/mixer logic, MIX/LINK director; drives Mixxx through the
+# RPi-DJ-Bridge (virmidi /dev/snd/midiC3D0) and serves the UI on /run/rpi-dj/ui.sock.
+# Audio never depends on this service: Mixxx keeps playing if it stops (plan STANDALONE-UI-ARCHITECTURE 3.4).
+[Unit]
+Description=RPi-DJ core (UI back end, Mixxx bridge client)
+After=local-fs.target rpi-dj-power-action.service
+
+[Service]
+Type=simple
+User=dj
+Group=dj
+SupplementaryGroups=audio
+WorkingDirectory=/opt/rpi-dj/core
+ExecStart=/usr/bin/python3 -m rpidj_core
+# /run/rpi-dj comes from tmpfiles.d (dj:dj 0775). No RuntimeDirectory= here, see rpi-dj-power-action.service.
+UMask=0007
+Restart=always
+RestartSec=2
+# A mix (MIX/LINK) loads ~20 MB of features; cap so a leak can never starve Mixxx on the 2 GB Pi.
+MemoryMax=300M
+Nice=5
+
+[Install]
+WantedBy=multi-user.target

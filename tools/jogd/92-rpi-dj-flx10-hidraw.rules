@@ -1,0 +1,2 @@
+# DDJ-FLX10 jog screen HID interface (1.5): writable by the dj service user for rpi-dj-jogd.
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="2b73", ATTRS{idProduct}=="0041", GROUP="dj", MODE="0660"

@@ -1,0 +1,16 @@
+[Unit]
+Description=RPi-DJ Media Ingestion Service
+After=local-fs.target
+
+[Service]
+Type=oneshot
+User=dj
+Group=dj
+UMask=0002
+ExecStart=/usr/bin/python3 /usr/local/libexec/rpi-dj/media_ingest.py --root /srv/rpi-dj-music --queue /run/rpi-dj/media-refresh.jsonl --scan-once
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ReadWritePaths=/srv/rpi-dj-music /run/rpi-dj
+ProtectHome=yes
+TimeoutStartSec=30

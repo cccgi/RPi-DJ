@@ -1,0 +1,262 @@
+--- a/src/library/library.h
++++ b/src/library/library.h
+@@ -78,6 +78,14 @@
+
+     bool isTrackIdInCurrentLibraryView(const TrackId& trackId);
+
++    /// RPI-DJ appliance: read-only accessor for the currently focused library
++    /// widget (sidebar/tree, track table, searchbar, ...), already tracked
++    /// internally by LibraryControl for keyboard/controller routing but not
++    /// previously exposed outside Library. Used by the browser bridge to
++    /// report which pane an external view should treat as active; does not
++    /// change any existing focus-routing behavior.
++    FocusWidget getFocusedWidget() const;
++
+     int getTrackTableRowHeight() const {
+         return m_iTrackTableRowHeight;
+     }
+--- a/src/library/library.cpp
++++ b/src/library/library.cpp
+@@ -745,6 +745,13 @@
+     }
+ }
+
++FocusWidget Library::getFocusedWidget() const {
++    if (m_pLibraryControl) {
++        return m_pLibraryControl->getFocusedWidget();
++    }
++    return FocusWidget::Unknown;
++}
++
+ void Library::slotSaveCurrentViewState() const {
+     if (m_pLibraryWidget) {
+         return m_pLibraryWidget->saveCurrentViewState();
+--- a/src/mixxxmainwindow.h
++++ b/src/mixxxmainwindow.h
+@@ -127,6 +127,18 @@
+     /// instead of showing any modal dialog for a missing output device.
+     void rpiDjReloadSoundDevices();
+
++    /// RPI-DJ appliance browser bridge (ticket B1): when RPI_DJ_BROWSER_BRIDGE
++    /// is set, mirror Mixxx's own library selection and load events to
++    /// /run/rpi-dj/mixxx-browser-bridge.json so an external view (currently
++    /// the diagnostic tools/portrait_browser.py; eventually an in-process
++    /// widget) can display the SAME object Mixxx uses for LoadSelectedTrack,
++    /// instead of a separately-tracked filesystem guess. Connected directly
++    /// to the existing Library::trackSelected / Library::loadTrackToPlayer
++    /// signals; adds no new UI, no second SQLite connection, and no polling.
++    void rpiDjBrowserSelectionChanged(TrackPointer pTrack);
++    void rpiDjBrowserTrackLoaded(TrackPointer pTrack, const QString& group, bool play);
++    void rpiDjWriteBrowserBridgeState();
++
+     std::shared_ptr<mixxx::CoreServices> m_pCoreServices;
+
+     QWidget* m_pCentralWidget;
+@@ -161,4 +173,13 @@
+     QSet<ControlObject*> m_skinCreatedControls;
+
+     QFileSystemWatcher* m_pRpiDjSoundReloadWatcher;
++
++    // RPI-DJ browser bridge (ticket B1) state. Only populated/used when
++    // RPI_DJ_BROWSER_BRIDGE is set; see rpiDjWriteBrowserBridgeState().
++    bool m_rpiDjBrowserBridgeEnabled;
++    TrackPointer m_rpiDjBrowserSelectedTrack;
++    QString m_rpiDjBrowserLastLoadGroup;
++    TrackPointer m_rpiDjBrowserLastLoadedTrack;
++    bool m_rpiDjBrowserLastLoadPlay;
++    quint64 m_rpiDjBrowserLastLoadAtMs;
+ };
+--- a/src/mixxxmainwindow.cpp
++++ b/src/mixxxmainwindow.cpp
+@@ -2,12 +2,16 @@
+
+ #include <QCheckBox>
+ #include <QCloseEvent>
++#include <QDateTime>
+ #include <QDebug>
+ #include <QDir>
+ #include <QFile>
+ #include <QFileDialog>
+ #include <QFileSystemWatcher>
++#include <QJsonDocument>
++#include <QJsonObject>
+ #include <QOpenGLContext>
++#include <QSaveFile>
+ #include <QUrl>
+ #include <cstdlib>
+
+@@ -106,7 +110,10 @@
+           m_pDeveloperToolsDlg(nullptr),
+           m_pPrefDlg(nullptr),
+           m_toolTipsCfg(mixxx::preferences::Tooltips::On),
+-          m_pRpiDjSoundReloadWatcher(nullptr) {
++          m_pRpiDjSoundReloadWatcher(nullptr),
++          m_rpiDjBrowserBridgeEnabled(false),
++          m_rpiDjBrowserLastLoadPlay(false),
++          m_rpiDjBrowserLastLoadAtMs(0) {
+     DEBUG_ASSERT(pCoreServices);
+     // These depend on the settings
+ #ifdef __LINUX__
+@@ -201,6 +208,31 @@
+             &mixxx::LibraryExporter::slotRequestExportWithInitialCrate);
+ #endif
+
++    // RPI-DJ appliance browser bridge (ticket B1): mirror Mixxx's own,
++    // already-existing library selection/load signals to a small JSON state
++    // file so an external browser view shows the SAME TrackPointer Mixxx
++    // itself would load via [ChannelN],LoadSelectedTrack, instead of a
++    // separately-tracked filesystem guess. Gated behind RPI_DJ_BROWSER_BRIDGE
++    // so stock/upstream behavior (and builds without the env var set) is
++    // completely unchanged, following the same pattern as
++    // RPI_DJ_SILENT_SOUND above. Adds no new widget/UI.
++    m_rpiDjBrowserBridgeEnabled = std::getenv("RPI_DJ_BROWSER_BRIDGE") != nullptr;
++    if (m_rpiDjBrowserBridgeEnabled) {
++        QDir().mkpath(QStringLiteral("/run/rpi-dj"));
++        connect(m_pCoreServices->getLibrary().get(),
++                &Library::trackSelected,
++                this,
++                &MixxxMainWindow::rpiDjBrowserSelectionChanged);
++        connect(m_pCoreServices->getLibrary().get(),
++                &Library::loadTrackToPlayer,
++                this,
++                &MixxxMainWindow::rpiDjBrowserTrackLoaded);
++        // Emit an initial (empty) state immediately so a consumer never has
++        // to guess whether the bridge is alive before the first real
++        // selection change happens.
++        rpiDjWriteBrowserBridgeState();
++    }
++
+     // Turn on fullscreen mode
+     // if we were told to start in fullscreen mode on the command-line
+     // or if the user chose to always start in fullscreen mode.
+@@ -815,6 +847,130 @@
+                << static_cast<int>(result);
+ }
+
++namespace {
++
++// RPI-DJ appliance browser bridge (ticket B1): serialize the exact Track
++// object Mixxx's own library/selection model holds. Every field here comes
++// directly from the Track object already loaded by Mixxx's library/database
++// layer -- never derived from the filename, never fabricated when missing.
++QJsonObject rpiDjTrackToJson(const TrackPointer& pTrack) {
++    QJsonObject obj;
++    if (!pTrack) {
++        obj.insert(QStringLiteral("track_id"), QJsonValue());
++        obj.insert(QStringLiteral("location"), QJsonValue());
++        obj.insert(QStringLiteral("title"), QJsonValue());
++        obj.insert(QStringLiteral("artist"), QJsonValue());
++        obj.insert(QStringLiteral("duration_seconds"), QJsonValue());
++        obj.insert(QStringLiteral("bpm"), QJsonValue());
++        obj.insert(QStringLiteral("key"), QJsonValue());
++        return obj;
++    }
++    const TrackId id = pTrack->getId();
++    obj.insert(QStringLiteral("track_id"),
++            id.isValid() ? QJsonValue(static_cast<double>(id.toVariant().toLongLong()))
++                         : QJsonValue());
++    obj.insert(QStringLiteral("location"), pTrack->getLocation());
++    const QString title = pTrack->getTitle();
++    const QString artist = pTrack->getArtist();
++    obj.insert(QStringLiteral("title"), title.isEmpty() ? QJsonValue() : QJsonValue(title));
++    obj.insert(QStringLiteral("artist"), artist.isEmpty() ? QJsonValue() : QJsonValue(artist));
++    obj.insert(QStringLiteral("duration_seconds"), pTrack->getDuration());
++    const double bpm = pTrack->getBpm();
++    obj.insert(QStringLiteral("bpm"), bpm > 0.0 ? QJsonValue(bpm) : QJsonValue());
++    const QString keyText = pTrack->getKeyText();
++    obj.insert(QStringLiteral("key"), keyText.isEmpty() ? QJsonValue() : QJsonValue(keyText));
++    return obj;
++}
++
++QString rpiDjFocusWidgetToString(FocusWidget focus) {
++    switch (focus) {
++    case FocusWidget::None:
++        return QStringLiteral("none");
++    case FocusWidget::Searchbar:
++        return QStringLiteral("searchbar");
++    case FocusWidget::Sidebar:
++        return QStringLiteral("sidebar");
++    case FocusWidget::TracksTable:
++        return QStringLiteral("tracks_table");
++    case FocusWidget::ContextMenu:
++        return QStringLiteral("context_menu");
++    case FocusWidget::Dialog:
++        return QStringLiteral("dialog");
++    case FocusWidget::Unknown:
++    case FocusWidget::Count:
++    default:
++        return QStringLiteral("unknown");
++    }
++}
++
++} // namespace
++
++void MixxxMainWindow::rpiDjBrowserSelectionChanged(TrackPointer pTrack) {
++    m_rpiDjBrowserSelectedTrack = pTrack;
++    rpiDjWriteBrowserBridgeState();
++}
++
++void MixxxMainWindow::rpiDjBrowserTrackLoaded(
++        TrackPointer pTrack, const QString& group, bool play) {
++    // This slot is connected to the exact same Library::loadTrackToPlayer
++    // signal that PlayerManager::slotLoadTrackToPlayer consumes to perform
++    // the real deck load (see library/library.cpp and mixer/playermanager.cpp
++    // in the pristine source). Recording what arrives here -- rather than
++    // re-deriving a track from a path -- is what lets a consumer verify that
++    // the track it saw as "selected" is the literal object that got loaded.
++    m_rpiDjBrowserLastLoadGroup = group;
++    m_rpiDjBrowserLastLoadedTrack = pTrack;
++    m_rpiDjBrowserLastLoadPlay = play;
++    m_rpiDjBrowserLastLoadAtMs = QDateTime::currentMSecsSinceEpoch();
++    rpiDjWriteBrowserBridgeState();
++}
++
++void MixxxMainWindow::rpiDjWriteBrowserBridgeState() {
++    if (!m_rpiDjBrowserBridgeEnabled) {
++        return;
++    }
++
++    QJsonObject stateObj;
++    stateObj.insert(QStringLiteral("schema_version"), 1);
++    stateObj.insert(QStringLiteral("updated_at_ms"),
++            static_cast<double>(QDateTime::currentMSecsSinceEpoch()));
++    stateObj.insert(QStringLiteral("focus_pane"),
++            rpiDjFocusWidgetToString(m_pCoreServices->getLibrary()
++                                                     ? m_pCoreServices->getLibrary()
++                                                               ->getFocusedWidget()
++                                                     : FocusWidget::Unknown));
++    stateObj.insert(QStringLiteral("selected_track"),
++            rpiDjTrackToJson(m_rpiDjBrowserSelectedTrack));
++
++    QJsonObject lastLoad;
++    if (m_rpiDjBrowserLastLoadedTrack) {
++        lastLoad.insert(QStringLiteral("group"), m_rpiDjBrowserLastLoadGroup);
++        lastLoad.insert(QStringLiteral("play"), m_rpiDjBrowserLastLoadPlay);
++        lastLoad.insert(QStringLiteral("at_ms"),
++                static_cast<double>(m_rpiDjBrowserLastLoadAtMs));
++        lastLoad.insert(QStringLiteral("track"),
++                rpiDjTrackToJson(m_rpiDjBrowserLastLoadedTrack));
++        stateObj.insert(QStringLiteral("last_load"), lastLoad);
++    } else {
++        stateObj.insert(QStringLiteral("last_load"), QJsonValue());
++    }
++
++    // QSaveFile writes to a sibling temp file and renames it into place on
++    // commit, so a concurrent reader (the external browser process) never
++    // observes a partially-written file. This is the only writer of this
++    // path; the pre-existing diagnostic tool's own
++    // /run/rpi-dj/browser-state.json is a separate file and is untouched.
++    QSaveFile stateFile(QStringLiteral("/run/rpi-dj/mixxx-browser-bridge.json"));
++    if (stateFile.open(QIODevice::WriteOnly | QIODevice::Truncate)) {
++        stateFile.write(QJsonDocument(stateObj).toJson(QJsonDocument::Compact));
++        if (!stateFile.commit()) {
++            qWarning() << "RPI-DJ: failed to commit browser bridge state file";
++        }
++    } else {
++        qWarning() << "RPI-DJ: failed to open browser bridge state file for writing";
++    }
++}
++
+ void MixxxMainWindow::slotUpdateWindowTitle(TrackPointer pTrack) {
+     QString appTitle = VersionStore::applicationName();
+     QString filePath;

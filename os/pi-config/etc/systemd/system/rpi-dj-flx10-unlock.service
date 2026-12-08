@@ -1,0 +1,13 @@
+[Unit]
+Description=RPi-DJ: DDJ-FLX10 vendor audio unlock (runs on every FLX-10 USB add)
+# Started by /etc/udev/rules.d/91-rpi-dj-flx10.rules. Writes /run/rpi-dj/flx10-ready; mixxx_resident.py waits for it.
+StartLimitIntervalSec=60
+StartLimitBurst=5
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /usr/local/libexec/rpi-dj/flx10_unlock.py
+# a failed unlock (device mid-enumeration) is retried
+Restart=on-failure
+RestartSec=2
+TimeoutStartSec=30

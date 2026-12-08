@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://rpi-dj.local/schema/mixxx-browser-bridge-1.json",
+  "title": "RPi-DJ Mixxx browser bridge state (ticket B1)",
+  "description": "Schema for /run/rpi-dj/mixxx-browser-bridge.json, written only by the patched Mixxx process itself (patches/mixxx/0003-rpi-dj-browser-bridge.patch) when RPI_DJ_BROWSER_BRIDGE is set. Every field is sourced directly from Mixxx's own Library/Track model objects via the existing Library::trackSelected and Library::loadTrackToPlayer signals -- never derived from a filename or guessed. This is a separate file from the pre-existing diagnostic tool's own /run/rpi-dj/browser-state.json and has exactly one writer.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "updated_at_ms", "focus_pane", "selected_track", "last_load"],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "updated_at_ms": {
+      "type": "number",
+      "minimum": 0,
+      "description": "Milliseconds since Unix epoch (QDateTime::currentMSecsSinceEpoch()) when this file was last committed."
+    },
+    "focus_pane": {
+      "type": "string",
+      "enum": ["none", "searchbar", "sidebar", "tracks_table", "context_menu", "dialog", "unknown"],
+      "description": "String form of Mixxx's own library/library_decl.h FocusWidget enum, read via the new Library::getFocusedWidget() accessor."
+    },
+    "selected_track": {
+      "$ref": "#/$defs/track"
+    },
+    "last_load": {
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["group", "play", "at_ms", "track"],
+          "properties": {
+            "group": {
+              "type": "string",
+              "pattern": "^\\[(Channel|Sampler|PreviewDeck)[0-9]+\\]$",
+              "description": "The exact Mixxx player group this track was loaded to, as received verbatim on Library::loadTrackToPlayer -- never synthesized."
+            },
+            "play": { "type": "boolean" },
+            "at_ms": { "type": "number", "minimum": 0 },
+            "track": { "$ref": "#/$defs/track" }
+          }
+        }
+      ],
+      "description": "Null until the first real load; set only from the Library::loadTrackToPlayer signal, i.e. only after Mixxx itself has actually performed (or is performing) a load -- never on selection alone."
+    }
+  },
+  "$defs": {
+    "track": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["track_id", "location", "title", "artist", "duration_seconds", "bpm", "key"],
+      "properties": {
+        "track_id": {
+          "oneOf": [
+            { "type": "number", "minimum": 0 },
+            { "type": "null" }
+          ],
+          "description": "Mixxx's internal numeric TrackId (database primary key), never a filesystem-derived identifier."
+        },
+        "location": {
+          "oneOf": [
+            { "type": "string", "minLength": 1 },
+            { "type": "null" }
+          ],
+          "description": "Absolute file path from Track::getLocation(), not a path guessed from UI state."
+        },
+        "title": {
+          "oneOf": [
+            { "type": "string", "minLength": 1 },
+            { "type": "null" }
+          ],
+          "description": "Real tag metadata from Track::getTitle(); null (never a filename guess) when empty."
+        },
+        "artist": {
+          "oneOf": [
+            { "type": "string", "minLength": 1 },
+            { "type": "null" }
+          ]
+        },
+        "duration_seconds": {
+          "oneOf": [
+            { "type": "number", "minimum": 0 },
+            { "type": "null" }
+          ]
+        },
+        "bpm": {
+          "oneOf": [
+            { "type": "number", "exclusiveMinimum": 0 },
+            { "type": "null" }
+          ]
+        },
+        "key": {
+          "oneOf": [
+            { "type": "string", "minLength": 1 },
+            { "type": "null" }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+[Unit]
+Description=RPi-DJ jog screen waveforms (DDJ-FLX10 HID interface 5 only; never in the audio path)
+After=rpi-dj-core.service
+
+[Service]
+User=dj
+Group=dj
+ExecStart=/usr/bin/python3 -u /opt/rpi-dj/jogd/rpidj_jogd.py
+Restart=always
+RestartSec=2
+# Below Mixxx/core in priority and capped, so it can never starve audio.
+Nice=5
+CPUQuota=30%
+MemoryMax=80M
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,2456 @@
+<?xml version='1.0' encoding='utf-8'?>
+<MixxxControllerPreset mixxxVersion="2.6.0+" schemaVersion="1">
+    <info>
+        <name>Pioneer DDJ-FLX10</name>
+        <author>Lougazi(AKA Sweet Lou)</author>
+        <description>All controls xml functional except jog wheels, pads, displays, etc... that need script. They were to be in the script only as to keep down xml size ideally
+        I tried to keep as many of the controls on the xml as possible to utilize builtin Mixxx control system</description>
+        <forums>Mentioned in Reddit and Mixxx forum, experimental. </forums>
+        <wiki>No wiki yet</wiki>
+    </info>
+    <controller id="DDJ-FLX10">
+        <scriptfiles>
+            <file filename="Pioneer-DDJ-FLX10-script.js" functionprefix="DDJFLX10"/>
+        </scriptfiles>
+        <controls>
+            <control>
+                <group>[Channel1]</group>
+                <key>rate</key>
+                <description>TEMPO (DECK1) - fader - Tempo control MSB</description>
+                <status>0xB0</status>
+                <midino>0x00</midino>
+                <options>
+
+                    <fourteen-bit-msb/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>rate</key>
+                <description>TEMPO (DECK2) - fader - Tempo control MSB</description>
+                <status>0xB1</status>
+                <midino>0x00</midino>
+                <options>
+                    <fourteen-bit-msb/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>rate</key>
+                <description>TEMPO (DECK3) - fader - Tempo control MSB</description>
+                <status>0xB2</status>
+                <midino>0x00</midino>
+                <options>
+                    <fourteen-bit-msb/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>rate</key>
+                <description>TEMPO (DECK4) - fader - Tempo control MSB</description>
+                <status>0xB3</status>
+                <midino>0x00</midino>
+                <options>
+                    <fourteen-bit-msb/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>pregain</key>
+                <description>CHAN 1 TRIM MSB</description>
+                <status>0xB0</status>
+                <midino>0x04</midino>
+                <options>
+                    <fourteen-bit-msb/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>pregain</key>
+                <description>TRIM MSB</description>
+                <status>0xB1</status>
+                <midino>0x04</midino>
+                <options>
+                    <fourteen-bit-msb/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>pregain</key>
+                <description>TRIM MSB</description>
+                <status>0xB2</status>
+                <midino>0x04</midino>
+                <options>
+                    <fourteen-bit-msb/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>pregain</key>
+                <description>TRIM MSB</description>
+                <status>0xB3</status>
+                <midino>0x04</midino>
+                <options>
+                    <fourteen-bit-msb/>
+                </options>
+            </control>
+            <control>
+                <group>[EqualizerRack1_[Channel1]_Effect1]</group>
+                <key>parameter3</key>
+                <description>CHAN 1 HI EQ MSB</description>
+                <status>0xB0</status>
+                <midino>0x07</midino>
+                <options>
+                    <fourteen-bit-msb/>
+                </options>
+            </control>
+            <control>
+                <group>[EqualizerRack1_[Channel2]_Effect1]</group>
+                <key>parameter3</key>
+                <description>CHAN 2 HI EQ MSB</description>
+                <status>0xB1</status>
+                <midino>0x07</midino>
+                <options>
+                    <fourteen-bit-msb/>
+                </options>
+            </control>
+            <control>
+                <group>[EqualizerRack1_[Channel3]_Effect1]</group>
+                <key>parameter3</key>
+                <description>CHAN 3 HI EQ MSB</description>
+                <status>0xB2</status>
+                <midino>0x07</midino>
+                <options>
+                    <fourteen-bit-msb/>
+                </options>
+            </control>
+            <control>
+                <group>[EqualizerRack1_[Channel4]_Effect1]</group>
+                <key>parameter3</key>
+                <description>CHAN 4 HI EQ MSB</description>
+                <status>0xB3</status>
+                <midino>0x07</midino>
+                <options>
+                    <fourteen-bit-msb/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>play</key>
+                <description>PLAY/PAUSE</description>
+                <status>0x90</status>
+                <midino>0x0B</midino>
+                <options>
+                    <button/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>play</key>
+                <description>PLAY/PAUSE</description>
+                <status>0x91</status>
+                <midino>0x0B</midino>
+                <options>
+                    <button/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>play</key>
+                <description>PLAY/PAUSE DECK3</description>
+                <status>0x92</status>
+                <midino>0x0B</midino>
+                <options>
+                    <button/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>play</key>
+                <description>PLAY/PAUSE DECK4</description>
+                <status>0x93</status>
+                <midino>0x0B</midino>
+                <options>
+                    <button/>
+                </options>
+            </control>
+            <control>
+                <group>[EqualizerRack1_[Channel1]_Effect1]</group>
+                <key>parameter2</key>
+                <description>CHAN 1 MID EQ MSB</description>
+                <status>0xB0</status>
+                <midino>0x0B</midino>
+                <options>
+                    <fourteen-bit-msb/>
+                </options>
+            </control>
+            <control>
+                <group>[EqualizerRack1_[Channel2]_Effect1]</group>
+                <key>parameter2</key>
+                <description>CHAN 2 MID EQ MSB</description>
+                <status>0xB1</status>
+                <midino>0x0B</midino>
+                <options>
+                    <fourteen-bit-msb/>
+                </options>
+            </control>
+            <control>
+                <group>[EqualizerRack1_[Channel3]_Effect1]</group>
+                <key>parameter2</key>
+                <description>CHAN 3 MID EQ MSB</description>
+                <status>0xB2</status>
+                <midino>0x0B</midino>
+                <options>
+                    <fourteen-bit-msb/>
+                </options>
+            </control>
+            <control>
+                <group>[EqualizerRack1_[Channel4]_Effect1]</group>
+                <key>parameter2</key>
+                <description>CHAN 4 MID EQ MSB</description>
+                <status>0xB3</status>
+                <midino>0x0B</midino>
+                <options>
+                    <fourteen-bit-msb/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>cue_default</key>
+                <description>CUE</description>
+                <status>0x90</status>
+                <midino>0x0C</midino>
+                <options>
+                    <button/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>cue_default</key>
+                <description>CUE</description>
+                <status>0x91</status>
+                <midino>0x0C</midino>
+                <options>
+                    <button/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>cue_default</key>
+                <description>CUE DECK3</description>
+                <status>0x92</status>
+                <midino>0x0C</midino>
+                <options>
+                    <button/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>cue_default</key>
+                <description>CUE DECK4</description>
+                <status>0x93</status>
+                <midino>0x0C</midino>
+                <options>
+                    <button/>
+                </options>
+            </control>
+            <control>
+                <group>[EqualizerRack1_[Channel1]_Effect1]</group>
+                <key>parameter1</key>
+                <description>CHAN 1 LOW EQ MSB</description>
+                <status>0xB0</status>
+                <midino>0x0F</midino>
+                <options>
+                    <fourteen-bit-msb/>
+                </options>
+            </control>
+            <control>
+                <group>[EqualizerRack1_[Channel2]_Effect1]</group>
+                <key>parameter1</key>
+                <description>CHAN 2 LOW EQ MSB</description>
+                <status>0xB1</status>
+                <midino>0x0F</midino>
+                <options>
+                    <fourteen-bit-msb/>
+                </options>
+            </control>
+            <control>
+                <group>[EqualizerRack1_[Channel3]_Effect1]</group>
+                <key>parameter1</key>
+                <description>CHAN 3 LOW EQ MSB</description>
+                <status>0xB2</status>
+                <midino>0x0F</midino>
+                <options>
+                    <fourteen-bit-msb/>
+                </options>
+            </control>
+            <control>
+                <group>[EqualizerRack1_[Channel4]_Effect1]</group>
+                <key>parameter1</key>
+                <description>CHAN 4 LOW EQ MSB</description>
+                <status>0xB3</status>
+                <midino>0x0F</midino>
+                <options>
+                    <fourteen-bit-msb/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>volume</key>
+                <description>CHAN 1 CHANNEL FADER 1 MSB</description>
+                <status>0xB0</status>
+                <midino>0x13</midino>
+                <options>
+                    <fourteen-bit-msb/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>volume</key>
+                <description>CHANNEL FADER 2 MSB</description>
+                <status>0xB1</status>
+                <midino>0x13</midino>
+                <options>
+                    <fourteen-bit-msb/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>volume</key>
+                <description>CHANNEL FADER 3 MSB</description>
+                <status>0xB2</status>
+                <midino>0x13</midino>
+                <options>
+                    <fourteen-bit-msb/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>volume</key>
+                <description>CHANNEL FADER 4 MSB</description>
+                <status>0xB3</status>
+                <midino>0x13</midino>
+                <options>
+                    <fourteen-bit-msb/>
+                </options>
+            </control>
+            <control>
+                <group>[QuickEffectRack1_[Channel1]]</group>
+                <key>super1</key>
+                <description>CHANNEL  1  COLOR FX/Filter knob   MSB</description>
+                <status>0xB0</status>
+                <midino>0x17</midino>
+                <options>
+                    <fourteen-bit-msb/>
+                </options>
+            </control>
+            <control>
+                <group>[QuickEffectRack1_[Channel2]]</group>
+                <key>super1</key>
+                <description>CHANNEL 2 COLOR FX/Filter knob MSB</description>
+                <status>0xB1</status>
+                <midino>0x17</midino>
+                <options>
+                    <fourteen-bit-msb/>
+                </options>
+            </control>
+            <control>
+                <group>[QuickEffectRack1_[Channel3]]</group>
+                <key>super1</key>
+                <description>CHANNEL 3 COLOR FX/Filter knob MSB</description>
+                <status>0xB2</status>
+                <midino>0x17</midino>
+                <options>
+                    <fourteen-bit-msb/>
+                </options>
+            </control>
+            <control>
+                <group>[QuickEffectRack1_[Channel4]]</group>
+                <key>super1</key>
+                <description>COLOR FX/Filter knob   MSB</description>
+                <status>0xB3</status>
+                <midino>0x1A</midino>
+                <options>
+                    <fourteen-bit-msb/>
+                </options>
+            </control>
+            <!-- ============================================ -->
+            <!-- === QUICK EFFECTS - COMPLETE MAPPING === -->
+            <!-- ============================================ -->
+            <!-- Quick Effects Enable/Disable Toggles -->
+            <control>
+                <group>[QuickEffectRack1_[Channel1]]</group>
+                <key>enabled</key>
+                <description>QUICK EFFECT ENABLE (DECK1) - toggle</description>
+                <status>0x90</status>
+                <midino>0x18</midino>
+                <options>
+                    <button/>
+                </options>
+            </control>
+            <control>
+                <group>[QuickEffectRack1_[Channel2]]</group>
+                <key>enabled</key>
+                <description>QUICK EFFECT ENABLE (DECK2) - toggle</description>
+                <status>0x91</status>
+                <midino>0x18</midino>
+                <options>
+                    <button/>
+                </options>
+            </control>
+            <control>
+                <group>[QuickEffectRack1_[Channel3]]</group>
+                <key>enabled</key>
+                <description>QUICK EFFECT ENABLE (DECK3) - toggle</description>
+                <status>0x92</status>
+                <midino>0x18</midino>
+                <options>
+                    <button/>
+                </options>
+            </control>
+            <control>
+                <group>[QuickEffectRack1_[Channel4]]</group>
+                <key>enabled</key>
+                <description>QUICK EFFECT ENABLE (DECK4) - toggle</description>
+                <status>0x93</status>
+                <midino>0x18</midino>
+                <options>
+                    <button/>
+                </options>
+            </control>
+            
+            <!-- Quick Effects Parameter 1 (Knob) -->
+            <control>
+                <group>[QuickEffectRack1_[Channel1]]</group>
+                <key>parameter1</key>
+                <description>QUICK EFFECT PARAM1 (DECK1) - knob MSB</description>
+                <status>0xB0</status>
+                <midino>0x11</midino>
+                <options>
+                    <fourteen-bit-msb/>
+                </options>
+            </control>
+            <control>
+                <group>[QuickEffectRack1_[Channel2]]</group>
+                <key>parameter1</key>
+                <description>QUICK EFFECT PARAM1 (DECK2) - knob MSB</description>
+                <status>0xB1</status>
+                <midino>0x11</midino>
+                <options>
+                    <fourteen-bit-msb/>
+                </options>
+            </control>
+            <control>
+                <group>[QuickEffectRack1_[Channel3]]</group>
+                <key>parameter1</key>
+                <description>QUICK EFFECT PARAM1 (DECK3) - knob MSB</description>
+                <status>0xB2</status>
+                <midino>0x11</midino>
+                <options>
+                    <fourteen-bit-msb/>
+                </options>
+            </control>
+            <control>
+                <group>[QuickEffectRack1_[Channel4]]</group>
+                <key>parameter1</key>
+                <description>QUICK EFFECT PARAM1 (DECK4) - knob MSB</description>
+                <status>0xB3</status>
+                <midino>0x11</midino>
+                <options>
+                    <fourteen-bit-msb/>
+                </options>
+            </control>
+            
+            <!-- Quick Effects Parameter 2 (Knob) -->
+            <control>
+                <group>[QuickEffectRack1_[Channel1]]</group>
+                <key>parameter2</key>
+                <description>QUICK EFFECT PARAM2 (DECK1) - knob MSB</description>
+                <status>0xB0</status>
+                <midino>0x12</midino>
+                <options>
+                    <fourteen-bit-msb/>
+                </options>
+            </control>
+            <control>
+                <group>[QuickEffectRack1_[Channel2]]</group>
+                <key>parameter2</key>
+                <description>QUICK EFFECT PARAM2 (DECK2) - knob MSB</description>
+                <status>0xB1</status>
+                <midino>0x12</midino>
+                <options>
+                    <fourteen-bit-msb/>
+                </options>
+            </control>
+            <control>
+                <group>[QuickEffectRack1_[Channel3]]</group>
+                <key>parameter2</key>
+                <description>QUICK EFFECT PARAM2 (DECK3) - knob MSB</description>
+                <status>0xB2</status>
+                <midino>0x12</midino>
+                <options>
+                    <fourteen-bit-msb/>
+                </options>
+            </control>
+            <control>
+                <group>[QuickEffectRack1_[Channel4]]</group>
+                <key>parameter2</key>
+                <description>QUICK EFFECT PARAM2 (DECK4) - knob MSB</description>
+                <status>0xB3</status>
+                <midino>0x12</midino>
+                <options>
+                    <fourteen-bit-msb/>
+                </options>
+            </control>
+            
+            <!-- Quick Effects Mix/Wet-Dry -->
+            <control>
+                <group>[QuickEffectRack1_[Channel1]]</group>
+                <key>mix</key>
+                <description>QUICK EFFECT MIX (DECK1) - wet/dry balance</description>
+                <status>0xB0</status>
+                <midino>0x13</midino>
+                <options>
+                    <fourteen-bit-msb/>
+                </options>
+            </control>
+            <control>
+                <group>[QuickEffectRack1_[Channel2]]</group>
+                <key>mix</key>
+                <description>QUICK EFFECT MIX (DECK2) - wet/dry balance</description>
+                <status>0xB1</status>
+                <midino>0x13</midino>
+                <options>
+                    <fourteen-bit-msb/>
+                </options>
+            </control>
+            <control>
+                <group>[QuickEffectRack1_[Channel3]]</group>
+                <key>mix</key>
+                <description>QUICK EFFECT MIX (DECK3) - wet/dry balance</description>
+                <status>0xB2</status>
+                <midino>0x13</midino>
+                <options>
+                    <fourteen-bit-msb/>
+                </options>
+            </control>
+            <control>
+                <group>[QuickEffectRack1_[Channel4]]</group>
+                <key>mix</key>
+                <description>QUICK EFFECT MIX (DECK4) - wet/dry balance</description>
+                <status>0xB3</status>
+                <midino>0x13</midino>
+                <options>
+                    <fourteen-bit-msb/>
+                </options>
+            </control>
+            
+            <!-- ============================================ -->
+            <!-- === STEMS - VOLUME CONTROLS === -->
+            <!-- ============================================ -->
+            <!-- Stems Volume per Channel (if Mixxx 2.6+ supports) -->
+            <control>
+                <group>[Stem1_Channel1]</group>
+                <key>volume</key>
+                <description>STEMS VOLUME 1 (DECK1) - fader MSB</description>
+                <status>0xB0</status>
+                <midino>0x18</midino>
+                <options>
+                    <fourteen-bit-msb/>
+                </options>
+            </control>
+            <control>
+                <group>[Stem2_Channel1]</group>
+                <key>volume</key>
+                <description>STEMS VOLUME 2 (DECK1) - fader MSB</description>
+                <status>0xB0</status>
+                <midino>0x19</midino>
+                <options>
+                    <fourteen-bit-msb/>
+                </options>
+            </control>
+            <control>
+                <group>[Stem3_Channel1]</group>
+                <key>volume</key>
+                <description>STEMS VOLUME 3 (DECK1) - fader MSB</description>
+                <status>0xB0</status>
+                <midino>0x1A</midino>
+                <options>
+                    <fourteen-bit-msb/>
+                </options>
+            </control>
+            <control>
+                <group>[Stem4_Channel1]</group>
+                <key>volume</key>
+                <description>STEMS VOLUME 4 (DECK1) - fader MSB</description>
+                <status>0xB0</status>
+                <midino>0x1B</midino>
+                <options>
+                    <fourteen-bit-msb/>
+                </options>
+            </control>
+            
+            <!-- Stems Volume for Deck 2 -->
+            <control>
+                <group>[Stem1_Channel2]</group>
+                <key>volume</key>
+                <description>STEMS VOLUME 1 (DECK2) - fader MSB</description>
+                <status>0xB1</status>
+                <midino>0x18</midino>
+                <options>
+                    <fourteen-bit-msb/>
+                </options>
+            </control>
+            <control>
+                <group>[Stem2_Channel2]</group>
+                <key>volume</key>
+                <description>STEMS VOLUME 2 (DECK2) - fader MSB</description>
+                <status>0xB1</status>
+                <midino>0x19</midino>
+                <options>
+                    <fourteen-bit-msb/>
+                </options>
+            </control>
+            <control>
+                <group>[Stem3_Channel2]</group>
+                <key>volume</key>
+                <description>STEMS VOLUME 3 (DECK2) - fader MSB</description>
+                <status>0xB1</status>
+                <midino>0x1A</midino>
+                <options>
+                    <fourteen-bit-msb/>
+                </options>
+            </control>
+            <control>
+                <group>[Stem4_Channel2]</group>
+                <key>volume</key>
+                <description>STEMS VOLUME 4 (DECK2) - fader MSB</description>
+                <status>0xB1</status>
+                <midino>0x1B</midino>
+                <options>
+                    <fourteen-bit-msb/>
+                </options>
+            </control>
+            
+            <!-- Stems Volume for Deck 3 -->
+            <control>
+                <group>[Stem1_Channel3]</group>
+                <key>volume</key>
+                <description>STEMS VOLUME 1 (DECK3) - fader MSB</description>
+                <status>0xB2</status>
+                <midino>0x18</midino>
+                <options>
+                    <fourteen-bit-msb/>
+                </options>
+            </control>
+            <control>
+                <group>[Stem2_Channel3]</group>
+                <key>volume</key>
+                <description>STEMS VOLUME 2 (DECK3) - fader MSB</description>
+                <status>0xB2</status>
+                <midino>0x19</midino>
+                <options>
+                    <fourteen-bit-msb/>
+                </options>
+            </control>
+            <control>
+                <group>[Stem3_Channel3]</group>
+                <key>volume</key>
+                <description>STEMS VOLUME 3 (DECK3) - fader MSB</description>
+                <status>0xB2</status>
+                <midino>0x1A</midino>
+                <options>
+                    <fourteen-bit-msb/>
+                </options>
+            </control>
+            <control>
+                <group>[Stem4_Channel3]</group>
+                <key>volume</key>
+                <description>STEMS VOLUME 4 (DECK3) - fader MSB</description>
+                <status>0xB2</status>
+                <midino>0x1B</midino>
+                <options>
+                    <fourteen-bit-msb/>
+                </options>
+            </control>
+            
+            <!-- Stems Volume for Deck 4 -->
+            <control>
+                <group>[Stem1_Channel4]</group>
+                <key>volume</key>
+                <description>STEMS VOLUME 1 (DECK4) - fader MSB</description>
+                <status>0xB3</status>
+                <midino>0x18</midino>
+                <options>
+                    <fourteen-bit-msb/>
+                </options>
+            </control>
+            <control>
+                <group>[Stem2_Channel4]</group>
+                <key>volume</key>
+                <description>STEMS VOLUME 2 (DECK4) - fader MSB</description>
+                <status>0xB3</status>
+                <midino>0x19</midino>
+                <options>
+                    <fourteen-bit-msb/>
+                </options>
+            </control>
+            <control>
+                <group>[Stem3_Channel4]</group>
+                <key>volume</key>
+                <description>STEMS VOLUME 3 (DECK4) - fader MSB</description>
+                <status>0xB3</status>
+                <midino>0x1A</midino>
+                <options>
+                    <fourteen-bit-msb/>
+                </options>
+            </control>
+            <control>
+                <group>[Stem4_Channel4]</group>
+                <key>volume</key>
+                <description>STEMS VOLUME 4 (DECK4) - fader MSB</description>
+                <status>0xB3</status>
+                <midino>0x1B</midino>
+                <options>
+                    <fourteen-bit-msb/>
+                </options>
+            </control>
+            
+            <control>
+                <group>[Channel1]</group>
+                <key>DDJFLX10.jogInputHandler</key>
+                <description>JOG PLATTER +SHIFT (DECK1) - rotate</description>
+                <status>0xB0</status>
+                <midino>0x1F</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>DDJFLX10.jogInputHandler</key>
+                <description>JOG PLATTER +SHIFT (DECK2) - rotate</description>
+                <status>0xB1</status>
+                <midino>0x1F</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>DDJFLX10.jogInputHandler</key>
+                <description>JOG PLATTER +SHIFT (DECK3) - rotate</description>
+                <status>0xB2</status>
+                <midino>0x1F</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>DDJFLX10.jogInputHandler</key>
+                <description>JOG PLATTER +SHIFT (DECK4) - rotate</description>
+                <status>0xB3</status>
+                <midino>0x1F</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Master]</group>
+                <key>crossfader</key>
+                <description>CROSSFADER - slider</description>
+                <status>0xB6</status>
+                <midino>0x1F</midino>
+                <options>
+                    <fourteen-bit-msb/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>rate</key>
+                <description>TEMPO (DECK1) - fader - Tempo control LSB</description>
+                <status>0xB0</status>
+                <midino>0x20</midino>
+                <options>
+                    <fourteen-bit-lsb/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>rate</key>
+                <description>TEMPO (DECK2) - fader - Tempo control LSB</description>
+                <status>0xB1</status>
+                <midino>0x20</midino>
+                <options>
+                    <fourteen-bit-lsb/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>rate</key>
+                <description>TEMPO (DECK3) - fader - Tempo control LSB</description>
+                <status>0xB2</status>
+                <midino>0x20</midino>
+                <options>
+                    <fourteen-bit-lsb/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>rate</key>
+                <description>TEMPO (DECK4) - fader - Tempo control LSB</description>
+                <status>0xB3</status>
+                <midino>0x20</midino>
+                <options>
+                    <fourteen-bit-lsb/>
+                </options>
+            </control>
+            <!-- TEMPO RESET -->
+            <control>
+                <group>[Channel1]</group>
+                <key>rate_set_default</key>
+                <description>TEMPO RESET (DECK1)</description>
+                <status>0x90</status>
+                <midino>0x41</midino>
+                <options>
+                    <button/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>rate_set_default</key>
+                <description>TEMPO RESET (DECK2)</description>
+                <status>0x91</status>
+                <midino>0x41</midino>
+                <options>
+                    <button/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>rate_set_default</key>
+                <description>TEMPO RESET (DECK3)</description>
+                <status>0x92</status>
+                <midino>0x41</midino>
+                <options>
+                    <button/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>rate_set_default</key>
+                <description>TEMPO RESET (DECK4)</description>
+                <status>0x93</status>
+                <midino>0x41</midino>
+                <options>
+                    <button/>
+                </options>
+            </control>
+            <!-- TEMPO RANGE (Shift + Tempo Reset) -->
+<control>
+    <group>[Channel1]</group>
+    <key>DDJFLX10.cycleTempoRange</key>
+    <description>TEMPO RANGE (DECK1)</description>
+    <status>0x90</status>
+    <midino>0x60</midino>
+    <options>
+        <script-binding/>
+    </options>
+</control>
+<control>
+    <group>[Channel2]</group>
+    <key>DDJFLX10.cycleTempoRange</key>
+    <description>TEMPO RANGE (DECK2)</description>
+    <status>0x91</status>
+    <midino>0x60</midino>
+    <options>
+        <script-binding/>
+    </options>
+</control>
+<control>
+    <group>[Channel3]</group>
+    <key>DDJFLX10.cycleTempoRange</key>
+    <description>TEMPO RANGE (DECK3)</description>
+    <status>0x92</status>
+    <midino>0x60</midino>
+    <options>
+        <script-binding/>
+    </options>
+</control>
+<control>
+    <group>[Channel4]</group>
+    <key>DDJFLX10.cycleTempoRange</key>
+    <description>TEMPO RANGE (DECK4)</description>
+    <status>0x93</status>
+    <midino>0x60</midino>
+    <options>
+        <script-binding/>
+    </options>
+</control>
+
+            <!-- ==================== BEAT SYNC ==================== -->
+            <control>
+                <group>[Channel1]</group>
+                <key>sync_enabled</key>
+                <description>BEAT SYNC (DECK1)</description>
+                <status>0x90</status>
+                <midino>0x58</midino>
+                <options><button/></options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>sync_enabled</key>
+                <description>BEAT SYNC (DECK2)</description>
+                <status>0x91</status>
+                <midino>0x58</midino>
+                <options><button/></options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>sync_enabled</key>
+                <description>BEAT SYNC (DECK3)</description>
+                <status>0x92</status>
+                <midino>0x58</midino>
+                <options><button/></options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>sync_enabled</key>
+                <description>BEAT SYNC (DECK4)</description>
+                <status>0x93</status>
+                <midino>0x58</midino>
+                <options><button/></options>
+            </control>
+
+            <!-- Sync Master (Long Press) -->
+            <control>
+                <group>[Channel1]</group>
+                <key>sync_leader</key>
+                <description>SYNC MASTER (DECK1)</description>
+                <status>0x90</status>
+                <midino>0x78</midino>
+                <options><button/></options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>sync_leader</key>
+                <description>SYNC MASTER (DECK2)</description>
+                <status>0x91</status>
+                <midino>0x78</midino>
+                <options><button/></options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>sync_leader</key>
+                <description>SYNC MASTER (DECK3)</description>
+                <status>0x92</status>
+                <midino>0x78</midino>
+                <options><button/></options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>sync_leader</key>
+                <description>SYNC MASTER (DECK4)</description>
+                <status>0x93</status>
+                <midino>0x78</midino>
+                <options><button/></options>
+            </control>
+
+            <!-- ==================== LOOPS ==================== -->
+            <!-- Loop In -->
+            <control>
+                <group>[Channel1]</group>
+                <key>loop_in</key>
+                <description>LOOP IN (DECK1)</description>
+                <status>0x90</status>
+                <midino>0x10</midino>
+                <options><button/></options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>loop_in</key>
+                <description>LOOP IN (DECK2)</description>
+                <status>0x91</status>
+                <midino>0x10</midino>
+                <options><button/></options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>loop_in</key>
+                <description>LOOP IN (DECK3)</description>
+                <status>0x92</status>
+                <midino>0x10</midino>
+                <options><button/></options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>loop_in</key>
+                <description>LOOP IN (DECK4)</description>
+                <status>0x93</status>
+                <midino>0x10</midino>
+                <options><button/></options>
+            </control>
+
+            <!-- Loop Out -->
+            <control>
+                <group>[Channel1]</group>
+                <key>loop_out</key>
+                <description>LOOP OUT (DECK1)</description>
+                <status>0x90</status>
+                <midino>0x11</midino>
+                <options><button/></options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>loop_out</key>
+                <description>LOOP OUT (DECK2)</description>
+                <status>0x91</status>
+                <midino>0x11</midino>
+                <options><button/></options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>loop_out</key>
+                <description>LOOP OUT (DECK3)</description>
+                <status>0x92</status>
+                <midino>0x11</midino>
+                <options><button/></options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>loop_out</key>
+                <description>LOOP OUT (DECK4)</description>
+                <status>0x93</status>
+                <midino>0x11</midino>
+                <options><button/></options>
+            </control>
+
+            <!-- Loop Halve (Shift + Loop In) -->
+            <control>
+                <group>[Channel1]</group>
+                <key>loop_halve</key>
+                <description>LOOP HALVE (DECK1)</description>
+                <status>0x90</status>
+                <midino>0x4C</midino>
+                <options><button/></options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>loop_halve</key>
+                <description>LOOP HALVE (DECK2)</description>
+                <status>0x91</status>
+                <midino>0x4C</midino>
+                <options><button/></options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>loop_halve</key>
+                <description>LOOP HALVE (DECK3)</description>
+                <status>0x92</status>
+                <midino>0x4C</midino>
+                <options><button/></options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>loop_halve</key>
+                <description>LOOP HALVE (DECK4)</description>
+                <status>0x93</status>
+                <midino>0x4C</midino>
+                <options><button/></options>
+            </control>
+
+            <!-- Loop Double (Shift + Loop Out) -->
+            <control>
+                <group>[Channel1]</group>
+                <key>loop_double</key>
+                <description>LOOP DOUBLE (DECK1)</description>
+                <status>0x90</status>
+                <midino>0x4D</midino>
+                <options><button/></options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>loop_double</key>
+                <description>LOOP DOUBLE (DECK2)</description>
+                <status>0x91</status>
+                <midino>0x4D</midino>
+                <options><button/></options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>loop_double</key>
+                <description>LOOP DOUBLE (DECK3)</description>
+                <status>0x92</status>
+                <midino>0x4D</midino>
+                <options><button/></options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>loop_double</key>
+                <description>LOOP DOUBLE (DECK4)</description>
+                <status>0x93</status>
+                <midino>0x4D</midino>
+                <options><button/></options>
+            </control>
+
+            <!-- Reloop/Exit (4 Beat button) -->
+            <control>
+                <group>[Channel1]</group>
+                <key>reloop_toggle</key>
+                <description>RELOOP/EXIT (DECK1)</description>
+                <status>0x90</status>
+                <midino>0x14</midino>
+                <options><button/></options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>reloop_toggle</key>
+                <description>RELOOP/EXIT (DECK2)</description>
+                <status>0x91</status>
+                <midino>0x14</midino>
+                <options><button/></options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>reloop_toggle</key>
+                <description>RELOOP/EXIT (DECK3)</description>
+                <status>0x92</status>
+                <midino>0x14</midino>
+                <options><button/></options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>reloop_toggle</key>
+                <description>RELOOP/EXIT (DECK4)</description>
+                <status>0x93</status>
+                <midino>0x14</midino>
+                <options><button/></options>
+            </control>
+
+            <!-- ==================== SLIP ==================== -->
+            <control>
+                <group>[Channel1]</group>
+                <key>slip_enabled</key>
+                <description>SLIP (DECK1)</description>
+                <status>0x90</status>
+                <midino>0x40</midino>
+                <options><button/></options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>slip_enabled</key>
+                <description>SLIP (DECK2)</description>
+                <status>0x91</status>
+                <midino>0x40</midino>
+                <options><button/></options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>slip_enabled</key>
+                <description>SLIP (DECK3)</description>
+                <status>0x92</status>
+                <midino>0x40</midino>
+                <options><button/></options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>slip_enabled</key>
+                <description>SLIP (DECK4)</description>
+                <status>0x93</status>
+                <midino>0x40</midino>
+                <options><button/></options>
+            </control>
+
+            <!-- ==================== REVERSE ==================== -->
+            <!-- Slip Reverse (momentary) -->
+            <control>
+                <group>[Channel1]</group>
+                <key>reverseroll</key>
+                <description>SLIP REVERSE (DECK1)</description>
+                <status>0x90</status>
+                <midino>0x15</midino>
+                <options><normal/></options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>reverseroll</key>
+                <description>SLIP REVERSE (DECK2)</description>
+                <status>0x91</status>
+                <midino>0x15</midino>
+                <options><normal/></options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>reverseroll</key>
+                <description>SLIP REVERSE (DECK3)</description>
+                <status>0x92</status>
+                <midino>0x15</midino>
+                <options><normal/></options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>reverseroll</key>
+                <description>SLIP REVERSE (DECK4)</description>
+                <status>0x93</status>
+                <midino>0x15</midino>
+                <options><normal/></options>
+            </control>
+
+            <!-- Reverse Toggle (Shift + Slip Reverse) -->
+            <control>
+                <group>[Channel1]</group>
+                <key>reverse</key>
+                <description>REVERSE (DECK1)</description>
+                <status>0x90</status>
+                <midino>0x38</midino>
+                <options><button/></options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>reverse</key>
+                <description>REVERSE (DECK2)</description>
+                <status>0x91</status>
+                <midino>0x38</midino>
+                <options><button/></options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>reverse</key>
+                <description>REVERSE (DECK3)</description>
+                <status>0x92</status>
+                <midino>0x38</midino>
+                <options><button/></options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>reverse</key>
+                <description>REVERSE (DECK4)</description>
+                <status>0x93</status>
+                <midino>0x38</midino>
+                <options><button/></options>
+            </control>
+
+            <control>
+                <group>[Channel1]</group>
+                <key>DDJFLX10.jogInputHandler</key>
+                <description>JOG WHEEL SIDE (DECK1) - rotate</description>
+                <status>0xB0</status>
+                <midino>0x21</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>DDJFLX10.jogInputHandler</key>
+                <description>JOG WHEEL SIDE (DECK2) - rotate</description>
+                <status>0xB1</status>
+                <midino>0x21</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>DDJFLX10.jogInputHandler</key>
+                <description>JOG WHEEL SIDE (DECK3) - rotate</description>
+                <status>0xB2</status>
+                <midino>0x21</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>DDJFLX10.jogInputHandler</key>
+                <description>JOG WHEEL SIDE (DECK4) - rotate</description>
+                <status>0xB3</status>
+                <midino>0x21</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>DDJFLX10.jogInputHandler</key>
+                <description>JOG PLATTER Vinyl On (DECK1) - rotate</description>
+                <status>0xB0</status>
+                <midino>0x22</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>DDJFLX10.jogInputHandler</key>
+                <description>JOG PLATTER Vinyl On (DECK2) - rotate</description>
+                <status>0xB1</status>
+                <midino>0x22</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>DDJFLX10.jogInputHandler</key>
+                <description>JOG PLATTER Vinyl On (DECK3) - rotate</description>
+                <status>0xB2</status>
+                <midino>0x22</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>DDJFLX10.jogInputHandler</key>
+                <description>JOG PLATTER Vinyl On (DECK4) - rotate</description>
+                <status>0xB3</status>
+                <midino>0x22</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>DDJFLX10.jogInputHandler</key>
+                <description>JOG PLATTER Vinyl Off (DECK1) - rotate</description>
+                <status>0xB0</status>
+                <midino>0x23</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>DDJFLX10.jogInputHandler</key>
+                <description>JOG PLATTER Vinyl Off (DECK2) - rotate</description>
+                <status>0xB1</status>
+                <midino>0x23</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>DDJFLX10.jogInputHandler</key>
+                <description>JOG PLATTER Vinyl Off (DECK3) - rotate</description>
+                <status>0xB2</status>
+                <midino>0x23</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>DDJFLX10.jogInputHandler</key>
+                <description>JOG PLATTER Vinyl Off (DECK4) - rotate</description>
+                <status>0xB3</status>
+                <midino>0x23</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>pregain</key>
+                <description>CHAN 1 TRIM LSB</description>
+                <status>0xB0</status>
+                <midino>0x24</midino>
+                <options>
+                    <fourteen-bit-lsb/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>pregain</key>
+                <description>TRIM LSB</description>
+                <status>0xB1</status>
+                <midino>0x24</midino>
+                <options>
+                    <fourteen-bit-lsb/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>pregain</key>
+                <description>CHAN 3 TRIM LSB</description>
+                <status>0xB2</status>
+                <midino>0x24</midino>
+                <options>
+                    <fourteen-bit-lsb/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>pregain</key>
+                <description>TRIM LSB</description>
+                <status>0xB3</status>
+                <midino>0x24</midino>
+                <options>
+                    <fourteen-bit-lsb/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>DDJFLX10.jogInputHandler</key>
+                <description>JOG WHEEL SIDE +SHIFT (DECK1) - rotate</description>
+                <status>0xB0</status>
+                <midino>0x26</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>DDJFLX10.jogInputHandler</key>
+                <description>JOG WHEEL SIDE +SHIFT (DECK2) - rotate</description>
+                <status>0xB1</status>
+                <midino>0x26</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>DDJFLX10.jogInputHandler</key>
+                <description>JOG WHEEL SIDE +SHIFT (DECK3) - rotate</description>
+                <status>0xB2</status>
+                <midino>0x26</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>DDJFLX10.jogInputHandler</key>
+                <description>JOG WHEEL SIDE +SHIFT (DECK4) - rotate</description>
+                <status>0xB3</status>
+                <midino>0x26</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[EqualizerRack1_[Channel1]_Effect1]</group>
+                <key>parameter3</key>
+                <description>CHAN 1 HI EQ LSB</description>
+                <status>0xB0</status>
+                <midino>0x27</midino>
+                <options>
+                    <fourteen-bit-lsb/>
+                </options>
+            </control>
+            <control>
+                <group>[EqualizerRack1_[Channel2]_Effect1]</group>
+                <key>parameter3</key>
+                <description>CHAN 2 HI EQ LSB</description>
+                <status>0xB1</status>
+                <midino>0x27</midino>
+                <options>
+                    <fourteen-bit-lsb/>
+                </options>
+            </control>
+            <control>
+                <group>[EqualizerRack1_[Channel3]_Effect1]</group>
+                <key>parameter3</key>
+                <description>CHAN 3 HI EQ LSB</description>
+                <status>0xB2</status>
+                <midino>0x27</midino>
+                <options>
+                    <fourteen-bit-lsb/>
+                </options>
+            </control>
+            <control>
+                <group>[EqualizerRack1_[Channel4]_Effect1]</group>
+                <key>parameter3</key>
+                <description>CHAN 4 HI EQ LSB</description>
+                <status>0xB3</status>
+                <midino>0x27</midino>
+                <options>
+                    <fourteen-bit-lsb/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>DDJFLX10.jogInputHandler</key>
+                <description>JOG +4 BEATJUMP (DECK1) - rotate</description>
+                <status>0xB0</status>
+                <midino>0x29</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>DDJFLX10.jogInputHandler</key>
+                <description>JOG +4 BEATJUMP (DECK2) - rotate</description>
+                <status>0xB1</status>
+                <midino>0x29</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>DDJFLX10.jogInputHandler</key>
+                <description>JOG +4 BEATJUMP (DECK3) - rotate</description>
+                <status>0xB2</status>
+                <midino>0x29</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>DDJFLX10.jogInputHandler</key>
+                <description>JOG +4 BEATJUMP (DECK4) - rotate</description>
+                <status>0xB3</status>
+                <midino>0x29</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[EqualizerRack1_[Channel1]_Effect1]</group>
+                <key>parameter2</key>
+                <description>CHAN 1 MID EQ LSB</description>
+                <status>0xB0</status>
+                <midino>0x2B</midino>
+                <options>
+                    <fourteen-bit-lsb/>
+                </options>
+            </control>
+            <control>
+                <group>[EqualizerRack1_[Channel2]_Effect1]</group>
+                <key>parameter2</key>
+                <description>CHAN 2 MID EQ LSB</description>
+                <status>0xB1</status>
+                <midino>0x2B</midino>
+                <options>
+                    <fourteen-bit-lsb/>
+                </options>
+            </control>
+            <control>
+                <group>[EqualizerRack1_[Channel3]_Effect1]</group>
+                <key>parameter2</key>
+                <description>CHAN 3 MID EQ LSB</description>
+                <status>0xB2</status>
+                <midino>0x2B</midino>
+                <options>
+                    <fourteen-bit-lsb/>
+                </options>
+            </control>
+            <control>
+                <group>[EqualizerRack1_[Channel4]_Effect1]</group>
+                <key>parameter2</key>
+                <description>CHAN 4 MID EQ LSB</description>
+                <status>0xB3</status>
+                <midino>0x2B</midino>
+                <options>
+                    <fourteen-bit-lsb/>
+                </options>
+            </control>
+            <control>
+                <group>[EqualizerRack1_[Channel1]_Effect1]</group>
+                <key>parameter1</key>
+                <description>CHAN 1 LOW EQ LSB</description>
+                <status>0xB0</status>
+                <midino>0x2F</midino>
+                <options>
+                    <fourteen-bit-lsb/>
+                </options>
+            </control>
+            <control>
+                <group>[EqualizerRack1_[Channel2]_Effect1]</group>
+                <key>parameter1</key>
+                <description>CHAN 2 LOW EQ LSB</description>
+                <status>0xB1</status>
+                <midino>0x2F</midino>
+                <options>
+                    <fourteen-bit-lsb/>
+                </options>
+            </control>
+            <control>
+                <group>[EqualizerRack1_[Channel3]_Effect1]</group>
+                <key>parameter1</key>
+                <description>CHAN 3 LOW EQ LSB</description>
+                <status>0xB2</status>
+                <midino>0x2F</midino>
+                <options>
+                    <fourteen-bit-lsb/>
+                </options>
+            </control>
+            <control>
+                <group>[EqualizerRack1_[Channel4]_Effect1]</group>
+                <key>parameter1</key>
+                <description>CHAN 4 LOW EQ LSB</description>
+                <status>0xB3</status>
+                <midino>0x2F</midino>
+                <options>
+                    <fourteen-bit-lsb/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>volume</key>
+                <description>CHAN 1 CHANNEL FADER 1 LSB</description>
+                <status>0xB0</status>
+                <midino>0x33</midino>
+                <options>
+                    <fourteen-bit-lsb/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>volume</key>
+                <description>CHANNEL FADER 2 LSB</description>
+                <status>0xB1</status>
+                <midino>0x33</midino>
+                <options>
+                    <fourteen-bit-lsb/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>volume</key>
+                <description>CHANNEL FADER 3 LSB</description>
+                <status>0xB2</status>
+                <midino>0x33</midino>
+                <options>
+                    <fourteen-bit-lsb/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>volume</key>
+                <description>CHANNEL FADER 4 LSB</description>
+                <status>0xB3</status>
+                <midino>0x33</midino>
+                <options>
+                    <fourteen-bit-lsb/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>DDJFLX10.jogTouchHandler</key>
+                <description>JOG PLATTER TOUCH (DECK1)</description>
+                <status>0x90</status>
+                <midino>0x36</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>DDJFLX10.jogTouchHandler</key>
+                <description>JOG PLATTER TOUCH (DECK2)</description>
+                <status>0x91</status>
+                <midino>0x36</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>DDJFLX10.jogTouchHandler</key>
+                <description>JOG PLATTER TOUCH (DECK3)</description>
+                <status>0x92</status>
+                <midino>0x36</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>DDJFLX10.jogTouchHandler</key>
+                <description>JOG PLATTER TOUCH (DECK4)</description>
+                <status>0x93</status>
+                <midino>0x36</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[QuickEffectRack1_[Channel1]]</group>
+                <key>super1</key>
+                <description>CHANNEL  1  COLOR FX/Filter knob  LSB</description>
+                <status>0xB0</status>
+                <midino>0x37</midino>
+                <options>
+                    <fourteen-bit-lsb/>
+                </options>
+            </control>
+            <control>
+                <group>[QuickEffectRack1_[Channel2]]</group>
+                <key>super1</key>
+                <description>CHANNEL 2 COLOR FX/Filter knob LSB</description>
+                <status>0xB1</status>
+                <midino>0x37</midino>
+                <options>
+                    <fourteen-bit-lsb/>
+                </options>
+            </control>
+            <control>
+                <group>[QuickEffectRack1_[Channel3]]</group>
+                <key>super1</key>
+                <description>CHANNEL 3 COLOR FX/Filter knob LSB</description>
+                <status>0xB2</status>
+                <midino>0x37</midino>
+                <options>
+                    <fourteen-bit-lsb/>
+                </options>
+            </control>
+            <control>
+                <group>[QuickEffectRack1_[Channel4]]</group>
+                <key>super1</key>
+                <description>COLOR FX/Filter knob  LSB</description>
+                <status>0xB3</status>
+                <midino>0x3A</midino>
+                <options>
+                    <fourteen-bit-lsb/>
+                </options>
+            </control>
+            <control>
+                <group>[Master]</group>
+                <key>crossfader</key>
+                <description>CROSSFADER - slider</description>
+                <status>0xB6</status>
+                <midino>0x3F</midino>
+                <options>
+                    <fourteen-bit-lsb/>
+                </options>
+            </control>
+            <!-- CHANNEL 1 CROSSFADER ASSIGN -->
+            <control>
+                <group>[Channel1]</group>
+                <key>orientation_left</key>
+                <description>CH1 CF ASSIGN A</description>
+                <status>0x90</status>
+                <midino>0x16</midino>
+                <options>
+                    <switch/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>orientation_center</key>
+                <description>CH1 CF ASSIGN THRU</description>
+                <status>0x90</status>
+                <midino>0x1D</midino>
+                <options>
+                    <switch/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>orientation_right</key>
+                <description>CH1 CF ASSIGN B</description>
+                <status>0x90</status>
+                <midino>0x18</midino>
+                <options>
+                    <switch/>
+                </options>
+            </control>
+            <!-- CHANNEL 2 CROSSFADER ASSIGN -->
+            <control>
+                <group>[Channel2]</group>
+                <key>orientation_left</key>
+                <description>CH2 CF ASSIGN A</description>
+                <status>0x91</status>
+                <midino>0x16</midino>
+                <options>
+                    <switch/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>orientation_center</key>
+                <description>CH2 CF ASSIGN THRU</description>
+                <status>0x91</status>
+                <midino>0x1D</midino>
+                <options>
+                    <switch/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>orientation_right</key>
+                <description>CH2 CF ASSIGN B</description>
+                <status>0x91</status>
+                <midino>0x18</midino>
+                <options>
+                    <switch/>
+                </options>
+            </control>
+            <!-- CHANNEL 3 CROSSFADER ASSIGN -->
+            <control>
+                <group>[Channel3]</group>
+                <key>orientation_left</key>
+                <description>CH3 CF ASSIGN A</description>
+                <status>0x92</status>
+                <midino>0x16</midino>
+                <options>
+                    <switch/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>orientation_center</key>
+                <description>CH3 CF ASSIGN THRU</description>
+                <status>0x92</status>
+                <midino>0x1D</midino>
+                <options>
+                    <switch/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>orientation_right</key>
+                <description>CH3 CF ASSIGN B</description>
+                <status>0x92</status>
+                <midino>0x18</midino>
+                <options>
+                    <switch/>
+                </options>
+            </control>
+            <!-- CHANNEL 4 CROSSFADER ASSIGN -->
+            <control>
+                <group>[Channel4]</group>
+                <key>orientation_left</key>
+                <description>CH4 CF ASSIGN A</description>
+                <status>0x93</status>
+                <midino>0x16</midino>
+                <options>
+                    <switch/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>orientation_center</key>
+                <description>CH4 CF ASSIGN THRU</description>
+                <status>0x93</status>
+                <midino>0x1D</midino>
+                <options>
+                    <switch/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>orientation_right</key>
+                <description>CH4 CF ASSIGN B</description>
+                <status>0x93</status>
+                <midino>0x18</midino>
+                <options>
+                    <switch/>
+                </options>
+            </control>
+            <control><group>[Channel1]</group><key>DDJFLX10.padInputHandler</key><description>Pad 1 deck 1 (midino 0 cannot use makeInputHandler)</description><status>0x97</status><midino>0x00</midino><options><script-binding/></options></control>
+            <control><group>[Channel1]</group><key>DDJFLX10.padInputHandler</key><description>Pad 1 deck 1 shift</description><status>0x98</status><midino>0x00</midino><options><script-binding/></options></control>
+            <control><group>[Channel2]</group><key>DDJFLX10.padInputHandler</key><description>Pad 1 deck 2</description><status>0x99</status><midino>0x00</midino><options><script-binding/></options></control>
+            <control><group>[Channel2]</group><key>DDJFLX10.padInputHandler</key><description>Pad 1 deck 2 shift</description><status>0x9A</status><midino>0x00</midino><options><script-binding/></options></control>
+            <control><group>[Channel3]</group><key>DDJFLX10.padInputHandler</key><description>Pad 1 deck 3</description><status>0x9B</status><midino>0x00</midino><options><script-binding/></options></control>
+            <control><group>[Channel3]</group><key>DDJFLX10.padInputHandler</key><description>Pad 1 deck 3 shift</description><status>0x9C</status><midino>0x00</midino><options><script-binding/></options></control>
+            <control><group>[Channel4]</group><key>DDJFLX10.padInputHandler</key><description>Pad 1 deck 4</description><status>0x9D</status><midino>0x00</midino><options><script-binding/></options></control>
+            <control><group>[Channel4]</group><key>DDJFLX10.padInputHandler</key><description>Pad 1 deck 4 shift</description><status>0x9E</status><midino>0x00</midino><options><script-binding/></options></control>
+            <control>
+                <group>[Library]</group>
+                <key>DDJFLX10.browseRotate</key>
+                <description>BROWSE - rotate (2026-12-08: rpi-dj-core owns browsing; see DDJFLX10.EXTERNAL_BROWSER)</description>
+                <status>0xB6</status>
+                <midino>0x40</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>DDJFLX10.loadLeft</key>
+                <description>LOAD TRACK, LEFT BROWSE KNOB PRESS (D1-confirmed 0x96/0x46; routes to the
+                current left-side deck -- 1 or 3 -- via DeckLayerState, see
+                Pioneer-DDJ-FLX10-script.js)</description>
+                <status>0x96</status>
+                <midino>0x46</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>DDJFLX10.loadRight</key>
+                <description>LOAD TRACK, RIGHT BROWSE KNOB PRESS (D1-confirmed 0x96/0x47; routes to the
+                current right-side deck -- 2 or 4 -- via DeckLayerState, see
+                Pioneer-DDJ-FLX10-script.js)</description>
+                <status>0x96</status>
+                <midino>0x47</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>start_play</key>
+                <description>CUE +SHIFT (DECK1) - press - Jump to track start</description>
+                <status>0x90</status>
+                <midino>0x48</midino>
+                <options>
+                    <button/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>start_play</key>
+                <description>CUE +SHIFT (DECK2) - press - Jump to track start</description>
+                <status>0x91</status>
+                <midino>0x48</midino>
+                <options>
+                    <button/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>start_play</key>
+                <description>CUE +SHIFT (DECK3) - press - Jump to track start</description>
+                <status>0x92</status>
+                <midino>0x48</midino>
+                <options>
+                    <button/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>start_play</key>
+                <description>CUE +SHIFT (DECK4) - press - Jump to track start</description>
+                <status>0x93</status>
+                <midino>0x48</midino>
+                <options>
+                    <button/>
+                </options>
+            </control>
+            <!-- B2 2026-10-01: removed two bindings that were here
+                 ([Channel3]/[Channel4] LoadSelectedTrack at 0x96/0x48 and
+                 0x96/0x49). No D1 capture session ever observed those
+                 bytes from the hardware; they were an invented guess
+                 extrapolating the confirmed 0x46/0x47 pair, which this
+                 project's own rules forbid ("No invented second MIDI
+                 code"). Layer 3/4 loading is now handled by
+                 DDJFLX10.loadLeft/loadRight (bound to the real, confirmed
+                 0x46/0x47 notes above) consulting DeckLayerState to choose
+                 [Channel1]/[Channel3] or [Channel2]/[Channel4] at runtime.
+                 See docs/ORCHESTRATION-PROGRESS.md B2 entry and
+                 evidence/flx10-browser-capture.json's "unresolved_gaps"
+                 for why the controller-side layer switch itself is still
+                 unbound: D1's capture of the physical deck-layer-selector
+                 buttons (channels 0-3, notes 60/114) was ambiguous and is
+                 not a confirmed identity. -->
+            <control>
+                <group>[Channel1]</group>
+                <key>pfl</key>
+                <description>CUE Toggle (Headphones)</description>
+                <status>0x90</status>
+                <midino>0x54</midino>
+                <options>
+                    <button/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>pfl</key>
+                <description>CUE Toggle (Headphones)</description>
+                <status>0x91</status>
+                <midino>0x54</midino>
+                <options>
+                    <button/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>pfl</key>
+                <description>CUE Toggle (Headphones)</description>
+                <status>0x92</status>
+                <midino>0x54</midino>
+                <options>
+                    <button/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>pfl</key>
+                <description>CUE Toggle (Headphones)</description>
+                <status>0x93</status>
+                <midino>0x54</midino>
+                <options>
+                    <button/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>sync_key</key>
+                <description>KEY SYNC</description>
+                <status>0x90</status>
+                <midino>0x58</midino>
+                <options>
+                    <button/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>sync_enabled</key>
+                <description>SYNC</description>
+                <status>0x90</status>
+                <midino>0x58</midino>
+                <options>
+                    <button/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>sync_key</key>
+                <description>KEY SYNC</description>
+                <status>0x91</status>
+                <midino>0x58</midino>
+                <options>
+                    <button/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>sync_enabled</key>
+                <description>SYNC</description>
+                <status>0x91</status>
+                <midino>0x58</midino>
+                <options>
+                    <button/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>sync_key</key>
+                <description>KEY SYNC</description>
+                <status>0x92</status>
+                <midino>0x58</midino>
+                <options>
+                    <button/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>sync_enabled</key>
+                <description>SYNC DECK3</description>
+                <status>0x92</status>
+                <midino>0x58</midino>
+                <options>
+                    <button/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>sync_key</key>
+                <description>KEY SYNC</description>
+                <status>0x93</status>
+                <midino>0x58</midino>
+                <options>
+                    <button/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>sync_enabled</key>
+                <description>SYNC DECK4</description>
+                <status>0x93</status>
+                <midino>0x58</midino>
+                <options>
+                    <button/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>DDJFLX10.beatjumpBackward</key>
+                <description>BEAT JUMP BACK (DECK1)</description>
+                <status>0x90</status>
+                <midino>0x5E</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>DDJFLX10.beatjumpBackward</key>
+                <description>BEAT JUMP BACK (DECK2)</description>
+                <status>0x91</status>
+                <midino>0x5E</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>DDJFLX10.beatjumpBackward</key>
+                <description>BEAT JUMP BACK (DECK3)</description>
+                <status>0x92</status>
+                <midino>0x5E</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>DDJFLX10.beatjumpBackward</key>
+                <description>BEAT JUMP BACK (DECK4)</description>
+                <status>0x93</status>
+                <midino>0x5E</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>DDJFLX10.beatjumpForward</key>
+                <description>BEAT JUMP FWD (DECK1)</description>
+                <status>0x90</status>
+                <midino>0x5F</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>DDJFLX10.beatjumpForward</key>
+                <description>BEAT JUMP FWD (DECK2)</description>
+                <status>0x91</status>
+                <midino>0x5F</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>DDJFLX10.beatjumpForward</key>
+                <description>BEAT JUMP FWD (DECK3)</description>
+                <status>0x92</status>
+                <midino>0x5F</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>DDJFLX10.beatjumpForward</key>
+                <description>BEAT JUMP FWD (DECK4)</description>
+                <status>0x93</status>
+                <midino>0x5F</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>DDJFLX10.beatjumpBackward</key>
+                <description>BEAT JUMP BACK LONG (DECK1)</description>
+                <status>0x90</status>
+                <midino>0x61</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>DDJFLX10.beatjumpBackward</key>
+                <description>BEAT JUMP BACK LONG (DECK2)</description>
+                <status>0x91</status>
+                <midino>0x61</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>DDJFLX10.beatjumpBackward</key>
+                <description>BEAT JUMP BACK LONG (DECK3)</description>
+                <status>0x92</status>
+                <midino>0x61</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>DDJFLX10.beatjumpBackward</key>
+                <description>BEAT JUMP BACK LONG (DECK4)</description>
+                <status>0x93</status>
+                <midino>0x61</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>DDJFLX10.beatjumpForward</key>
+                <description>BEAT JUMP FWD LONG (DECK1)</description>
+                <status>0x90</status>
+                <midino>0x62</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>DDJFLX10.beatjumpForward</key>
+                <description>BEAT JUMP FWD LONG (DECK2)</description>
+                <status>0x91</status>
+                <midino>0x62</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>DDJFLX10.beatjumpForward</key>
+                <description>BEAT JUMP FWD LONG (DECK3)</description>
+                <status>0x92</status>
+                <midino>0x62</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>DDJFLX10.beatjumpForward</key>
+                <description>BEAT JUMP FWD LONG (DECK4)</description>
+                <status>0x93</status>
+                <midino>0x62</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Master]</group>
+                <key>DDJFLX10.waveformZoom</key>
+                <description>Waveform Zoom Encoder</description>
+                <status>0xB6</status>
+                <midino>0x64</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Library]</group>
+                <key>DDJFLX10.browserBack</key>
+                <description>BACK button (D1-confirmed 0x96/0x65). Implements the hierarchical
+                browser state machine from the model boundary (current
+                [Library],focused_widget), not Mixxx's generic
+                MoveFocusBackward (Shift+Tab widget-focus-chain cycling,
+                which does not implement hierarchical Back by itself --
+                see Pioneer-DDJ-FLX10-script.js and
+                tools/flx10_browser_router.py).</description>
+                <status>0x96</status>
+                <midino>0x65</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>DDJFLX10.jogTouchHandler</key>
+                <description>JOG PLATTER TOUCH +SHIFT (DECK1)</description>
+                <status>0x90</status>
+                <midino>0x67</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>DDJFLX10.jogTouchHandler</key>
+                <description>JOG PLATTER TOUCH +SHIFT (DECK2)</description>
+                <status>0x91</status>
+                <midino>0x67</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>DDJFLX10.jogTouchHandler</key>
+                <description>JOG PLATTER TOUCH +SHIFT (DECK3)</description>
+                <status>0x92</status>
+                <midino>0x67</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>DDJFLX10.jogTouchHandler</key>
+                <description>JOG PLATTER TOUCH +SHIFT (DECK4)</description>
+                <status>0x93</status>
+                <midino>0x67</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>DDJFLX10.beatjumpBackward</key>
+                <description>BEAT JUMP BACK +SHIFT (DECK1)</description>
+                <status>0x90</status>
+                <midino>0x70</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>DDJFLX10.beatjumpBackward</key>
+                <description>BEAT JUMP BACK +SHIFT (DECK2)</description>
+                <status>0x91</status>
+                <midino>0x70</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>DDJFLX10.beatjumpBackward</key>
+                <description>BEAT JUMP BACK +SHIFT (DECK3)</description>
+                <status>0x92</status>
+                <midino>0x70</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>DDJFLX10.beatjumpBackward</key>
+                <description>BEAT JUMP BACK +SHIFT (DECK4)</description>
+                <status>0x93</status>
+                <midino>0x70</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>DDJFLX10.beatjumpForward</key>
+                <description>BEAT JUMP FWD +SHIFT (DECK1)</description>
+                <status>0x90</status>
+                <midino>0x71</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>DDJFLX10.beatjumpForward</key>
+                <description>BEAT JUMP FWD +SHIFT (DECK2)</description>
+                <status>0x91</status>
+                <midino>0x71</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>DDJFLX10.beatjumpForward</key>
+                <description>BEAT JUMP FWD +SHIFT (DECK3)</description>
+                <status>0x92</status>
+                <midino>0x71</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>DDJFLX10.beatjumpForward</key>
+                <description>BEAT JUMP FWD +SHIFT (DECK4)</description>
+                <status>0x93</status>
+                <midino>0x71</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Library]</group>
+                <key>DDJFLX10.browserView</key>
+                <description>VIEW button (D1-confirmed 0x96/0x7A). Enters the active tree node's
+                tracks by directly setting [Library],focused_widget to
+                TracksTable, rather than Mixxx's generic MoveFocusForward
+                (see Pioneer-DDJ-FLX10-script.js and
+                tools/flx10_browser_router.py).</description>
+                <status>0x96</status>
+                <midino>0x7A</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Library]</group>
+                <key>DDJFLX10.leftDeckLayerToggle</key>
+                <description>LEFT DECK SELECT (2026-10-01 isolated live capture, confirmed
+                0x92/0x72 press, same byte identity regardless of toggle
+                direction). Flips the left Browse knob's Load target between
+                deck 1 and deck 3 via DeckLayerState (see
+                Pioneer-DDJ-FLX10-script.js and
+                tools/flx10_browser_router.py). The companion LED-state echo
+                on note 0x3C (60) is informational only and intentionally
+                not bound to anything.</description>
+                <status>0x92</status>
+                <midino>0x72</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Library]</group>
+                <key>DDJFLX10.rightDeckLayerToggle</key>
+                <description>RIGHT DECK SELECT (2026-10-01 isolated live capture, confirmed
+                0x93/0x72 press, same byte identity regardless of toggle
+                direction). Flips the right Browse knob's Load target
+                between deck 2 and deck 4 via DeckLayerState (see
+                Pioneer-DDJ-FLX10-script.js and
+                tools/flx10_browser_router.py). The companion LED-state echo
+                on note 0x3C (60) is informational only and intentionally
+                not bound to anything.</description>
+                <status>0x93</status>
+                <midino>0x72</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+        </controls>
+        <outputs>
+            <!-- 2026-12-08: every LED needs <minimum>0.5</minimum>. Mixxx 2.5 defaults min to 0.0 and lights the LED
+                 when value >= min, so value 0 was "on" too (headphone CUE LEDs always lit). Channels 3/4 had no LEDs,
+                 0x1C is KEY LOCK (was wrongly QuickEffect enabled), CH1 cue LED is 0x0C (was 0x48). Notes from the
+                 Veezuhz "most stable" FLX-10 mapping. -->
+            <output><group>[Channel1]</group><key>play_indicator</key><description>PLAY/PAUSE LED</description><status>0x90</status><midino>0x0B</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel1]</group><key>cue_indicator</key><description>CUE LED</description><status>0x90</status><midino>0x0C</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel1]</group><key>pfl</key><description>HEADPHONE CUE LED</description><status>0x90</status><midino>0x54</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel1]</group><key>keylock</key><description>KEY LOCK LED</description><status>0x90</status><midino>0x1C</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel1]</group><key>quantize</key><description>QUANTIZE LED</description><status>0x90</status><midino>0x35</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel1]</group><key>reverse</key><description>REVERSE LED</description><status>0x90</status><midino>0x15</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel1]</group><key>sync_key</key><description>KEY SYNC LED</description><status>0x90</status><midino>0x65</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel2]</group><key>play_indicator</key><description>PLAY/PAUSE LED</description><status>0x91</status><midino>0x0B</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel2]</group><key>cue_indicator</key><description>CUE LED</description><status>0x91</status><midino>0x0C</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel2]</group><key>pfl</key><description>HEADPHONE CUE LED</description><status>0x91</status><midino>0x54</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel2]</group><key>keylock</key><description>KEY LOCK LED</description><status>0x91</status><midino>0x1C</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel2]</group><key>quantize</key><description>QUANTIZE LED</description><status>0x91</status><midino>0x35</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel2]</group><key>reverse</key><description>REVERSE LED</description><status>0x91</status><midino>0x15</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel2]</group><key>sync_key</key><description>KEY SYNC LED</description><status>0x91</status><midino>0x65</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel3]</group><key>play_indicator</key><description>PLAY/PAUSE LED</description><status>0x92</status><midino>0x0B</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel3]</group><key>cue_indicator</key><description>CUE LED</description><status>0x92</status><midino>0x0C</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel3]</group><key>pfl</key><description>HEADPHONE CUE LED</description><status>0x92</status><midino>0x54</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel3]</group><key>keylock</key><description>KEY LOCK LED</description><status>0x92</status><midino>0x1C</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel3]</group><key>quantize</key><description>QUANTIZE LED</description><status>0x92</status><midino>0x35</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel3]</group><key>reverse</key><description>REVERSE LED</description><status>0x92</status><midino>0x15</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel3]</group><key>sync_key</key><description>KEY SYNC LED</description><status>0x92</status><midino>0x65</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel4]</group><key>play_indicator</key><description>PLAY/PAUSE LED</description><status>0x93</status><midino>0x0B</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel4]</group><key>cue_indicator</key><description>CUE LED</description><status>0x93</status><midino>0x0C</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel4]</group><key>pfl</key><description>HEADPHONE CUE LED</description><status>0x93</status><midino>0x54</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel4]</group><key>keylock</key><description>KEY LOCK LED</description><status>0x93</status><midino>0x1C</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel4]</group><key>quantize</key><description>QUANTIZE LED</description><status>0x93</status><midino>0x35</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel4]</group><key>reverse</key><description>REVERSE LED</description><status>0x93</status><midino>0x15</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel4]</group><key>sync_key</key><description>KEY SYNC LED</description><status>0x93</status><midino>0x65</midino><minimum>0.5</minimum></output>
+        </outputs>
+    </controller>
+</MixxxControllerPreset>

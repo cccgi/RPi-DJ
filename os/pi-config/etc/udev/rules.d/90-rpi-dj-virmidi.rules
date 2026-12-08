@@ -1,0 +1,2 @@
+# rpi-dj-core (user dj / rpi, group audio) talks to Mixxx through the VirMIDI raw device
+SUBSYSTEM=="sound", KERNEL=="midiC3D0", ATTRS{id}=="VirMIDI", GROUP="audio", MODE="0660"

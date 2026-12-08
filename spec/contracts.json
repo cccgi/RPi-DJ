@@ -1,0 +1,5271 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:rpi-dj:contracts:1",
+  "title": "RPi-DJ frozen artifact contracts",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {},
+  "required": [],
+  "$defs": {
+    "R": {
+      "type": "object",
+      "properties": {
+        "schema_version": { "const": 1 },
+        "kind": { "type": "string", "minLength": 1, "maxLength": 4096 },
+        "run_id": { "type": "string", "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$" },
+        "status": { "enum": ["pass", "fail", "blocked"] },
+        "reason_codes": { "type": "array", "items": { "type": "string", "pattern": "^[A-Z][A-Z0-9_]{0,63}$" }, "maxItems": 4096 },
+        "identity_sha256": { "anyOf": [{ "type": "string", "pattern": "^[0-9a-f]{64}$" }, { "type": "null" }] },
+        "artifacts": { "type": "array", "items": { "$ref": "#/$defs/artifact" }, "maxItems": 4096 },
+        "data": { "anyOf": [{ "type": "object" }, { "type": "null" }] }
+      },
+      "required": ["schema_version", "kind", "run_id", "status", "reason_codes", "identity_sha256", "artifacts", "data"],
+      "additionalProperties": false,
+      "allOf": [
+        { "if": { "properties": { "status": { "const": "pass" } }, "required": ["status"] }, "then": { "properties": { "reason_codes": { "maxItems": 0 }, "data": { "type": "object" } } }, "else": { "properties": { "reason_codes": { "minItems": 1 } } } }
+      ]
+    },
+    "locked-input": {
+      "type": "object",
+      "properties": {
+        "schema_version": { "const": 1 },
+        "status": { "enum": ["pass", "fail", "blocked"] },
+        "reason_codes": { "type": "array", "items": { "type": "string", "pattern": "^[A-Z][A-Z0-9_]{0,63}$" }, "maxItems": 4096 },
+        "data": { "anyOf": [{ "type": "object" }, { "type": "null" }] }
+      },
+      "required": ["schema_version", "status", "reason_codes", "data"],
+      "additionalProperties": false,
+      "allOf": [
+        { "if": { "properties": { "status": { "const": "pass" } }, "required": ["status"] }, "then": { "properties": { "reason_codes": { "maxItems": 0 } } }, "else": { "properties": { "reason_codes": { "minItems": 1 } } } }
+      ]
+    },
+    "artifact": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "maxLength": 4096,
+          "pattern": "^(?:/(?!\\.\\.?(/|$))[^/]+)+$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "path",
+        "sha256",
+        "bytes"
+      ],
+      "additionalProperties": false
+    },
+    "metric-sample": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "run_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "monotonic_ns": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "pid": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "process_start_ticks": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rss_kib": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "mem_available_kib": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pswpin": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "pswpout": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "temperature_c": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "throttled_hex": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4096
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "controller_present": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "mixxx_log_bytes": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "run_id",
+        "monotonic_ns",
+        "pid",
+        "process_start_ticks",
+        "rss_kib",
+        "mem_available_kib",
+        "pswpin",
+        "pswpout",
+        "temperature_c",
+        "throttled_hex",
+        "controller_present",
+        "mixxx_log_bytes"
+      ],
+      "additionalProperties": false
+    },
+    "reconnect-trial": {
+      "type": "object",
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "boot_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "start_monotonic_ns": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end_monotonic_ns": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unplug_time_s": {
+          "type": "number"
+        },
+        "replug_time_s": {
+          "type": "number"
+        },
+        "stopped_within_s": {
+          "type": "number"
+        },
+        "auto_resume": {
+          "const": false
+        },
+        "rearmed_successfully": {
+          "type": "boolean"
+        },
+        "artifact": {
+          "type": "string",
+          "maxLength": 4096,
+          "pattern": "^(?:/(?!\\.\\.?(/|$))[^/]+)+$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "run_id",
+        "boot_id",
+        "start_monotonic_ns",
+        "end_monotonic_ns",
+        "unplug_time_s",
+        "replug_time_s",
+        "stopped_within_s",
+        "auto_resume",
+        "rearmed_successfully",
+        "artifact",
+        "sha256"
+      ],
+      "additionalProperties": false
+    },
+    "check": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "status": {
+          "enum": [
+            "pass",
+            "fail",
+            "blocked"
+          ]
+        },
+        "detail": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        }
+      },
+      "required": [
+        "id",
+        "status",
+        "detail"
+      ],
+      "additionalProperties": false
+    },
+    "artifact-file": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "maxLength": 4096,
+          "pattern": "^(?:/(?!\\.\\.?(/|$))[^/]+)+$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "additionalProperties": false
+    },
+    "platform-lock": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "run_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "status": {
+          "enum": [
+            "pass",
+            "fail",
+            "blocked"
+          ]
+        },
+        "reason_codes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]{0,63}$"
+          },
+          "maxItems": 4096,
+          "minItems": 0
+        },
+        "data": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "os_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                },
+                "os_version": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                },
+                "image_url": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                },
+                "image_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "kernel_release": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                },
+                "architecture": {
+                  "const": "aarch64"
+                },
+                "mixxx_version": {
+                  "const": "2.5.0"
+                },
+                "mixxx_commit": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{40}$"
+                },
+                "mixxx_binary_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "mixxx_app_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                },
+                "packages": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 4096
+                      },
+                      "version": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 4096
+                      },
+                      "architecture": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 4096
+                      },
+                      "deb_path": {
+                        "type": "string",
+                        "maxLength": 4096,
+                        "pattern": "^(?:/(?!\\.\\.?(/|$))[^/]+)+$"
+                      },
+                      "sha256": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{64}$"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "version",
+                      "architecture",
+                      "deb_path",
+                      "sha256"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "maxItems": 4096,
+                  "minItems": 0
+                },
+                "source_artifacts": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "path": {
+                        "type": "string",
+                        "maxLength": 4096,
+                        "pattern": "^(?:/(?!\\.\\.?(/|$))[^/]+)+$"
+                      },
+                      "sha256": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{64}$"
+                      }
+                    },
+                    "required": [
+                      "path",
+                      "sha256"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "maxItems": 4096,
+                  "minItems": 0
+                },
+                "primary_output": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                },
+                "touch_identifier": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                },
+                "output_transform": {
+                  "enum": [
+                    "normal",
+                    "90",
+                    "180",
+                    "270"
+                  ]
+                },
+                "primary_mode": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                },
+                "baseline_cli": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4096
+                  },
+                  "maxItems": 128,
+                  "minItems": 1
+                },
+                "log_evidence": {
+                  "type": "object",
+                  "properties": {
+                    "source_path": {
+                      "type": "string",
+                      "maxLength": 4096,
+                      "pattern": "^(?:/(?!\\.\\.?(/|$))[^/]+)+$"
+                    },
+                    "source_sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    },
+                    "xrun_patterns": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 4096
+                      },
+                      "maxItems": 4096,
+                      "minItems": 0
+                    },
+                    "audio_open_patterns": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 4096
+                      },
+                      "maxItems": 4096,
+                      "minItems": 0
+                    }
+                  },
+                  "required": [
+                    "source_path",
+                    "source_sha256",
+                    "xrun_patterns",
+                    "audio_open_patterns"
+                  ],
+                  "additionalProperties": false
+                },
+                "operator": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                }
+              },
+              "required": [
+                "os_id",
+                "os_version",
+                "image_url",
+                "image_sha256",
+                "kernel_release",
+                "architecture",
+                "mixxx_version",
+                "mixxx_commit",
+                "mixxx_binary_sha256",
+                "mixxx_app_id",
+                "packages",
+                "source_artifacts",
+                "primary_output",
+                "touch_identifier",
+                "output_transform",
+                "primary_mode",
+                "baseline_cli",
+                "log_evidence",
+                "operator"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "run_id",
+        "status",
+        "reason_codes",
+        "data"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "pass"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "reason_codes": {
+                "maxItems": 0
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "reason_codes": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "pass"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "os_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4096
+                  },
+                  "os_version": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4096
+                  },
+                  "image_url": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4096
+                  },
+                  "image_sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "kernel_release": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4096
+                  },
+                  "architecture": {
+                    "const": "aarch64"
+                  },
+                  "mixxx_version": {
+                    "const": "2.5.0"
+                  },
+                  "mixxx_commit": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{40}$"
+                  },
+                  "mixxx_binary_sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "mixxx_app_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4096
+                  },
+                  "packages": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 4096
+                        },
+                        "version": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 4096
+                        },
+                        "architecture": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 4096
+                        },
+                        "deb_path": {
+                          "type": "string",
+                          "maxLength": 4096,
+                          "pattern": "^(?:/(?!\\.\\.?(/|$))[^/]+)+$"
+                        },
+                        "sha256": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{64}$"
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "version",
+                        "architecture",
+                        "deb_path",
+                        "sha256"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "maxItems": 4096,
+                    "minItems": 0
+                  },
+                  "source_artifacts": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "path": {
+                          "type": "string",
+                          "maxLength": 4096,
+                          "pattern": "^(?:/(?!\\.\\.?(/|$))[^/]+)+$"
+                        },
+                        "sha256": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{64}$"
+                        }
+                      },
+                      "required": [
+                        "path",
+                        "sha256"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "maxItems": 4096,
+                    "minItems": 0
+                  },
+                  "primary_output": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4096
+                  },
+                  "touch_identifier": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4096
+                  },
+                  "output_transform": {
+                    "enum": [
+                      "normal",
+                      "90",
+                      "180",
+                      "270"
+                    ]
+                  },
+                  "primary_mode": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4096
+                  },
+                  "baseline_cli": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 4096
+                    },
+                    "maxItems": 128,
+                    "minItems": 1
+                  },
+                  "log_evidence": {
+                    "type": "object",
+                    "properties": {
+                      "source_path": {
+                        "type": "string",
+                        "maxLength": 4096,
+                        "pattern": "^(?:/(?!\\.\\.?(/|$))[^/]+)+$"
+                      },
+                      "source_sha256": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{64}$"
+                      },
+                      "xrun_patterns": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 4096
+                        },
+                        "maxItems": 4096,
+                        "minItems": 0
+                      },
+                      "audio_open_patterns": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 4096
+                        },
+                        "maxItems": 4096,
+                        "minItems": 0
+                      }
+                    },
+                    "required": [
+                      "source_path",
+                      "source_sha256",
+                      "xrun_patterns",
+                      "audio_open_patterns"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "operator": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4096
+                  }
+                },
+                "required": [
+                  "os_id",
+                  "os_version",
+                  "image_url",
+                  "image_sha256",
+                  "kernel_release",
+                  "architecture",
+                  "mixxx_version",
+                  "mixxx_commit",
+                  "mixxx_binary_sha256",
+                  "mixxx_app_id",
+                  "packages",
+                  "source_artifacts",
+                  "primary_output",
+                  "touch_identifier",
+                  "output_transform",
+                  "primary_mode",
+                  "baseline_cli",
+                  "log_evidence",
+                  "operator"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "data"
+            ]
+          }
+        }
+      ]
+    },
+    "device-lock": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "run_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "status": {
+          "enum": [
+            "pass",
+            "fail",
+            "blocked"
+          ]
+        },
+        "reason_codes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]{0,63}$"
+          },
+          "maxItems": 4096,
+          "minItems": 0
+        },
+        "data": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "vid": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{4}$"
+                },
+                "pid": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{4}$"
+                },
+                "serial": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 4096
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "physical_usb_path": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                },
+                "firmware": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                },
+                "usb_port_selection": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                },
+                "descriptor_artifact": {
+                  "type": "string",
+                  "maxLength": 4096,
+                  "pattern": "^(?:/(?!\\.\\.?(/|$))[^/]+)+$"
+                },
+                "descriptor_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "operator": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                }
+              },
+              "required": [
+                "vid",
+                "pid",
+                "serial",
+                "physical_usb_path",
+                "firmware",
+                "usb_port_selection",
+                "descriptor_artifact",
+                "descriptor_sha256",
+                "operator"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "run_id",
+        "status",
+        "reason_codes",
+        "data"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "pass"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "reason_codes": {
+                "maxItems": 0
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "reason_codes": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "pass"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "vid": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{4}$"
+                  },
+                  "pid": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{4}$"
+                  },
+                  "serial": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 4096
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "physical_usb_path": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4096
+                  },
+                  "firmware": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4096
+                  },
+                  "usb_port_selection": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4096
+                  },
+                  "descriptor_artifact": {
+                    "type": "string",
+                    "maxLength": 4096,
+                    "pattern": "^(?:/(?!\\.\\.?(/|$))[^/]+)+$"
+                  },
+                  "descriptor_sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "operator": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4096
+                  }
+                },
+                "required": [
+                  "vid",
+                  "pid",
+                  "serial",
+                  "physical_usb_path",
+                  "firmware",
+                  "usb_port_selection",
+                  "descriptor_artifact",
+                  "descriptor_sha256",
+                  "operator"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "data"
+            ]
+          }
+        }
+      ]
+    },
+    "route-lock": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "run_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "status": {
+          "enum": [
+            "pass",
+            "fail",
+            "blocked"
+          ]
+        },
+        "reason_codes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]{0,63}$"
+          },
+          "maxItems": 4096,
+          "minItems": 0
+        },
+        "data": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "device_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "caps_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "main": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "cue": {
+                  "type": "array",
+                  "prefixItems": [
+                    {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  ],
+                  "items": false,
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "mixing": {
+                  "const": "internal"
+                },
+                "physical_controls": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                },
+                "probes": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "report": {
+                        "type": "string",
+                        "maxLength": 4096,
+                        "pattern": "^(?:/(?!\\.\\.?(/|$))[^/]+)+$"
+                      },
+                      "sha256": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{64}$"
+                      }
+                    },
+                    "required": [
+                      "report",
+                      "sha256"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "maxItems": 4096,
+                  "minItems": 0
+                },
+                "observation_artifact": {
+                  "type": "string",
+                  "maxLength": 4096,
+                  "pattern": "^(?:/(?!\\.\\.?(/|$))[^/]+)+$"
+                },
+                "observation_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "operator": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                },
+                "main_cue_isolation_confirmed": {
+                  "const": true
+                }
+              },
+              "required": [
+                "device_sha256",
+                "caps_sha256",
+                "main",
+                "cue",
+                "mixing",
+                "physical_controls",
+                "probes",
+                "observation_artifact",
+                "observation_sha256",
+                "operator",
+                "main_cue_isolation_confirmed"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "run_id",
+        "status",
+        "reason_codes",
+        "data"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "pass"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "reason_codes": {
+                "maxItems": 0
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "reason_codes": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "pass"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "device_sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "caps_sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "main": {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    ],
+                    "items": false,
+                    "minItems": 2,
+                    "maxItems": 2
+                  },
+                  "cue": {
+                    "type": "array",
+                    "prefixItems": [
+                      {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      {
+                        "type": "integer",
+                        "minimum": 0
+                      }
+                    ],
+                    "items": false,
+                    "minItems": 2,
+                    "maxItems": 2
+                  },
+                  "mixing": {
+                    "const": "internal"
+                  },
+                  "physical_controls": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4096
+                  },
+                  "probes": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "report": {
+                          "type": "string",
+                          "maxLength": 4096,
+                          "pattern": "^(?:/(?!\\.\\.?(/|$))[^/]+)+$"
+                        },
+                        "sha256": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{64}$"
+                        }
+                      },
+                      "required": [
+                        "report",
+                        "sha256"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "maxItems": 4096,
+                    "minItems": 0
+                  },
+                  "observation_artifact": {
+                    "type": "string",
+                    "maxLength": 4096,
+                    "pattern": "^(?:/(?!\\.\\.?(/|$))[^/]+)+$"
+                  },
+                  "observation_sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "operator": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4096
+                  },
+                  "main_cue_isolation_confirmed": {
+                    "const": true
+                  }
+                },
+                "required": [
+                  "device_sha256",
+                  "caps_sha256",
+                  "main",
+                  "cue",
+                  "mixing",
+                  "physical_controls",
+                  "probes",
+                  "observation_artifact",
+                  "observation_sha256",
+                  "operator",
+                  "main_cue_isolation_confirmed"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "data"
+            ]
+          }
+        }
+      ]
+    },
+    "profile-lock": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "run_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "status": {
+          "enum": [
+            "pass",
+            "fail",
+            "blocked"
+          ]
+        },
+        "reason_codes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]{0,63}$"
+          },
+          "maxItems": 4096,
+          "minItems": 0
+        },
+        "data": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "device_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "route_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "mixxx_binary_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "cfg_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "sound_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "seed_dir": {
+                  "type": "string",
+                  "maxLength": 4096,
+                  "pattern": "^(?:/(?!\\.\\.?(/|$))[^/]+)+$"
+                },
+                "sound_fields": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "xpath": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 4096
+                      },
+                      "attribute": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 4096
+                      },
+                      "value": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 4096
+                      }
+                    },
+                    "required": [
+                      "xpath",
+                      "attribute",
+                      "value"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "maxItems": 4096,
+                  "minItems": 0
+                },
+                "cfg_fields": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "section": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 4096
+                      },
+                      "key": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 4096
+                      },
+                      "value": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 4096
+                      }
+                    },
+                    "required": [
+                      "section",
+                      "key",
+                      "value"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "maxItems": 4096,
+                  "minItems": 0
+                },
+                "alsa_device_xpath": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                },
+                "alsa_device_attribute": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                },
+                "alsa_device_template": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                },
+                "source_artifacts": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "path": {
+                        "type": "string",
+                        "maxLength": 4096,
+                        "pattern": "^(?:/(?!\\.\\.?(/|$))[^/]+)+$"
+                      },
+                      "sha256": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{64}$"
+                      }
+                    },
+                    "required": [
+                      "path",
+                      "sha256"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "maxItems": 4096,
+                  "minItems": 0
+                },
+                "operator": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                },
+                "autoplay_disabled_confirmed": {
+                  "const": true
+                },
+                "load_protection_confirmed": {
+                  "const": true
+                },
+                "engine_buffer_frames": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "device_sha256",
+                "route_sha256",
+                "mixxx_binary_sha256",
+                "cfg_sha256",
+                "sound_sha256",
+                "seed_dir",
+                "sound_fields",
+                "cfg_fields",
+                "alsa_device_xpath",
+                "alsa_device_attribute",
+                "alsa_device_template",
+                "source_artifacts",
+                "operator",
+                "autoplay_disabled_confirmed",
+                "load_protection_confirmed",
+                "engine_buffer_frames"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "run_id",
+        "status",
+        "reason_codes",
+        "data"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "pass"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "reason_codes": {
+                "maxItems": 0
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "reason_codes": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "pass"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "device_sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "route_sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "mixxx_binary_sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "cfg_sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "sound_sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "seed_dir": {
+                    "type": "string",
+                    "maxLength": 4096,
+                    "pattern": "^(?:/(?!\\.\\.?(/|$))[^/]+)+$"
+                  },
+                  "sound_fields": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "xpath": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 4096
+                        },
+                        "attribute": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 4096
+                        },
+                        "value": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 4096
+                        }
+                      },
+                      "required": [
+                        "xpath",
+                        "attribute",
+                        "value"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "maxItems": 4096,
+                    "minItems": 0
+                  },
+                  "cfg_fields": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "section": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 4096
+                        },
+                        "key": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 4096
+                        },
+                        "value": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 4096
+                        }
+                      },
+                      "required": [
+                        "section",
+                        "key",
+                        "value"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "maxItems": 4096,
+                    "minItems": 0
+                  },
+                  "alsa_device_xpath": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4096
+                  },
+                  "alsa_device_attribute": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4096
+                  },
+                  "alsa_device_template": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4096
+                  },
+                  "source_artifacts": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "path": {
+                          "type": "string",
+                          "maxLength": 4096,
+                          "pattern": "^(?:/(?!\\.\\.?(/|$))[^/]+)+$"
+                        },
+                        "sha256": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{64}$"
+                        }
+                      },
+                      "required": [
+                        "path",
+                        "sha256"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "maxItems": 4096,
+                    "minItems": 0
+                  },
+                  "operator": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4096
+                  },
+                  "autoplay_disabled_confirmed": {
+                    "const": true
+                  },
+                  "load_protection_confirmed": {
+                    "const": true
+                  },
+                  "engine_buffer_frames": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "device_sha256",
+                  "route_sha256",
+                  "mixxx_binary_sha256",
+                  "cfg_sha256",
+                  "sound_sha256",
+                  "seed_dir",
+                  "sound_fields",
+                  "cfg_fields",
+                  "alsa_device_xpath",
+                  "alsa_device_attribute",
+                  "alsa_device_template",
+                  "source_artifacts",
+                  "operator",
+                  "autoplay_disabled_confirmed",
+                  "load_protection_confirmed",
+                  "engine_buffer_frames"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "data"
+            ]
+          }
+        }
+      ]
+    },
+    "inventory": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "kind": {
+          "const": "inventory"
+        },
+        "run_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "status": {
+          "enum": [
+            "pass",
+            "fail",
+            "blocked"
+          ]
+        },
+        "reason_codes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]{0,63}$"
+          },
+          "maxItems": 4096,
+          "minItems": 0
+        },
+        "identity_sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "artifacts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "maxLength": 4096,
+                "pattern": "^(?:/(?!\\.\\.?(/|$))[^/]+)+$"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "path",
+              "sha256",
+              "bytes"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 4096,
+          "minItems": 0
+        },
+        "data": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "commands": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "argv": {
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 4096
+                        },
+                        "maxItems": 128,
+                        "minItems": 1
+                      },
+                      "exit_code": {
+                        "anyOf": [
+                          {
+                            "type": "integer"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "timed_out": {
+                        "type": "boolean"
+                      },
+                      "artifact": {
+                        "type": "string",
+                        "maxLength": 4096,
+                        "pattern": "^(?:/(?!\\.\\.?(/|$))[^/]+)+$"
+                      }
+                    },
+                    "required": [
+                      "argv",
+                      "exit_code",
+                      "timed_out",
+                      "artifact"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "maxItems": 4096,
+                  "minItems": 0
+                },
+                "pi_model": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 4096
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "mem_total_kib": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "architecture": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 4096
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "kernel_release": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 4096
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "os_id": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 4096
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "os_version": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 4096
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "uid": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "groups": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4096
+                  },
+                  "maxItems": 4096,
+                  "minItems": 0
+                },
+                "swap_active": {
+                  "anyOf": [
+                    {
+                      "type": "boolean"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "output_names": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4096
+                  },
+                  "maxItems": 4096,
+                  "minItems": 0
+                },
+                "touch_identifiers": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4096
+                  },
+                  "maxItems": 4096,
+                  "minItems": 0
+                },
+                "audio_owners": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4096
+                  },
+                  "maxItems": 4096,
+                  "minItems": 0
+                },
+                "throttled_hex": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 4096
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "commands",
+                "pi_model",
+                "mem_total_kib",
+                "architecture",
+                "kernel_release",
+                "os_id",
+                "os_version",
+                "uid",
+                "groups",
+                "swap_active",
+                "output_names",
+                "touch_identifiers",
+                "audio_owners",
+                "throttled_hex"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "run_id",
+        "status",
+        "reason_codes",
+        "identity_sha256",
+        "artifacts",
+        "data"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "pass"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "reason_codes": {
+                "maxItems": 0
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "reason_codes": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "pass"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "commands": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "argv": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 4096
+                          },
+                          "maxItems": 128,
+                          "minItems": 1
+                        },
+                        "exit_code": {
+                          "anyOf": [
+                            {
+                              "type": "integer"
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        },
+                        "timed_out": {
+                          "type": "boolean"
+                        },
+                        "artifact": {
+                          "type": "string",
+                          "maxLength": 4096,
+                          "pattern": "^(?:/(?!\\.\\.?(/|$))[^/]+)+$"
+                        }
+                      },
+                      "required": [
+                        "argv",
+                        "exit_code",
+                        "timed_out",
+                        "artifact"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "maxItems": 4096,
+                    "minItems": 0
+                  },
+                  "pi_model": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 4096
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "mem_total_kib": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "architecture": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 4096
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "kernel_release": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 4096
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "os_id": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 4096
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "os_version": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 4096
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "uid": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "groups": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 4096
+                    },
+                    "maxItems": 4096,
+                    "minItems": 0
+                  },
+                  "swap_active": {
+                    "anyOf": [
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "output_names": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 4096
+                    },
+                    "maxItems": 4096,
+                    "minItems": 0
+                  },
+                  "touch_identifiers": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 4096
+                    },
+                    "maxItems": 4096,
+                    "minItems": 0
+                  },
+                  "audio_owners": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 4096
+                    },
+                    "maxItems": 4096,
+                    "minItems": 0
+                  },
+                  "throttled_hex": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 4096
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "commands",
+                  "pi_model",
+                  "mem_total_kib",
+                  "architecture",
+                  "kernel_release",
+                  "os_id",
+                  "os_version",
+                  "uid",
+                  "groups",
+                  "swap_active",
+                  "output_names",
+                  "touch_identifiers",
+                  "audio_owners",
+                  "throttled_hex"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "data"
+            ]
+          }
+        }
+      ]
+    },
+    "preflight": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "kind": {
+          "const": "preflight"
+        },
+        "run_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "status": {
+          "enum": [
+            "pass",
+            "fail",
+            "blocked"
+          ]
+        },
+        "reason_codes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]{0,63}$"
+          },
+          "maxItems": 4096,
+          "minItems": 0
+        },
+        "identity_sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "artifacts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "maxLength": 4096,
+                "pattern": "^(?:/(?!\\.\\.?(/|$))[^/]+)+$"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "path",
+              "sha256",
+              "bytes"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 4096,
+          "minItems": 0
+        },
+        "data": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "checks": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 4096
+                      },
+                      "status": {
+                        "enum": [
+                          "pass",
+                          "fail",
+                          "blocked"
+                        ]
+                      },
+                      "detail": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 4096
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "status",
+                      "detail"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "maxItems": 4096,
+                  "minItems": 0
+                },
+                "profile": {
+                  "enum": [
+                    "2gb",
+                    "1gb"
+                  ]
+                },
+                "mem_total_kib": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "checks",
+                "profile",
+                "mem_total_kib"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "run_id",
+        "status",
+        "reason_codes",
+        "identity_sha256",
+        "artifacts",
+        "data"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "pass"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "reason_codes": {
+                "maxItems": 0
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "reason_codes": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "pass"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "checks": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 4096
+                        },
+                        "status": {
+                          "enum": [
+                            "pass",
+                            "fail",
+                            "blocked"
+                          ]
+                        },
+                        "detail": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 4096
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "status",
+                        "detail"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "maxItems": 4096,
+                    "minItems": 0
+                  },
+                  "profile": {
+                    "enum": [
+                      "2gb",
+                      "1gb"
+                    ]
+                  },
+                  "mem_total_kib": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "checks",
+                  "profile",
+                  "mem_total_kib"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "data"
+            ]
+          }
+        }
+      ]
+    },
+    "device": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "kind": {
+          "const": "device"
+        },
+        "run_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "status": {
+          "enum": [
+            "pass",
+            "fail",
+            "blocked"
+          ]
+        },
+        "reason_codes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]{0,63}$"
+          },
+          "maxItems": 4096,
+          "minItems": 0
+        },
+        "identity_sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "artifacts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "maxLength": 4096,
+                "pattern": "^(?:/(?!\\.\\.?(/|$))[^/]+)+$"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "path",
+              "sha256",
+              "bytes"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 4096,
+          "minItems": 0
+        },
+        "data": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "usb_sysfs": {
+                  "type": "string",
+                  "maxLength": 4096,
+                  "pattern": "^(?:/(?!\\.\\.?(/|$))[^/]+)+$"
+                },
+                "usb_instance": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                },
+                "card_index": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "card_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                },
+                "pcm_device": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "midi_ports": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4096
+                  },
+                  "maxItems": 4096,
+                  "minItems": 0
+                },
+                "descriptor_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              },
+              "required": [
+                "usb_sysfs",
+                "usb_instance",
+                "card_index",
+                "card_id",
+                "pcm_device",
+                "midi_ports",
+                "descriptor_sha256"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "run_id",
+        "status",
+        "reason_codes",
+        "identity_sha256",
+        "artifacts",
+        "data"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "pass"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "reason_codes": {
+                "maxItems": 0
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "reason_codes": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "pass"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "usb_sysfs": {
+                    "type": "string",
+                    "maxLength": 4096,
+                    "pattern": "^(?:/(?!\\.\\.?(/|$))[^/]+)+$"
+                  },
+                  "usb_instance": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4096
+                  },
+                  "card_index": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "card_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4096
+                  },
+                  "pcm_device": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "midi_ports": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 4096
+                    },
+                    "maxItems": 4096,
+                    "minItems": 0
+                  },
+                  "descriptor_sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  }
+                },
+                "required": [
+                  "usb_sysfs",
+                  "usb_instance",
+                  "card_index",
+                  "card_id",
+                  "pcm_device",
+                  "midi_ports",
+                  "descriptor_sha256"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "data"
+            ]
+          }
+        }
+      ]
+    },
+    "caps": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "kind": {
+          "const": "caps"
+        },
+        "run_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "status": {
+          "enum": [
+            "pass",
+            "fail",
+            "blocked"
+          ]
+        },
+        "reason_codes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]{0,63}$"
+          },
+          "maxItems": 4096,
+          "minItems": 0
+        },
+        "identity_sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "artifacts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "maxLength": 4096,
+                "pattern": "^(?:/(?!\\.\\.?(/|$))[^/]+)+$"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "path",
+              "sha256",
+              "bytes"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 4096,
+          "minItems": 0
+        },
+        "data": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "pcm": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                },
+                "rate": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "format": {
+                  "enum": [
+                    "S16_LE",
+                    "S24_3LE",
+                    "S32_LE"
+                  ]
+                },
+                "channels": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 32
+                },
+                "period_frames": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "buffer_frames": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "verified_open": {
+                  "type": "boolean"
+                },
+                "stream_artifact": {
+                  "type": "string",
+                  "maxLength": 4096,
+                  "pattern": "^(?:/(?!\\.\\.?(/|$))[^/]+)+$"
+                }
+              },
+              "required": [
+                "pcm",
+                "rate",
+                "format",
+                "channels",
+                "period_frames",
+                "buffer_frames",
+                "verified_open",
+                "stream_artifact"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "run_id",
+        "status",
+        "reason_codes",
+        "identity_sha256",
+        "artifacts",
+        "data"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "pass"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "reason_codes": {
+                "maxItems": 0
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "reason_codes": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "pass"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "pcm": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4096
+                  },
+                  "rate": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "format": {
+                    "enum": [
+                      "S16_LE",
+                      "S24_3LE",
+                      "S32_LE"
+                    ]
+                  },
+                  "channels": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 32
+                  },
+                  "period_frames": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "buffer_frames": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "verified_open": {
+                    "type": "boolean"
+                  },
+                  "stream_artifact": {
+                    "type": "string",
+                    "maxLength": 4096,
+                    "pattern": "^(?:/(?!\\.\\.?(/|$))[^/]+)+$"
+                  }
+                },
+                "required": [
+                  "pcm",
+                  "rate",
+                  "format",
+                  "channels",
+                  "period_frames",
+                  "buffer_frames",
+                  "verified_open",
+                  "stream_artifact"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "data"
+            ]
+          }
+        }
+      ]
+    },
+    "probe": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "kind": {
+          "const": "probe"
+        },
+        "run_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "status": {
+          "enum": [
+            "pass",
+            "fail",
+            "blocked"
+          ]
+        },
+        "reason_codes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]{0,63}$"
+          },
+          "maxItems": 4096,
+          "minItems": 0
+        },
+        "identity_sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "artifacts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "maxLength": 4096,
+                "pattern": "^(?:/(?!\\.\\.?(/|$))[^/]+)+$"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "path",
+              "sha256",
+              "bytes"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 4096,
+          "minItems": 0
+        },
+        "data": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "channel": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "rate": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "format": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                },
+                "channels": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "frequency_hz": {
+                  "const": 440
+                },
+                "dbfs": {
+                  "const": -36
+                },
+                "duration_s": {
+                  "const": 4
+                },
+                "started_monotonic_ns": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "ended_monotonic_ns": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "child_exit": {
+                  "type": "integer"
+                },
+                "device_before_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "device_after_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              },
+              "required": [
+                "channel",
+                "rate",
+                "format",
+                "channels",
+                "frequency_hz",
+                "dbfs",
+                "duration_s",
+                "started_monotonic_ns",
+                "ended_monotonic_ns",
+                "child_exit",
+                "device_before_sha256",
+                "device_after_sha256"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "run_id",
+        "status",
+        "reason_codes",
+        "identity_sha256",
+        "artifacts",
+        "data"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "pass"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "reason_codes": {
+                "maxItems": 0
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "reason_codes": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "pass"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "channel": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "rate": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "format": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4096
+                  },
+                  "channels": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "frequency_hz": {
+                    "const": 440
+                  },
+                  "dbfs": {
+                    "const": -36
+                  },
+                  "duration_s": {
+                    "const": 4
+                  },
+                  "started_monotonic_ns": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "ended_monotonic_ns": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "child_exit": {
+                    "type": "integer"
+                  },
+                  "device_before_sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "device_after_sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  }
+                },
+                "required": [
+                  "channel",
+                  "rate",
+                  "format",
+                  "channels",
+                  "frequency_hz",
+                  "dbfs",
+                  "duration_s",
+                  "started_monotonic_ns",
+                  "ended_monotonic_ns",
+                  "child_exit",
+                  "device_before_sha256",
+                  "device_after_sha256"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "data"
+            ]
+          }
+        }
+      ]
+    },
+    "profile": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "kind": {
+          "const": "profile"
+        },
+        "run_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "status": {
+          "enum": [
+            "pass",
+            "fail",
+            "blocked"
+          ]
+        },
+        "reason_codes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]{0,63}$"
+          },
+          "maxItems": 4096,
+          "minItems": 0
+        },
+        "identity_sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "artifacts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "maxLength": 4096,
+                "pattern": "^(?:/(?!\\.\\.?(/|$))[^/]+)+$"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "path",
+              "sha256",
+              "bytes"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 4096,
+          "minItems": 0
+        },
+        "data": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "settings_path": {
+                  "type": "string",
+                  "maxLength": 4096,
+                  "pattern": "^(?:/(?!\\.\\.?(/|$))[^/]+)+$"
+                },
+                "cfg_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "sound_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "device_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "route_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              },
+              "required": [
+                "settings_path",
+                "cfg_sha256",
+                "sound_sha256",
+                "device_sha256",
+                "route_sha256"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "run_id",
+        "status",
+        "reason_codes",
+        "identity_sha256",
+        "artifacts",
+        "data"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "pass"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "reason_codes": {
+                "maxItems": 0
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "reason_codes": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "pass"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "settings_path": {
+                    "type": "string",
+                    "maxLength": 4096,
+                    "pattern": "^(?:/(?!\\.\\.?(/|$))[^/]+)+$"
+                  },
+                  "cfg_sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "sound_sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "device_sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "route_sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  }
+                },
+                "required": [
+                  "settings_path",
+                  "cfg_sha256",
+                  "sound_sha256",
+                  "device_sha256",
+                  "route_sha256"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "data"
+            ]
+          }
+        }
+      ]
+    },
+    "midi": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "kind": {
+          "const": "midi"
+        },
+        "run_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "status": {
+          "enum": [
+            "pass",
+            "fail",
+            "blocked"
+          ]
+        },
+        "reason_codes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]{0,63}$"
+          },
+          "maxItems": 4096,
+          "minItems": 0
+        },
+        "identity_sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "artifacts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "maxLength": 4096,
+                "pattern": "^(?:/(?!\\.\\.?(/|$))[^/]+)+$"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "path",
+              "sha256",
+              "bytes"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 4096,
+          "minItems": 0
+        },
+        "data": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "port": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 4096
+                },
+                "duration_s": {
+                  "const": 60
+                },
+                "events_artifact": {
+                  "type": "string",
+                  "maxLength": 4096,
+                  "pattern": "^(?:/(?!\\.\\.?(/|$))[^/]+)+$"
+                },
+                "event_count": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "operator_action_log": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 4096,
+                      "pattern": "^(?:/(?!\\.\\.?(/|$))[^/]+)+$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "port",
+                "duration_s",
+                "events_artifact",
+                "event_count",
+                "operator_action_log"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "run_id",
+        "status",
+        "reason_codes",
+        "identity_sha256",
+        "artifacts",
+        "data"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "pass"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "reason_codes": {
+                "maxItems": 0
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "reason_codes": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "pass"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "port": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4096
+                  },
+                  "duration_s": {
+                    "const": 60
+                  },
+                  "events_artifact": {
+                    "type": "string",
+                    "maxLength": 4096,
+                    "pattern": "^(?:/(?!\\.\\.?(/|$))[^/]+)+$"
+                  },
+                  "event_count": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "operator_action_log": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "maxLength": 4096,
+                        "pattern": "^(?:/(?!\\.\\.?(/|$))[^/]+)+$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "port",
+                  "duration_s",
+                  "events_artifact",
+                  "event_count",
+                  "operator_action_log"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "data"
+            ]
+          }
+        }
+      ]
+    },
+    "metrics-summary": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "kind": {
+          "const": "metrics-summary"
+        },
+        "run_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "status": {
+          "enum": [
+            "pass",
+            "fail",
+            "blocked"
+          ]
+        },
+        "reason_codes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]{0,63}$"
+          },
+          "maxItems": 4096,
+          "minItems": 0
+        },
+        "identity_sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "artifacts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "maxLength": 4096,
+                "pattern": "^(?:/(?!\\.\\.?(/|$))[^/]+)+$"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "path",
+              "sha256",
+              "bytes"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 4096,
+          "minItems": 0
+        },
+        "data": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "boot_id": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                },
+                "start_monotonic_ns": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "end_monotonic_ns": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "platform_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "device_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "caps_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "route_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "profile_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "mixxx_binary_sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                },
+                "context_unchanged": {
+                  "type": "boolean"
+                },
+                "duration_s": {
+                  "type": "number"
+                },
+                "samples": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "max_gap_s": {
+                  "type": "number"
+                },
+                "min_available_kib": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "max_rss_kib": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "swap_in_delta": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "swap_out_delta": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "max_temperature_c": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "throttled_nonzero": {
+                  "anyOf": [
+                    {
+                      "type": "boolean"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "device_lost": {
+                  "type": "boolean"
+                },
+                "process_changed": {
+                  "type": "boolean"
+                },
+                "log_complete": {
+                  "type": "boolean"
+                },
+                "xruns": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "audio_open_observed": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "boot_id",
+                "start_monotonic_ns",
+                "end_monotonic_ns",
+                "platform_sha256",
+                "device_sha256",
+                "caps_sha256",
+                "route_sha256",
+                "profile_sha256",
+                "mixxx_binary_sha256",
+                "context_unchanged",
+                "duration_s",
+                "samples",
+                "max_gap_s",
+                "min_available_kib",
+                "max_rss_kib",
+                "swap_in_delta",
+                "swap_out_delta",
+                "max_temperature_c",
+                "throttled_nonzero",
+                "device_lost",
+                "process_changed",
+                "log_complete",
+                "xruns",
+                "audio_open_observed"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "run_id",
+        "status",
+        "reason_codes",
+        "identity_sha256",
+        "artifacts",
+        "data"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "pass"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "reason_codes": {
+                "maxItems": 0
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "reason_codes": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "pass"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "boot_id": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+                  },
+                  "start_monotonic_ns": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "end_monotonic_ns": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "platform_sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "device_sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "caps_sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "route_sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "profile_sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "mixxx_binary_sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  "context_unchanged": {
+                    "type": "boolean"
+                  },
+                  "duration_s": {
+                    "type": "number"
+                  },
+                  "samples": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "max_gap_s": {
+                    "type": "number"
+                  },
+                  "min_available_kib": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "max_rss_kib": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "swap_in_delta": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "swap_out_delta": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "max_temperature_c": {
+                    "anyOf": [
+                      {
+                        "type": "number"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "throttled_nonzero": {
+                    "anyOf": [
+                      {
+                        "type": "boolean"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "device_lost": {
+                    "type": "boolean"
+                  },
+                  "process_changed": {
+                    "type": "boolean"
+                  },
+                  "log_complete": {
+                    "type": "boolean"
+                  },
+                  "xruns": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "audio_open_observed": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "boot_id",
+                  "start_monotonic_ns",
+                  "end_monotonic_ns",
+                  "platform_sha256",
+                  "device_sha256",
+                  "caps_sha256",
+                  "route_sha256",
+                  "profile_sha256",
+                  "mixxx_binary_sha256",
+                  "context_unchanged",
+                  "duration_s",
+                  "samples",
+                  "max_gap_s",
+                  "min_available_kib",
+                  "max_rss_kib",
+                  "swap_in_delta",
+                  "swap_out_delta",
+                  "max_temperature_c",
+                  "throttled_nonzero",
+                  "device_lost",
+                  "process_changed",
+                  "log_complete",
+                  "xruns",
+                  "audio_open_observed"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "data"
+            ]
+          }
+        }
+      ]
+    },
+    "acceptance": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "kind": {
+          "const": "acceptance"
+        },
+        "run_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "status": {
+          "enum": [
+            "pass",
+            "fail",
+            "blocked"
+          ]
+        },
+        "reason_codes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]{0,63}$"
+          },
+          "maxItems": 4096,
+          "minItems": 0
+        },
+        "identity_sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "artifacts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "maxLength": 4096,
+                "pattern": "^(?:/(?!\\.\\.?(/|$))[^/]+)+$"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "path",
+              "sha256",
+              "bytes"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 4096,
+          "minItems": 0
+        },
+        "data": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "scope": {
+                  "const": "phase2-preliminary"
+                },
+                "profile": {
+                  "enum": [
+                    "2gb",
+                    "1gb"
+                  ]
+                },
+                "checks": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 4096
+                      },
+                      "status": {
+                        "enum": [
+                          "pass",
+                          "fail",
+                          "blocked"
+                        ]
+                      },
+                      "detail": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 4096
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "status",
+                      "detail"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "maxItems": 4096,
+                  "minItems": 0
+                },
+                "production_qualified": {
+                  "const": false
+                }
+              },
+              "required": [
+                "scope",
+                "profile",
+                "checks",
+                "production_qualified"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "run_id",
+        "status",
+        "reason_codes",
+        "identity_sha256",
+        "artifacts",
+        "data"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "pass"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "reason_codes": {
+                "maxItems": 0
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "reason_codes": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "pass"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "scope": {
+                    "const": "phase2-preliminary"
+                  },
+                  "profile": {
+                    "enum": [
+                      "2gb",
+                      "1gb"
+                    ]
+                  },
+                  "checks": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 4096
+                        },
+                        "status": {
+                          "enum": [
+                            "pass",
+                            "fail",
+                            "blocked"
+                          ]
+                        },
+                        "detail": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 4096
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "status",
+                        "detail"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "maxItems": 4096,
+                    "minItems": 0
+                  },
+                  "production_qualified": {
+                    "const": false
+                  }
+                },
+                "required": [
+                  "scope",
+                  "profile",
+                  "checks",
+                  "production_qualified"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "data"
+            ]
+          }
+        }
+      ]
+    },
+    "phase1": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "kind": {
+          "const": "phase1"
+        },
+        "run_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "status": {
+          "enum": [
+            "pass",
+            "fail",
+            "blocked"
+          ]
+        },
+        "reason_codes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]{0,63}$"
+          },
+          "maxItems": 4096,
+          "minItems": 0
+        },
+        "identity_sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "artifacts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "maxLength": 4096,
+                "pattern": "^(?:/(?!\\.\\.?(/|$))[^/]+)+$"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "path",
+              "sha256",
+              "bytes"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 4096,
+          "minItems": 0
+        },
+        "data": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "ticket_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4096
+                  },
+                  "maxItems": 4096,
+                  "minItems": 0
+                },
+                "report_artifacts": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "path": {
+                        "type": "string",
+                        "maxLength": 4096,
+                        "pattern": "^(?:/(?!\\.\\.?(/|$))[^/]+)+$"
+                      },
+                      "sha256": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{64}$"
+                      }
+                    },
+                    "required": [
+                      "path",
+                      "sha256"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "maxItems": 4096,
+                  "minItems": 0
+                },
+                "blocked_ticket_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4096
+                  },
+                  "maxItems": 4096,
+                  "minItems": 0
+                },
+                "scope": {
+                  "const": "environment-baseline"
+                }
+              },
+              "required": [
+                "ticket_ids",
+                "report_artifacts",
+                "blocked_ticket_ids",
+                "scope"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "run_id",
+        "status",
+        "reason_codes",
+        "identity_sha256",
+        "artifacts",
+        "data"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "pass"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "reason_codes": {
+                "maxItems": 0
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "reason_codes": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "pass"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "ticket_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 4096
+                    },
+                    "maxItems": 4096,
+                    "minItems": 0
+                  },
+                  "report_artifacts": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "path": {
+                          "type": "string",
+                          "maxLength": 4096,
+                          "pattern": "^(?:/(?!\\.\\.?(/|$))[^/]+)+$"
+                        },
+                        "sha256": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{64}$"
+                        }
+                      },
+                      "required": [
+                        "path",
+                        "sha256"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "maxItems": 4096,
+                    "minItems": 0
+                  },
+                  "blocked_ticket_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 4096
+                    },
+                    "maxItems": 4096,
+                    "minItems": 0
+                  },
+                  "scope": {
+                    "const": "environment-baseline"
+                  }
+                },
+                "required": [
+                  "ticket_ids",
+                  "report_artifacts",
+                  "blocked_ticket_ids",
+                  "scope"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "data"
+            ]
+          }
+        }
+      ]
+    },
+    "phase2": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "kind": {
+          "const": "phase2"
+        },
+        "run_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "status": {
+          "enum": [
+            "pass",
+            "fail",
+            "blocked"
+          ]
+        },
+        "reason_codes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]{0,63}$"
+          },
+          "maxItems": 4096,
+          "minItems": 0
+        },
+        "identity_sha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "artifacts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "maxLength": 4096,
+                "pattern": "^(?:/(?!\\.\\.?(/|$))[^/]+)+$"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "bytes": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "path",
+              "sha256",
+              "bytes"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 4096,
+          "minItems": 0
+        },
+        "data": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "ticket_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4096
+                  },
+                  "maxItems": 4096,
+                  "minItems": 0
+                },
+                "report_artifacts": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "path": {
+                        "type": "string",
+                        "maxLength": 4096,
+                        "pattern": "^(?:/(?!\\.\\.?(/|$))[^/]+)+$"
+                      },
+                      "sha256": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{64}$"
+                      }
+                    },
+                    "required": [
+                      "path",
+                      "sha256"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "maxItems": 4096,
+                  "minItems": 0
+                },
+                "blocked_ticket_ids": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 4096
+                  },
+                  "maxItems": 4096,
+                  "minItems": 0
+                },
+                "scope": {
+                  "const": "two-deck-main-cue-preliminary"
+                }
+              },
+              "required": [
+                "ticket_ids",
+                "report_artifacts",
+                "blocked_ticket_ids",
+                "scope"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "kind",
+        "run_id",
+        "status",
+        "reason_codes",
+        "identity_sha256",
+        "artifacts",
+        "data"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "pass"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "reason_codes": {
+                "maxItems": 0
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "reason_codes": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "pass"
+              }
+            },
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "data": {
+                "type": "object",
+                "properties": {
+                  "ticket_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 4096
+                    },
+                    "maxItems": 4096,
+                    "minItems": 0
+                  },
+                  "report_artifacts": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "path": {
+                          "type": "string",
+                          "maxLength": 4096,
+                          "pattern": "^(?:/(?!\\.\\.?(/|$))[^/]+)+$"
+                        },
+                        "sha256": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{64}$"
+                        }
+                      },
+                      "required": [
+                        "path",
+                        "sha256"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "maxItems": 4096,
+                    "minItems": 0
+                  },
+                  "blocked_ticket_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 4096
+                    },
+                    "maxItems": 4096,
+                    "minItems": 0
+                  },
+                  "scope": {
+                    "const": "two-deck-main-cue-preliminary"
+                  }
+                },
+                "required": [
+                  "ticket_ids",
+                  "report_artifacts",
+                  "blocked_ticket_ids",
+                  "scope"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "data"
+            ]
+          }
+        }
+      ]
+    },
+    "session-fault": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "state": {
+          "enum": [
+            "clean",
+            "running",
+            "fault"
+          ]
+        },
+        "boot_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "instance_nonce": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "child_pid": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "child_start_ticks": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "consecutive_faults": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "schema_version",
+        "state",
+        "boot_id",
+        "instance_nonce",
+        "child_pid",
+        "child_start_ticks",
+        "consecutive_faults"
+      ],
+      "additionalProperties": false
+    },
+    "session-state": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "state": {
+          "enum": [
+            "BOOT_CHECK",
+            "WAIT_DEVICE",
+            "RUNNING",
+            "FAULT",
+            "READY_REARM",
+            "STOPPED"
+          ]
+        },
+        "run_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "instance_nonce": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "pid": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reason_codes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "maxItems": 4096,
+          "minItems": 0
+        }
+      },
+      "required": [
+        "schema_version",
+        "state",
+        "run_id",
+        "instance_nonce",
+        "pid",
+        "reason_codes"
+      ],
+      "additionalProperties": false
+    },
+    "session-arm": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "instance_nonce": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "requested_monotonic_ns": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "schema_version",
+        "instance_nonce",
+        "requested_monotonic_ns"
+      ],
+      "additionalProperties": false
+    },
+    "rearm-reconnect-evidence": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": 1
+        },
+        "trial_run_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "boot_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "device_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "profile_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "events_artifact": {
+          "type": "string",
+          "maxLength": 4096,
+          "pattern": "^(?:/(?!\\.\\.?(/|$))[^/]+)+$"
+        },
+        "events_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "observed_unplug_monotonic_ns": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "observed_replug_monotonic_ns": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "child_stopped_monotonic_ns": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "explicit_rearm_monotonic_ns": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rearmed_profile_artifact": {
+          "type": "string",
+          "maxLength": 4096,
+          "pattern": "^(?:/(?!\\.\\.?(/|$))[^/]+)+$"
+        },
+        "rearmed_profile_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "rearmed_successfully": {
+          "const": true
+        }
+      },
+      "required": [
+        "schema_version",
+        "trial_run_id",
+        "boot_id",
+        "device_sha256",
+        "profile_sha256",
+        "events_artifact",
+        "events_sha256",
+        "observed_unplug_monotonic_ns",
+        "observed_replug_monotonic_ns",
+        "child_stopped_monotonic_ns",
+        "explicit_rearm_monotonic_ns",
+        "rearmed_profile_artifact",
+        "rearmed_profile_sha256",
+        "rearmed_successfully"
+      ],
+      "additionalProperties": false
+    },
+    "bench-attestation": {
+      "type": "object",
+      "properties": {
+        "schema_version": { "const": 1 },
+        "status": { "enum": ["pass", "fail", "blocked"] },
+        "reason_codes": { "type": "array", "items": { "type": "string", "pattern": "^[A-Z][A-Z0-9_]{0,63}$" }, "maxItems": 4096 },
+        "data": {
+          "anyOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "properties": {
+                "run_id": { "type": "string", "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$" },
+                "boot_id": { "type": "string", "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$" },
+                "metrics_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+                "device_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+                "route_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+                "profile_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+                "operator": { "type": "string", "minLength": 1, "maxLength": 4096 },
+                "two_decks_active_seconds": { "type": "integer", "minimum": 0 },
+                "main_cue_isolation_confirmed": { "type": "boolean" },
+                "dropouts_observed": { "anyOf": [{ "type": "integer", "minimum": 0 }, { "type": "null" }] },
+                "observation_artifact": { "type": "string", "maxLength": 4096, "pattern": "^(?:/(?!\\.\\.?(/|$))[^/]+)+$" },
+                "observation_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+                "reconnect_trials": { "type": "array", "items": { "$ref": "#/$defs/reconnect-trial" }, "minItems": 3, "maxItems": 3 }
+              },
+              "required": ["run_id", "boot_id", "metrics_sha256", "device_sha256", "route_sha256", "profile_sha256", "operator", "two_decks_active_seconds", "main_cue_isolation_confirmed", "dropouts_observed", "observation_artifact", "observation_sha256", "reconnect_trials"],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": ["schema_version", "status", "reason_codes", "data"],
+      "additionalProperties": false,
+      "allOf": [
+        { "if": { "properties": { "status": { "const": "pass" } }, "required": ["status"] }, "then": { "properties": { "reason_codes": { "maxItems": 0 }, "data": { "type": "object" } } }, "else": { "properties": { "reason_codes": { "minItems": 1 } } } },
+        { "if": { "properties": { "status": { "const": "blocked" } }, "required": ["status"] }, "then": { "properties": { "data": { "type": "null" } } } }
+      ]
+    },
+    "artifact-manifest-entry": {
+      "type": "object",
+      "properties": {
+        "filename": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]{0,95}$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "bytes": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "filename",
+        "sha256",
+        "bytes"
+      ],
+      "additionalProperties": false
+    },
+    "artifact-manifest": {
+      "type": "object",
+      "properties": {
+        "run_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$"
+        },
+        "files": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/artifact-manifest-entry"
+          },
+          "maxItems": 4096,
+          "minItems": 0
+        }
+      },
+      "required": [
+        "run_id",
+        "files"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

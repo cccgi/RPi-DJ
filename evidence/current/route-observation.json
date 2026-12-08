@@ -1,0 +1,1 @@
+{"cue":[2,3],"main":[0,1],"main_cue_isolation_confirmed":true,"operator_observation":"Operator reported channels 1/2 at monitor speakers and channels 3/4 at headphones after two low-level individual-channel sweeps.","probe_format":"S24_3LE, 44100 Hz, 4 channels, -30 dBFS","tones_hz_by_zero_based_channel":{"0":440,"1":554,"2":659,"3":784}}

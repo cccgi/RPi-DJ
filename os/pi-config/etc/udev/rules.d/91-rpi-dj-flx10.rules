@@ -1,0 +1,4 @@
+# DDJ-FLX10: run the vendor audio unlock every time it appears on USB (boot, replug, wake from standby).
+# Without it the jogs show "NO AUDIO DRIVER" and no audio comes out although ALSA/Mixxx look normal (2026-12-08).
+# The work runs in a systemd service, not in udev's RUN (it unbinds/rebinds the driver and must not block udev).
+ACTION=="add", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="2b73", ATTR{idProduct}=="0041", TAG+="systemd", ENV{SYSTEMD_WANTS}+="rpi-dj-flx10-unlock.service"
