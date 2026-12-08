@@ -79,7 +79,7 @@ class Server:
                 self.e.jog_zoom(n, int(m["ticks"]))
             if "mode" in m or "step" in m:
                 self.e.jog_view(n, int(m.get("step", 1)), str(m.get("mode") or ""))
-            if m.get("variant") in ("A", "B", "C", "D"):          # jog screen A/B tests (SYSTEM tab)
+            if m.get("variant") in ("A", "B", "C", "D", "E"):          # jog screen A/B tests (SYSTEM tab)
                 self.e.jog["variant"] = m["variant"]
                 self.e.say(f"Jog marker test {m['variant']}")
             if m.get("grid") in ("beats", "dense", "none"):
@@ -151,9 +151,12 @@ class Server:
             e.jog_zoom(int(ev[1]), int(ev[2]))
         elif kind.startswith("fx_"):               # BEAT FX section (beatfx.py queues it off the event loop)
             e.beatfx.event(ev)
-        elif kind == "layer":
-            side = ev[1]
-            self.layer[side] = {1: 3, 3: 1, 2: 4, 4: 2}[self.layer[side]]
+        elif kind == "deck_on":                    # FLX-10 DECK SELECT: absolute active deck per side
+            n = int(ev[1])
+            side = "L" if n in (1, 3) else "R"
+            if self.layer[side] != n:
+                self.layer[side] = n
+                e.say(f"FLX-10 {'left' if side == 'L' else 'right'} side: DECK {n}")
             e.version += 1
 
     # ------------------------------------------------------------------ connections

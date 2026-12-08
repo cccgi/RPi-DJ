@@ -67,8 +67,10 @@ def parse(line: str):
             return None
         if ch == 6:
             return {70: ("load", "L"), 71: ("load", "R"), 101: ("back",), 122: ("view",)}.get(note)
-        if note == 114 and ch in (2, 3):
-            return ("layer", "L" if ch == 2 else "R")
+        if note == 0x3C and ch in (0, 1, 2, 3):
+            # DECK SELECT is switched inside the FLX-10; it then reports the absolute state (MIDI list p2):
+            # 9n 3C 7F = "deck n+1 control On". Follow that instead of toggling our own copy on 9x 72.
+            return ("deck_on", ch + 1)
         if ch in (0, 1, 2, 3) and note in PAGE_PREV:
             return ("jogmode", ch + 1, -1)
         if ch in (0, 1, 2, 3) and note in PAGE_NEXT:

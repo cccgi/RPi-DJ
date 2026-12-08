@@ -118,7 +118,7 @@ class Engine:
                                     "zoom": {str(n): JOG_ZOOM_DEFAULT for n in DECKS},
                                     # SYSTEM-tab A/B tests on the real jog screens (jogd reads them from state):
                                     # variant = xx 27 Digital Marker byte set A-D, grid = xx 2f beats | dense | none
-                                    "variant": "A", "grid": "beats"}
+                                    "variant": "C", "grid": "beats"}
         self._jog_ticks: Dict[int, int] = {n: 0 for n in DECKS}
         self._am_stop = threading.Event()
         self._am_thread: Optional[threading.Thread] = None

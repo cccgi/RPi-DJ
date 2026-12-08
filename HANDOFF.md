@@ -727,3 +727,27 @@ Push still waits until these are fixed + verified.
   docs/research/flx10-jog-display-modes.md section 6. Needs hardware; if a host packet is required -> USBPcap of Serato.
 - README updated (VIEW = browser, SHIFT+PAGE = jog mode, Beat FX table). NOT committed yet; NOT pushed.
 - WAITING ON USER: hardware checks (Beat FX by ear, SYNC + LED, VIEW on HDMI, SHIFT+PAGE, hands, bars, T-JOG1/2).
+- 23:14 HDMI view fixes (wide-list footer margin, compact row 40 px) deployed + screenshot-verified (3 views).
+  Local commit 7b39b53 (on top of df59906). NOT pushed: push only after the user's hardware check.
+  Push cmd: git -c safe.directory=E:/_Projects/RPi-DJ push -u origin main
+
+## 2026-12-08 23:35: user hardware test results + fixes (deployed, bak-20261208-233238)
+USER REPORT: Beat FX no audible effect (all 14); SYNC works; hands still glitch -> "disable for now"; no bars;
+SHIFT+PAGE changes nothing on the jog screens; deck 1 screen shows 2 waveforms, deck 2 only play/remaining time;
+wants rekordbox-like per-jog independent views incl. dual waveforms on both; decks 3/4 "non-functional"; VIEW OK.
+FINDINGS / FIXES:
+- Beat FX: beatfx.json showed the user's CH selector last sent CH 4 (nothing playing on deck 4) -> silence. Plugin DSP
+  verified offline on the Pi (/tmp/fxdiff: all 14 change the audio strongly). BUG: parameter1 is NATIVE BPM (Mixxx
+  ControlEffectKnob + bridge engine.setValue) - we sent bpm/300 (fixed: send bpm). New: journal logs every FX event;
+  ON while routed to a non-playing deck toasts a warning. In-Mixxx silent test impossible (deck VU pre-effects,
+  main VU before main effects).
+- Hands: default xx27 variant C (rotation bytes frozen) = disabled. Likely real cause: b22 (step every 123.2 ticks)
+  vs b21 (wraps every 128 ticks) drift -> variant E = b22 as the carry of b21. Test later via MIXER tab.
+- Display modes: NOT in the MIDI list (ch16 has marker/BPM/time/cue/sync/show-hide only) and not decoded in the
+  Veezuhz notes -> the host (rekordbox) switches them over HID. Our jog "mode" only swapped the centre picture.
+  Root-cause path: USB capture of rekordbox on the PC (USBPcap/Wireshark) while pressing SHIFT+PAGE per deck.
+- Decks 3/4: engine fine (core load to deck 3 OK, waveform uploaded). DECK SELECT is switched inside the FLX-10,
+  which reports 9n 3C 7F "deck n control On" (MIDI list p2). Core now follows that (was a blind toggle on 9x 72).
+  Exact failure unknown -> passive MIDI logger flx-midilog (systemd-run, 4 h) -> /var/tmp/flx-midi.log.
+- Seen: Mixxx 2.6 log "Engine thread not scheduled with SCHED_FIFO" -> check rtprio for 2.6 binary (click risk).
+NEXT: user test with the logger running (sequence in the reply), then analyse /var/tmp/flx-midi.log.

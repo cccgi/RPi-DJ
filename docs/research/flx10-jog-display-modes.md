@@ -108,3 +108,11 @@ Hardware tests for the user (FLX-10 awake, two tracks loaded, both playing):
 - T-JOG2: in that layout, press SHIFT + MIX POINT SELECT ▶. Does the mixing deck number change?
 - T-JOG3: hands: still twitching? If yes, try MIXER tab JOG MARKER TEST B, C, D; report which is smooth.
 - T-JOG4: bars: are beat/bar ticks visible on the waveform with JOG BEAT GRID = BEATS? Compare DENSE / NONE.
+
+## 7. Hardware result 2026-12-08 23:30
+SHIFT+PAGE did nothing visible; deck 1 showed the dual (own + mixing deck) waveform, deck 2 only play/remaining
+time. The display layout is not a MIDI function (the official list's ch16 section has no mode command) and no
+public decode has it, so rekordbox/Serato must set it over HID. Next: capture rekordbox <-> FLX-10 USB traffic on
+the PC while pressing SHIFT+PAGE on each deck and SHIFT twice, then diff for the mode command.
+Hands: likely cause = b21/b22 period mismatch (128 vs 123.2 ticks); hands frozen by default (variant C), carry
+variant E to test.

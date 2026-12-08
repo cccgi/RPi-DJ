@@ -438,7 +438,10 @@ class Deck:
     def xx27(self, variant: str = "A") -> bytes:
         """Per-deck state at 200 Hz. `variant` = SYSTEM-tab A/B test for the glitching Digital Marker ("hands"):
         A = Serato-matched (Veezuhz final decode)   B = b22 platter counter held 0 (as Serato does on decks 3/4)
-        C = B + b21 held 0x80 (older captures)      D = A in Serato's 'smoothplay' mode set (b3 80, b19 00, e0 01 00)"""
+        C = B + b21 held 0x80 = hands FROZEN (default since 2026-12-08: the user asked to disable the glitching hands)
+        D = A in Serato's 'smoothplay' mode set (b3 80, b19 00, e0 01 00)
+        E = A with b22 as the carry of b21 (b22:b21 = one 16-bit counter ticks*2). A's b22 steps every 123.2 ticks
+            while b21 wraps every 128, so the two drift and the hand jumps back every ~8 steps: likely the glitch."""
         p = zeros()
         p[0], p[1], p[2], p[3], p[4] = self.db, 0x27, 0xB4, 0x88, 0x01
         rr = self.ratio()
@@ -460,7 +463,12 @@ class Deck:
         p[19], p[20], p[25] = 0x07, 0x0E, 0x80
         ticks = sec_int * 1024 + min(1023, int(sub * 1024))
         p[21] = 0x80 if variant == "C" else (ticks * 2) & 0xFF
-        p[22] = int(ticks / 123.2) % 15 if self.n <= 2 and variant in ("A", "D") else 0
+        if self.n <= 2 and variant in ("A", "D"):
+            p[22] = int(ticks / 123.2) % 15
+        elif self.n <= 2 and variant == "E":
+            p[22] = ((ticks * 2) >> 8) % 15
+        else:
+            p[22] = 0
         p[29] = camelot_byte(self.key)
         p[30], p[31] = 0x0D, STATE31[self.db]
         p[32], p[33], p[34] = 0xAD, 0x05, 0x00
@@ -562,7 +570,7 @@ class JogD:
         self.decks = {n: Deck(n) for n in (1, 2, 3, 4)}
         self.jobs: "queue.Queue[int]" = queue.Queue()
         self.art = ART.read_bytes() if ART.exists() else b""
-        self.variant = "A"       # xx 27 marker A/B test (core state jog.variant, SYSTEM tab)
+        self.variant = "C"       # xx 27 marker A/B test (core state jog.variant, SYSTEM tab)
         self.grid = "beats"      # xx 2f grid mode (core state jog.grid, SYSTEM tab)
         self.core_ok = False
         self.stop = threading.Event()
@@ -595,7 +603,7 @@ class JogD:
             st = m.get("state") or {}
             jog = st.get("jog") or {}
             modes = jog.get("mode")                       # per deck {"1": "wave", ...} (older core: one string)
-            if jog.get("variant") in ("A", "B", "C", "D"):
+            if jog.get("variant") in ("A", "B", "C", "D", "E"):
                 self.variant = jog["variant"]
             if jog.get("grid") in GRID_MODES:
                 self.grid = jog["grid"]

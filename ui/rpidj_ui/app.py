@@ -932,11 +932,11 @@ class TouchWindow(QtWidgets.QWidget):
         # A/B tests on the real jog screens (jogd): Digital Marker byte set A-D, beat grid source
         row = QtWidgets.QHBoxLayout()
         self.varb: Dict[str, QtWidgets.QPushButton] = {}
-        for k in ("A", "B", "C", "D"):
-            b = btn(k, (lambda k=k: self.core.req("jog", self.result, variant=k)), h=40)
+        for k in ("C", "A", "B", "D", "E"):
+            b = btn("OFF" if k == "C" else k, (lambda k=k: self.core.req("jog", self.result, variant=k)), h=40)
             self.varb[k] = b
             row.addWidget(b)
-        group(3, 0, "JOG MARKER TEST · watch the hands", row)
+        group(3, 0, "JOG HANDS · OFF = frozen · A-E = tests", row)
         row = QtWidgets.QHBoxLayout()
         self.gridb: Dict[str, QtWidgets.QPushButton] = {}
         for k in ("beats", "dense", "none"):

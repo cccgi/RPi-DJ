@@ -11,7 +11,8 @@ Hardware (DDJ-FLX10 manual pp.54-57, 92-98; official MIDI list p.3; MIDI parsed 
   BEAT FX ON/OFF                    -> effect slot enabled (LED driven by the Mixxx mapping output 0x94 0x47)
   SHIFT + ON/OFF                    -> release: switch off immediately
 
-Mixxx 2.6 facts (probed on the Pi 2026-12-08 with PC ECHO): knobs = bpm (parameter1, 0..1 = 0..300 BPM), level
+Mixxx 2.6 facts (probed on the Pi 2026-12-08 with PC ECHO): knobs = bpm (parameter1, NATIVE units 0..300 BPM: Mixxx
+`parameterN` is a ControlPotmeter value and the bridge uses engine.setValue; bpm/300 was a bug, 2026-12-08), level
 (parameter2, follows meta), knob1, knob2; LV2 enumeration/toggle ports become button parameters: button_parameter1 =
 beat index 0..9 (raw). loaded_effect = 1-based index in Mixxx's VISIBLE list = effects.xml order (2.6 prepends
 built-ins missing from both lists: keep effects.xml complete, see plugins/proclub_fx_arm64/mixxx/effects.xml).
@@ -153,7 +154,7 @@ class BeatFx:
             bpm = 0.0                                    # 0 = the plugin's own auto BPM tracker
         if force or abs(bpm - self.last_bpm) >= 0.05:
             self.last_bpm = bpm
-            self.link.set([(SLOT, "parameter1", bpm / 300.0)])
+            self.link.set([(SLOT, "parameter1", bpm)])
 
     def _bpm_loop(self) -> None:
         tick = 0
@@ -193,6 +194,8 @@ class BeatFx:
 
     def _handle(self, ev: tuple) -> None:
         kind = ev[0]
+        if kind != "fx_level":                           # journal trail of what the FLX-10 actually sent
+            print("beatfx event:", ev, flush=True)
         if kind == "fx_select":
             i = int(ev[1]) % len(FX)
             if i != self.fx:
@@ -229,7 +232,12 @@ class BeatFx:
                                    (SLOT, "button_parameter1", float(self.beat)), (SLOT, "meta", self.level)])
                     self._push_bpm(force=True)
             self.link.set([(SLOT, "enabled", 1.0 if self.on else 0.0)])
-            self.say(self._label() + (" · ON" if self.on else " · OFF"))
+            msg = self._label() + (" · ON" if self.on else " · OFF")
+            if self.on and self.ch in ("1", "2", "3", "4") and \
+                    not self.v.get((f"[Channel{self.ch}]", "play"), 0.0):
+                # 2026-12-08 user test: selector left on CH 4 with nothing playing there = "no effect at all"
+                msg += f" · DECK {self.ch} IS NOT PLAYING: turn the CH selector to the playing deck or MASTER"
+            self.say(msg)
         elif kind == "fx_release":
             self.on = False
             self.link.set([(SLOT, "enabled", 0.0)])
