@@ -335,386 +335,66 @@
                 </options>
             </control>
             <control>
-                <group>[QuickEffectRack1_[Channel1]]</group>
-                <key>super1</key>
+                <group>[Master]</group>
+                <key>DDJFLX10.cfxKnob</key>
                 <description>CHANNEL  1  COLOR FX/Filter knob   MSB</description>
-                <status>0xB0</status>
+                <status>0xB6</status>
                 <midino>0x17</midino>
                 <options>
-                    <fourteen-bit-msb/>
+                    <script-binding/>
                 </options>
             </control>
             <control>
-                <group>[QuickEffectRack1_[Channel2]]</group>
-                <key>super1</key>
+                <group>[Master]</group>
+                <key>DDJFLX10.cfxKnob</key>
                 <description>CHANNEL 2 COLOR FX/Filter knob MSB</description>
-                <status>0xB1</status>
-                <midino>0x17</midino>
+                <status>0xB6</status>
+                <midino>0x18</midino>
                 <options>
-                    <fourteen-bit-msb/>
+                    <script-binding/>
                 </options>
             </control>
             <control>
-                <group>[QuickEffectRack1_[Channel3]]</group>
-                <key>super1</key>
+                <group>[Master]</group>
+                <key>DDJFLX10.cfxKnob</key>
                 <description>CHANNEL 3 COLOR FX/Filter knob MSB</description>
-                <status>0xB2</status>
-                <midino>0x17</midino>
+                <status>0xB6</status>
+                <midino>0x19</midino>
                 <options>
-                    <fourteen-bit-msb/>
+                    <script-binding/>
                 </options>
             </control>
             <control>
-                <group>[QuickEffectRack1_[Channel4]]</group>
-                <key>super1</key>
+                <group>[Master]</group>
+                <key>DDJFLX10.cfxKnob</key>
                 <description>COLOR FX/Filter knob   MSB</description>
-                <status>0xB3</status>
+                <status>0xB6</status>
                 <midino>0x1A</midino>
                 <options>
-                    <fourteen-bit-msb/>
+                    <script-binding/>
                 </options>
             </control>
             <!-- ============================================ -->
             <!-- === QUICK EFFECTS - COMPLETE MAPPING === -->
             <!-- ============================================ -->
             <!-- Quick Effects Enable/Disable Toggles -->
-            <control>
-                <group>[QuickEffectRack1_[Channel1]]</group>
-                <key>enabled</key>
-                <description>QUICK EFFECT ENABLE (DECK1) - toggle</description>
-                <status>0x90</status>
-                <midino>0x18</midino>
-                <options>
-                    <button/>
-                </options>
-            </control>
-            <control>
-                <group>[QuickEffectRack1_[Channel2]]</group>
-                <key>enabled</key>
-                <description>QUICK EFFECT ENABLE (DECK2) - toggle</description>
-                <status>0x91</status>
-                <midino>0x18</midino>
-                <options>
-                    <button/>
-                </options>
-            </control>
-            <control>
-                <group>[QuickEffectRack1_[Channel3]]</group>
-                <key>enabled</key>
-                <description>QUICK EFFECT ENABLE (DECK3) - toggle</description>
-                <status>0x92</status>
-                <midino>0x18</midino>
-                <options>
-                    <button/>
-                </options>
-            </control>
-            <control>
-                <group>[QuickEffectRack1_[Channel4]]</group>
-                <key>enabled</key>
-                <description>QUICK EFFECT ENABLE (DECK4) - toggle</description>
-                <status>0x93</status>
-                <midino>0x18</midino>
-                <options>
-                    <button/>
-                </options>
-            </control>
             
             <!-- Quick Effects Parameter 1 (Knob) -->
-            <control>
-                <group>[QuickEffectRack1_[Channel1]]</group>
-                <key>parameter1</key>
-                <description>QUICK EFFECT PARAM1 (DECK1) - knob MSB</description>
-                <status>0xB0</status>
-                <midino>0x11</midino>
-                <options>
-                    <fourteen-bit-msb/>
-                </options>
-            </control>
-            <control>
-                <group>[QuickEffectRack1_[Channel2]]</group>
-                <key>parameter1</key>
-                <description>QUICK EFFECT PARAM1 (DECK2) - knob MSB</description>
-                <status>0xB1</status>
-                <midino>0x11</midino>
-                <options>
-                    <fourteen-bit-msb/>
-                </options>
-            </control>
-            <control>
-                <group>[QuickEffectRack1_[Channel3]]</group>
-                <key>parameter1</key>
-                <description>QUICK EFFECT PARAM1 (DECK3) - knob MSB</description>
-                <status>0xB2</status>
-                <midino>0x11</midino>
-                <options>
-                    <fourteen-bit-msb/>
-                </options>
-            </control>
-            <control>
-                <group>[QuickEffectRack1_[Channel4]]</group>
-                <key>parameter1</key>
-                <description>QUICK EFFECT PARAM1 (DECK4) - knob MSB</description>
-                <status>0xB3</status>
-                <midino>0x11</midino>
-                <options>
-                    <fourteen-bit-msb/>
-                </options>
-            </control>
             
             <!-- Quick Effects Parameter 2 (Knob) -->
-            <control>
-                <group>[QuickEffectRack1_[Channel1]]</group>
-                <key>parameter2</key>
-                <description>QUICK EFFECT PARAM2 (DECK1) - knob MSB</description>
-                <status>0xB0</status>
-                <midino>0x12</midino>
-                <options>
-                    <fourteen-bit-msb/>
-                </options>
-            </control>
-            <control>
-                <group>[QuickEffectRack1_[Channel2]]</group>
-                <key>parameter2</key>
-                <description>QUICK EFFECT PARAM2 (DECK2) - knob MSB</description>
-                <status>0xB1</status>
-                <midino>0x12</midino>
-                <options>
-                    <fourteen-bit-msb/>
-                </options>
-            </control>
-            <control>
-                <group>[QuickEffectRack1_[Channel3]]</group>
-                <key>parameter2</key>
-                <description>QUICK EFFECT PARAM2 (DECK3) - knob MSB</description>
-                <status>0xB2</status>
-                <midino>0x12</midino>
-                <options>
-                    <fourteen-bit-msb/>
-                </options>
-            </control>
-            <control>
-                <group>[QuickEffectRack1_[Channel4]]</group>
-                <key>parameter2</key>
-                <description>QUICK EFFECT PARAM2 (DECK4) - knob MSB</description>
-                <status>0xB3</status>
-                <midino>0x12</midino>
-                <options>
-                    <fourteen-bit-msb/>
-                </options>
-            </control>
             
             <!-- Quick Effects Mix/Wet-Dry -->
-            <control>
-                <group>[QuickEffectRack1_[Channel1]]</group>
-                <key>mix</key>
-                <description>QUICK EFFECT MIX (DECK1) - wet/dry balance</description>
-                <status>0xB0</status>
-                <midino>0x13</midino>
-                <options>
-                    <fourteen-bit-msb/>
-                </options>
-            </control>
-            <control>
-                <group>[QuickEffectRack1_[Channel2]]</group>
-                <key>mix</key>
-                <description>QUICK EFFECT MIX (DECK2) - wet/dry balance</description>
-                <status>0xB1</status>
-                <midino>0x13</midino>
-                <options>
-                    <fourteen-bit-msb/>
-                </options>
-            </control>
-            <control>
-                <group>[QuickEffectRack1_[Channel3]]</group>
-                <key>mix</key>
-                <description>QUICK EFFECT MIX (DECK3) - wet/dry balance</description>
-                <status>0xB2</status>
-                <midino>0x13</midino>
-                <options>
-                    <fourteen-bit-msb/>
-                </options>
-            </control>
-            <control>
-                <group>[QuickEffectRack1_[Channel4]]</group>
-                <key>mix</key>
-                <description>QUICK EFFECT MIX (DECK4) - wet/dry balance</description>
-                <status>0xB3</status>
-                <midino>0x13</midino>
-                <options>
-                    <fourteen-bit-msb/>
-                </options>
-            </control>
             
             <!-- ============================================ -->
             <!-- === STEMS - VOLUME CONTROLS === -->
             <!-- ============================================ -->
             <!-- Stems Volume per Channel (if Mixxx 2.6+ supports) -->
-            <control>
-                <group>[Stem1_Channel1]</group>
-                <key>volume</key>
-                <description>STEMS VOLUME 1 (DECK1) - fader MSB</description>
-                <status>0xB0</status>
-                <midino>0x18</midino>
-                <options>
-                    <fourteen-bit-msb/>
-                </options>
-            </control>
-            <control>
-                <group>[Stem2_Channel1]</group>
-                <key>volume</key>
-                <description>STEMS VOLUME 2 (DECK1) - fader MSB</description>
-                <status>0xB0</status>
-                <midino>0x19</midino>
-                <options>
-                    <fourteen-bit-msb/>
-                </options>
-            </control>
-            <control>
-                <group>[Stem3_Channel1]</group>
-                <key>volume</key>
-                <description>STEMS VOLUME 3 (DECK1) - fader MSB</description>
-                <status>0xB0</status>
-                <midino>0x1A</midino>
-                <options>
-                    <fourteen-bit-msb/>
-                </options>
-            </control>
-            <control>
-                <group>[Stem4_Channel1]</group>
-                <key>volume</key>
-                <description>STEMS VOLUME 4 (DECK1) - fader MSB</description>
-                <status>0xB0</status>
-                <midino>0x1B</midino>
-                <options>
-                    <fourteen-bit-msb/>
-                </options>
-            </control>
             
             <!-- Stems Volume for Deck 2 -->
-            <control>
-                <group>[Stem1_Channel2]</group>
-                <key>volume</key>
-                <description>STEMS VOLUME 1 (DECK2) - fader MSB</description>
-                <status>0xB1</status>
-                <midino>0x18</midino>
-                <options>
-                    <fourteen-bit-msb/>
-                </options>
-            </control>
-            <control>
-                <group>[Stem2_Channel2]</group>
-                <key>volume</key>
-                <description>STEMS VOLUME 2 (DECK2) - fader MSB</description>
-                <status>0xB1</status>
-                <midino>0x19</midino>
-                <options>
-                    <fourteen-bit-msb/>
-                </options>
-            </control>
-            <control>
-                <group>[Stem3_Channel2]</group>
-                <key>volume</key>
-                <description>STEMS VOLUME 3 (DECK2) - fader MSB</description>
-                <status>0xB1</status>
-                <midino>0x1A</midino>
-                <options>
-                    <fourteen-bit-msb/>
-                </options>
-            </control>
-            <control>
-                <group>[Stem4_Channel2]</group>
-                <key>volume</key>
-                <description>STEMS VOLUME 4 (DECK2) - fader MSB</description>
-                <status>0xB1</status>
-                <midino>0x1B</midino>
-                <options>
-                    <fourteen-bit-msb/>
-                </options>
-            </control>
             
             <!-- Stems Volume for Deck 3 -->
-            <control>
-                <group>[Stem1_Channel3]</group>
-                <key>volume</key>
-                <description>STEMS VOLUME 1 (DECK3) - fader MSB</description>
-                <status>0xB2</status>
-                <midino>0x18</midino>
-                <options>
-                    <fourteen-bit-msb/>
-                </options>
-            </control>
-            <control>
-                <group>[Stem2_Channel3]</group>
-                <key>volume</key>
-                <description>STEMS VOLUME 2 (DECK3) - fader MSB</description>
-                <status>0xB2</status>
-                <midino>0x19</midino>
-                <options>
-                    <fourteen-bit-msb/>
-                </options>
-            </control>
-            <control>
-                <group>[Stem3_Channel3]</group>
-                <key>volume</key>
-                <description>STEMS VOLUME 3 (DECK3) - fader MSB</description>
-                <status>0xB2</status>
-                <midino>0x1A</midino>
-                <options>
-                    <fourteen-bit-msb/>
-                </options>
-            </control>
-            <control>
-                <group>[Stem4_Channel3]</group>
-                <key>volume</key>
-                <description>STEMS VOLUME 4 (DECK3) - fader MSB</description>
-                <status>0xB2</status>
-                <midino>0x1B</midino>
-                <options>
-                    <fourteen-bit-msb/>
-                </options>
-            </control>
             
             <!-- Stems Volume for Deck 4 -->
-            <control>
-                <group>[Stem1_Channel4]</group>
-                <key>volume</key>
-                <description>STEMS VOLUME 1 (DECK4) - fader MSB</description>
-                <status>0xB3</status>
-                <midino>0x18</midino>
-                <options>
-                    <fourteen-bit-msb/>
-                </options>
-            </control>
-            <control>
-                <group>[Stem2_Channel4]</group>
-                <key>volume</key>
-                <description>STEMS VOLUME 2 (DECK4) - fader MSB</description>
-                <status>0xB3</status>
-                <midino>0x19</midino>
-                <options>
-                    <fourteen-bit-msb/>
-                </options>
-            </control>
-            <control>
-                <group>[Stem3_Channel4]</group>
-                <key>volume</key>
-                <description>STEMS VOLUME 3 (DECK4) - fader MSB</description>
-                <status>0xB3</status>
-                <midino>0x1A</midino>
-                <options>
-                    <fourteen-bit-msb/>
-                </options>
-            </control>
-            <control>
-                <group>[Stem4_Channel4]</group>
-                <key>volume</key>
-                <description>STEMS VOLUME 4 (DECK4) - fader MSB</description>
-                <status>0xB3</status>
-                <midino>0x1B</midino>
-                <options>
-                    <fourteen-bit-msb/>
-                </options>
-            </control>
             
             <control>
                 <group>[Channel1]</group>
@@ -1063,7 +743,7 @@
             <!-- Loop Double (Shift + Loop Out) -->
             <control>
                 <group>[Channel1]</group>
-                <key>loop_double</key>
+                <key>reloop_toggle</key>
                 <description>LOOP DOUBLE (DECK1)</description>
                 <status>0x90</status>
                 <midino>0x4D</midino>
@@ -1071,7 +751,7 @@
             </control>
             <control>
                 <group>[Channel2]</group>
-                <key>loop_double</key>
+                <key>reloop_toggle</key>
                 <description>LOOP DOUBLE (DECK2)</description>
                 <status>0x91</status>
                 <midino>0x4D</midino>
@@ -1079,7 +759,7 @@
             </control>
             <control>
                 <group>[Channel3]</group>
-                <key>loop_double</key>
+                <key>reloop_toggle</key>
                 <description>LOOP DOUBLE (DECK3)</description>
                 <status>0x92</status>
                 <midino>0x4D</midino>
@@ -1087,7 +767,7 @@
             </control>
             <control>
                 <group>[Channel4]</group>
-                <key>loop_double</key>
+                <key>reloop_toggle</key>
                 <description>LOOP DOUBLE (DECK4)</description>
                 <status>0x93</status>
                 <midino>0x4D</midino>
@@ -1097,7 +777,7 @@
             <!-- Reloop/Exit (4 Beat button) -->
             <control>
                 <group>[Channel1]</group>
-                <key>reloop_toggle</key>
+                <key>beatloop_4_toggle</key>
                 <description>RELOOP/EXIT (DECK1)</description>
                 <status>0x90</status>
                 <midino>0x14</midino>
@@ -1105,7 +785,7 @@
             </control>
             <control>
                 <group>[Channel2]</group>
-                <key>reloop_toggle</key>
+                <key>beatloop_4_toggle</key>
                 <description>RELOOP/EXIT (DECK2)</description>
                 <status>0x91</status>
                 <midino>0x14</midino>
@@ -1113,7 +793,7 @@
             </control>
             <control>
                 <group>[Channel3]</group>
-                <key>reloop_toggle</key>
+                <key>beatloop_4_toggle</key>
                 <description>RELOOP/EXIT (DECK3)</description>
                 <status>0x92</status>
                 <midino>0x14</midino>
@@ -1121,7 +801,7 @@
             </control>
             <control>
                 <group>[Channel4]</group>
-                <key>reloop_toggle</key>
+                <key>beatloop_4_toggle</key>
                 <description>RELOOP/EXIT (DECK4)</description>
                 <status>0x93</status>
                 <midino>0x14</midino>
@@ -1472,46 +1152,6 @@
                 </options>
             </control>
             <control>
-                <group>[Channel1]</group>
-                <key>DDJFLX10.jogInputHandler</key>
-                <description>JOG +4 BEATJUMP (DECK1) - rotate</description>
-                <status>0xB0</status>
-                <midino>0x29</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel2]</group>
-                <key>DDJFLX10.jogInputHandler</key>
-                <description>JOG +4 BEATJUMP (DECK2) - rotate</description>
-                <status>0xB1</status>
-                <midino>0x29</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel3]</group>
-                <key>DDJFLX10.jogInputHandler</key>
-                <description>JOG +4 BEATJUMP (DECK3) - rotate</description>
-                <status>0xB2</status>
-                <midino>0x29</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
-                <group>[Channel4]</group>
-                <key>DDJFLX10.jogInputHandler</key>
-                <description>JOG +4 BEATJUMP (DECK4) - rotate</description>
-                <status>0xB3</status>
-                <midino>0x29</midino>
-                <options>
-                    <script-binding/>
-                </options>
-            </control>
-            <control>
                 <group>[EqualizerRack1_[Channel1]_Effect1]</group>
                 <key>parameter2</key>
                 <description>CHAN 1 MID EQ LSB</description>
@@ -1672,43 +1312,43 @@
                 </options>
             </control>
             <control>
-                <group>[QuickEffectRack1_[Channel1]]</group>
-                <key>super1</key>
+                <group>[Master]</group>
+                <key>DDJFLX10.cfxKnob</key>
                 <description>CHANNEL  1  COLOR FX/Filter knob  LSB</description>
-                <status>0xB0</status>
+                <status>0xB6</status>
                 <midino>0x37</midino>
                 <options>
-                    <fourteen-bit-lsb/>
+                    <script-binding/>
                 </options>
             </control>
             <control>
-                <group>[QuickEffectRack1_[Channel2]]</group>
-                <key>super1</key>
+                <group>[Master]</group>
+                <key>DDJFLX10.cfxKnob</key>
                 <description>CHANNEL 2 COLOR FX/Filter knob LSB</description>
-                <status>0xB1</status>
-                <midino>0x37</midino>
+                <status>0xB6</status>
+                <midino>0x38</midino>
                 <options>
-                    <fourteen-bit-lsb/>
+                    <script-binding/>
                 </options>
             </control>
             <control>
-                <group>[QuickEffectRack1_[Channel3]]</group>
-                <key>super1</key>
+                <group>[Master]</group>
+                <key>DDJFLX10.cfxKnob</key>
                 <description>CHANNEL 3 COLOR FX/Filter knob LSB</description>
-                <status>0xB2</status>
-                <midino>0x37</midino>
+                <status>0xB6</status>
+                <midino>0x39</midino>
                 <options>
-                    <fourteen-bit-lsb/>
+                    <script-binding/>
                 </options>
             </control>
             <control>
-                <group>[QuickEffectRack1_[Channel4]]</group>
-                <key>super1</key>
+                <group>[Master]</group>
+                <key>DDJFLX10.cfxKnob</key>
                 <description>COLOR FX/Filter knob  LSB</description>
-                <status>0xB3</status>
+                <status>0xB6</status>
                 <midino>0x3A</midino>
                 <options>
-                    <fourteen-bit-lsb/>
+                    <script-binding/>
                 </options>
             </control>
             <control>
@@ -2253,82 +1893,82 @@
             </control>
             <control>
                 <group>[Channel1]</group>
-                <key>DDJFLX10.beatjumpBackward</key>
+                <key>back</key>
                 <description>BEAT JUMP BACK +SHIFT (DECK1)</description>
                 <status>0x90</status>
                 <midino>0x70</midino>
                 <options>
-                    <script-binding/>
+                    <normal/>
                 </options>
             </control>
             <control>
                 <group>[Channel2]</group>
-                <key>DDJFLX10.beatjumpBackward</key>
+                <key>back</key>
                 <description>BEAT JUMP BACK +SHIFT (DECK2)</description>
                 <status>0x91</status>
                 <midino>0x70</midino>
                 <options>
-                    <script-binding/>
+                    <normal/>
                 </options>
             </control>
             <control>
                 <group>[Channel3]</group>
-                <key>DDJFLX10.beatjumpBackward</key>
+                <key>back</key>
                 <description>BEAT JUMP BACK +SHIFT (DECK3)</description>
                 <status>0x92</status>
                 <midino>0x70</midino>
                 <options>
-                    <script-binding/>
+                    <normal/>
                 </options>
             </control>
             <control>
                 <group>[Channel4]</group>
-                <key>DDJFLX10.beatjumpBackward</key>
+                <key>back</key>
                 <description>BEAT JUMP BACK +SHIFT (DECK4)</description>
                 <status>0x93</status>
                 <midino>0x70</midino>
                 <options>
-                    <script-binding/>
+                    <normal/>
                 </options>
             </control>
             <control>
                 <group>[Channel1]</group>
-                <key>DDJFLX10.beatjumpForward</key>
+                <key>fwd</key>
                 <description>BEAT JUMP FWD +SHIFT (DECK1)</description>
                 <status>0x90</status>
                 <midino>0x71</midino>
                 <options>
-                    <script-binding/>
+                    <normal/>
                 </options>
             </control>
             <control>
                 <group>[Channel2]</group>
-                <key>DDJFLX10.beatjumpForward</key>
+                <key>fwd</key>
                 <description>BEAT JUMP FWD +SHIFT (DECK2)</description>
                 <status>0x91</status>
                 <midino>0x71</midino>
                 <options>
-                    <script-binding/>
+                    <normal/>
                 </options>
             </control>
             <control>
                 <group>[Channel3]</group>
-                <key>DDJFLX10.beatjumpForward</key>
+                <key>fwd</key>
                 <description>BEAT JUMP FWD +SHIFT (DECK3)</description>
                 <status>0x92</status>
                 <midino>0x71</midino>
                 <options>
-                    <script-binding/>
+                    <normal/>
                 </options>
             </control>
             <control>
                 <group>[Channel4]</group>
-                <key>DDJFLX10.beatjumpForward</key>
+                <key>fwd</key>
                 <description>BEAT JUMP FWD +SHIFT (DECK4)</description>
                 <status>0x93</status>
                 <midino>0x71</midino>
                 <options>
-                    <script-binding/>
+                    <normal/>
                 </options>
             </control>
             <control>
@@ -2379,6 +2019,2557 @@
                     <script-binding/>
                 </options>
             </control>
+            <!-- 2026-12-09 rekordbox coverage audit (tools/flx10_mapping_audit.py): controls rekordbox maps -->
+            <control>
+                <group>[Channel1]</group>
+                <key>play</key>
+                <description>SHIFT+PLAY/PAUSE (DECK1)</description>
+                <status>0x90</status>
+                <midino>0x47</midino>
+                <options>
+                    <normal/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>rate</key>
+                <description>SHIFT+TEMPO MSB (DECK1)</description>
+                <status>0xB0</status>
+                <midino>0x05</midino>
+                <options>
+                    <fourteen-bit-msb/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>rate</key>
+                <description>SHIFT+TEMPO LSB (DECK1)</description>
+                <status>0xB0</status>
+                <midino>0x25</midino>
+                <options>
+                    <fourteen-bit-lsb/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>sync_leader</key>
+                <description>SHIFT+SYNC = MASTER (DECK1)</description>
+                <status>0x90</status>
+                <midino>0x5C</midino>
+                <options>
+                    <normal/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>keylock</key>
+                <description>KEY SYNC long press = MASTER TEMPO (DECK1)</description>
+                <status>0x90</status>
+                <midino>0x1A</midino>
+                <options>
+                    <normal/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>reset_key</key>
+                <description>SHIFT+KEY SYNC = KEY RESET (DECK1)</description>
+                <status>0x90</status>
+                <midino>0x64</midino>
+                <options>
+                    <normal/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>loop_halve</key>
+                <description>LOOP IN while looping = 1/2X (DECK1)</description>
+                <status>0x90</status>
+                <midino>0x12</midino>
+                <options>
+                    <normal/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>loop_double</key>
+                <description>LOOP OUT while looping = 2X (DECK1)</description>
+                <status>0x90</status>
+                <midino>0x13</midino>
+                <options>
+                    <normal/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>reloop_toggle</key>
+                <description>SHIFT+4 BEAT LOOP = loop active (DECK1)</description>
+                <status>0x90</status>
+                <midino>0x50</midino>
+                <options>
+                    <normal/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>quantize</key>
+                <description>QUANTIZE (DECK1)</description>
+                <status>0x90</status>
+                <midino>0x35</midino>
+                <options>
+                    <normal/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>bpm_tap</key>
+                <description>SHIFT+QUANTIZE = TAP BPM (DECK1)</description>
+                <status>0x90</status>
+                <midino>0x68</midino>
+                <options>
+                    <normal/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>DDJFLX10.vinylMode</key>
+                <description>SHIFT+SLIP = VINYL (DECK1)</description>
+                <status>0x90</status>
+                <midino>0x17</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>DDJFLX10.vinylState</key>
+                <description>VINYL state (DECK1)</description>
+                <status>0x90</status>
+                <midino>0x3A</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>DDJFLX10.activePart</key>
+                <description>ACTIVE PART DRUMS (DECK1)</description>
+                <status>0x90</status>
+                <midino>0x0D</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>DDJFLX10.activePart</key>
+                <description>ACTIVE PART VOCAL (DECK1)</description>
+                <status>0x90</status>
+                <midino>0x0E</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>DDJFLX10.activePart</key>
+                <description>ACTIVE PART INST (DECK1)</description>
+                <status>0x90</status>
+                <midino>0x0F</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>DDJFLX10.faderStart</key>
+                <description>CH FADER START PLAY (DECK1)</description>
+                <status>0x90</status>
+                <midino>0x66</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>DDJFLX10.faderStart</key>
+                <description>CH FADER START CUE (DECK1)</description>
+                <status>0x90</status>
+                <midino>0x52</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>DDJFLX10.gridAdjust</key>
+                <description>GRID ADJUST (hold) (DECK1)</description>
+                <status>0x90</status>
+                <midino>0x79</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>DDJFLX10.gridSlide</key>
+                <description>GRID SLIDE (hold) (DECK1)</description>
+                <status>0x90</status>
+                <midino>0x0A</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>DDJFLX10.padModeButton</key>
+                <description>HOT CUE mode (DECK1)</description>
+                <status>0x90</status>
+                <midino>0x1B</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>DDJFLX10.padModeButton</key>
+                <description>PAD FX1 mode (DECK1)</description>
+                <status>0x90</status>
+                <midino>0x1E</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>DDJFLX10.padModeButton</key>
+                <description>BEAT JUMP mode (DECK1)</description>
+                <status>0x90</status>
+                <midino>0x20</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>DDJFLX10.padModeButton</key>
+                <description>SAMPLER mode (DECK1)</description>
+                <status>0x90</status>
+                <midino>0x22</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>DDJFLX10.padModeButton</key>
+                <description>KEYBOARD mode (DECK1)</description>
+                <status>0x90</status>
+                <midino>0x69</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>DDJFLX10.padModeButton</key>
+                <description>PAD FX2 mode (DECK1)</description>
+                <status>0x90</status>
+                <midino>0x6B</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>DDJFLX10.padModeButton</key>
+                <description>BEAT LOOP mode (DECK1)</description>
+                <status>0x90</status>
+                <midino>0x6D</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>DDJFLX10.padModeButton</key>
+                <description>KEY SHIFT mode (DECK1)</description>
+                <status>0x90</status>
+                <midino>0x6F</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>DDJFLX10.pageButton</key>
+                <description>PAGE &lt; (pad mode 1) (DECK1)</description>
+                <status>0x90</status>
+                <midino>0x24</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>DDJFLX10.pageButton</key>
+                <description>PAGE &lt; (pad mode 2) (DECK1)</description>
+                <status>0x90</status>
+                <midino>0x25</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>DDJFLX10.pageButton</key>
+                <description>PAGE &lt; (pad mode 3) (DECK1)</description>
+                <status>0x90</status>
+                <midino>0x26</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>DDJFLX10.pageButton</key>
+                <description>PAGE &lt; (pad mode 4) (DECK1)</description>
+                <status>0x90</status>
+                <midino>0x27</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>DDJFLX10.pageButton</key>
+                <description>PAGE &lt; (pad mode 5) (DECK1)</description>
+                <status>0x90</status>
+                <midino>0x28</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>DDJFLX10.pageButton</key>
+                <description>PAGE &lt; (pad mode 6) (DECK1)</description>
+                <status>0x90</status>
+                <midino>0x29</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>DDJFLX10.pageButton</key>
+                <description>PAGE &lt; (pad mode 7) (DECK1)</description>
+                <status>0x90</status>
+                <midino>0x2A</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>DDJFLX10.pageButton</key>
+                <description>PAGE &lt; (pad mode 8) (DECK1)</description>
+                <status>0x90</status>
+                <midino>0x2B</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>DDJFLX10.pageButton</key>
+                <description>PAGE &gt; (pad mode 1) (DECK1)</description>
+                <status>0x90</status>
+                <midino>0x2C</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>DDJFLX10.pageButton</key>
+                <description>PAGE &gt; (pad mode 2) (DECK1)</description>
+                <status>0x90</status>
+                <midino>0x2D</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>DDJFLX10.pageButton</key>
+                <description>PAGE &gt; (pad mode 3) (DECK1)</description>
+                <status>0x90</status>
+                <midino>0x2E</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>DDJFLX10.pageButton</key>
+                <description>PAGE &gt; (pad mode 4) (DECK1)</description>
+                <status>0x90</status>
+                <midino>0x2F</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>DDJFLX10.pageButton</key>
+                <description>PAGE &gt; (pad mode 5) (DECK1)</description>
+                <status>0x90</status>
+                <midino>0x30</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>DDJFLX10.pageButton</key>
+                <description>PAGE &gt; (pad mode 6) (DECK1)</description>
+                <status>0x90</status>
+                <midino>0x31</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>DDJFLX10.pageButton</key>
+                <description>PAGE &gt; (pad mode 7) (DECK1)</description>
+                <status>0x90</status>
+                <midino>0x32</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>DDJFLX10.pageButton</key>
+                <description>PAGE &gt; (pad mode 8) (DECK1)</description>
+                <status>0x90</status>
+                <midino>0x33</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>DDJFLX10.partIsolator</key>
+                <description>PART ISOLATOR INST MSB (DECK1)</description>
+                <status>0xB0</status>
+                <midino>0x08</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>DDJFLX10.partIsolator</key>
+                <description>PART ISOLATOR INST LSB (DECK1)</description>
+                <status>0xB0</status>
+                <midino>0x28</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>DDJFLX10.partIsolator</key>
+                <description>PART ISOLATOR VOCAL MSB (DECK1)</description>
+                <status>0xB0</status>
+                <midino>0x0C</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>DDJFLX10.partIsolator</key>
+                <description>PART ISOLATOR VOCAL LSB (DECK1)</description>
+                <status>0xB0</status>
+                <midino>0x2C</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>DDJFLX10.partIsolator</key>
+                <description>PART ISOLATOR DRUMS MSB (DECK1)</description>
+                <status>0xB0</status>
+                <midino>0x10</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>DDJFLX10.partIsolator</key>
+                <description>PART ISOLATOR DRUMS LSB (DECK1)</description>
+                <status>0xB0</status>
+                <midino>0x30</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>play</key>
+                <description>SHIFT+PLAY/PAUSE (DECK2)</description>
+                <status>0x91</status>
+                <midino>0x47</midino>
+                <options>
+                    <normal/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>rate</key>
+                <description>SHIFT+TEMPO MSB (DECK2)</description>
+                <status>0xB1</status>
+                <midino>0x05</midino>
+                <options>
+                    <fourteen-bit-msb/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>rate</key>
+                <description>SHIFT+TEMPO LSB (DECK2)</description>
+                <status>0xB1</status>
+                <midino>0x25</midino>
+                <options>
+                    <fourteen-bit-lsb/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>sync_leader</key>
+                <description>SHIFT+SYNC = MASTER (DECK2)</description>
+                <status>0x91</status>
+                <midino>0x5C</midino>
+                <options>
+                    <normal/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>keylock</key>
+                <description>KEY SYNC long press = MASTER TEMPO (DECK2)</description>
+                <status>0x91</status>
+                <midino>0x1A</midino>
+                <options>
+                    <normal/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>reset_key</key>
+                <description>SHIFT+KEY SYNC = KEY RESET (DECK2)</description>
+                <status>0x91</status>
+                <midino>0x64</midino>
+                <options>
+                    <normal/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>loop_halve</key>
+                <description>LOOP IN while looping = 1/2X (DECK2)</description>
+                <status>0x91</status>
+                <midino>0x12</midino>
+                <options>
+                    <normal/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>loop_double</key>
+                <description>LOOP OUT while looping = 2X (DECK2)</description>
+                <status>0x91</status>
+                <midino>0x13</midino>
+                <options>
+                    <normal/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>reloop_toggle</key>
+                <description>SHIFT+4 BEAT LOOP = loop active (DECK2)</description>
+                <status>0x91</status>
+                <midino>0x50</midino>
+                <options>
+                    <normal/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>quantize</key>
+                <description>QUANTIZE (DECK2)</description>
+                <status>0x91</status>
+                <midino>0x35</midino>
+                <options>
+                    <normal/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>bpm_tap</key>
+                <description>SHIFT+QUANTIZE = TAP BPM (DECK2)</description>
+                <status>0x91</status>
+                <midino>0x68</midino>
+                <options>
+                    <normal/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>DDJFLX10.vinylMode</key>
+                <description>SHIFT+SLIP = VINYL (DECK2)</description>
+                <status>0x91</status>
+                <midino>0x17</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>DDJFLX10.vinylState</key>
+                <description>VINYL state (DECK2)</description>
+                <status>0x91</status>
+                <midino>0x3A</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>DDJFLX10.activePart</key>
+                <description>ACTIVE PART DRUMS (DECK2)</description>
+                <status>0x91</status>
+                <midino>0x0D</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>DDJFLX10.activePart</key>
+                <description>ACTIVE PART VOCAL (DECK2)</description>
+                <status>0x91</status>
+                <midino>0x0E</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>DDJFLX10.activePart</key>
+                <description>ACTIVE PART INST (DECK2)</description>
+                <status>0x91</status>
+                <midino>0x0F</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>DDJFLX10.faderStart</key>
+                <description>CH FADER START PLAY (DECK2)</description>
+                <status>0x91</status>
+                <midino>0x66</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>DDJFLX10.faderStart</key>
+                <description>CH FADER START CUE (DECK2)</description>
+                <status>0x91</status>
+                <midino>0x52</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>DDJFLX10.gridAdjust</key>
+                <description>GRID ADJUST (hold) (DECK2)</description>
+                <status>0x91</status>
+                <midino>0x79</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>DDJFLX10.gridSlide</key>
+                <description>GRID SLIDE (hold) (DECK2)</description>
+                <status>0x91</status>
+                <midino>0x0A</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>DDJFLX10.padModeButton</key>
+                <description>HOT CUE mode (DECK2)</description>
+                <status>0x91</status>
+                <midino>0x1B</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>DDJFLX10.padModeButton</key>
+                <description>PAD FX1 mode (DECK2)</description>
+                <status>0x91</status>
+                <midino>0x1E</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>DDJFLX10.padModeButton</key>
+                <description>BEAT JUMP mode (DECK2)</description>
+                <status>0x91</status>
+                <midino>0x20</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>DDJFLX10.padModeButton</key>
+                <description>SAMPLER mode (DECK2)</description>
+                <status>0x91</status>
+                <midino>0x22</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>DDJFLX10.padModeButton</key>
+                <description>KEYBOARD mode (DECK2)</description>
+                <status>0x91</status>
+                <midino>0x69</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>DDJFLX10.padModeButton</key>
+                <description>PAD FX2 mode (DECK2)</description>
+                <status>0x91</status>
+                <midino>0x6B</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>DDJFLX10.padModeButton</key>
+                <description>BEAT LOOP mode (DECK2)</description>
+                <status>0x91</status>
+                <midino>0x6D</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>DDJFLX10.padModeButton</key>
+                <description>KEY SHIFT mode (DECK2)</description>
+                <status>0x91</status>
+                <midino>0x6F</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>DDJFLX10.pageButton</key>
+                <description>PAGE &lt; (pad mode 1) (DECK2)</description>
+                <status>0x91</status>
+                <midino>0x24</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>DDJFLX10.pageButton</key>
+                <description>PAGE &lt; (pad mode 2) (DECK2)</description>
+                <status>0x91</status>
+                <midino>0x25</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>DDJFLX10.pageButton</key>
+                <description>PAGE &lt; (pad mode 3) (DECK2)</description>
+                <status>0x91</status>
+                <midino>0x26</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>DDJFLX10.pageButton</key>
+                <description>PAGE &lt; (pad mode 4) (DECK2)</description>
+                <status>0x91</status>
+                <midino>0x27</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>DDJFLX10.pageButton</key>
+                <description>PAGE &lt; (pad mode 5) (DECK2)</description>
+                <status>0x91</status>
+                <midino>0x28</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>DDJFLX10.pageButton</key>
+                <description>PAGE &lt; (pad mode 6) (DECK2)</description>
+                <status>0x91</status>
+                <midino>0x29</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>DDJFLX10.pageButton</key>
+                <description>PAGE &lt; (pad mode 7) (DECK2)</description>
+                <status>0x91</status>
+                <midino>0x2A</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>DDJFLX10.pageButton</key>
+                <description>PAGE &lt; (pad mode 8) (DECK2)</description>
+                <status>0x91</status>
+                <midino>0x2B</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>DDJFLX10.pageButton</key>
+                <description>PAGE &gt; (pad mode 1) (DECK2)</description>
+                <status>0x91</status>
+                <midino>0x2C</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>DDJFLX10.pageButton</key>
+                <description>PAGE &gt; (pad mode 2) (DECK2)</description>
+                <status>0x91</status>
+                <midino>0x2D</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>DDJFLX10.pageButton</key>
+                <description>PAGE &gt; (pad mode 3) (DECK2)</description>
+                <status>0x91</status>
+                <midino>0x2E</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>DDJFLX10.pageButton</key>
+                <description>PAGE &gt; (pad mode 4) (DECK2)</description>
+                <status>0x91</status>
+                <midino>0x2F</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>DDJFLX10.pageButton</key>
+                <description>PAGE &gt; (pad mode 5) (DECK2)</description>
+                <status>0x91</status>
+                <midino>0x30</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>DDJFLX10.pageButton</key>
+                <description>PAGE &gt; (pad mode 6) (DECK2)</description>
+                <status>0x91</status>
+                <midino>0x31</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>DDJFLX10.pageButton</key>
+                <description>PAGE &gt; (pad mode 7) (DECK2)</description>
+                <status>0x91</status>
+                <midino>0x32</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>DDJFLX10.pageButton</key>
+                <description>PAGE &gt; (pad mode 8) (DECK2)</description>
+                <status>0x91</status>
+                <midino>0x33</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>DDJFLX10.partIsolator</key>
+                <description>PART ISOLATOR INST MSB (DECK2)</description>
+                <status>0xB1</status>
+                <midino>0x08</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>DDJFLX10.partIsolator</key>
+                <description>PART ISOLATOR INST LSB (DECK2)</description>
+                <status>0xB1</status>
+                <midino>0x28</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>DDJFLX10.partIsolator</key>
+                <description>PART ISOLATOR VOCAL MSB (DECK2)</description>
+                <status>0xB1</status>
+                <midino>0x0C</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>DDJFLX10.partIsolator</key>
+                <description>PART ISOLATOR VOCAL LSB (DECK2)</description>
+                <status>0xB1</status>
+                <midino>0x2C</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>DDJFLX10.partIsolator</key>
+                <description>PART ISOLATOR DRUMS MSB (DECK2)</description>
+                <status>0xB1</status>
+                <midino>0x10</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>DDJFLX10.partIsolator</key>
+                <description>PART ISOLATOR DRUMS LSB (DECK2)</description>
+                <status>0xB1</status>
+                <midino>0x30</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>play</key>
+                <description>SHIFT+PLAY/PAUSE (DECK3)</description>
+                <status>0x92</status>
+                <midino>0x47</midino>
+                <options>
+                    <normal/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>rate</key>
+                <description>SHIFT+TEMPO MSB (DECK3)</description>
+                <status>0xB2</status>
+                <midino>0x05</midino>
+                <options>
+                    <fourteen-bit-msb/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>rate</key>
+                <description>SHIFT+TEMPO LSB (DECK3)</description>
+                <status>0xB2</status>
+                <midino>0x25</midino>
+                <options>
+                    <fourteen-bit-lsb/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>sync_leader</key>
+                <description>SHIFT+SYNC = MASTER (DECK3)</description>
+                <status>0x92</status>
+                <midino>0x5C</midino>
+                <options>
+                    <normal/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>keylock</key>
+                <description>KEY SYNC long press = MASTER TEMPO (DECK3)</description>
+                <status>0x92</status>
+                <midino>0x1A</midino>
+                <options>
+                    <normal/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>reset_key</key>
+                <description>SHIFT+KEY SYNC = KEY RESET (DECK3)</description>
+                <status>0x92</status>
+                <midino>0x64</midino>
+                <options>
+                    <normal/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>loop_halve</key>
+                <description>LOOP IN while looping = 1/2X (DECK3)</description>
+                <status>0x92</status>
+                <midino>0x12</midino>
+                <options>
+                    <normal/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>loop_double</key>
+                <description>LOOP OUT while looping = 2X (DECK3)</description>
+                <status>0x92</status>
+                <midino>0x13</midino>
+                <options>
+                    <normal/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>reloop_toggle</key>
+                <description>SHIFT+4 BEAT LOOP = loop active (DECK3)</description>
+                <status>0x92</status>
+                <midino>0x50</midino>
+                <options>
+                    <normal/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>quantize</key>
+                <description>QUANTIZE (DECK3)</description>
+                <status>0x92</status>
+                <midino>0x35</midino>
+                <options>
+                    <normal/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>bpm_tap</key>
+                <description>SHIFT+QUANTIZE = TAP BPM (DECK3)</description>
+                <status>0x92</status>
+                <midino>0x68</midino>
+                <options>
+                    <normal/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>DDJFLX10.vinylMode</key>
+                <description>SHIFT+SLIP = VINYL (DECK3)</description>
+                <status>0x92</status>
+                <midino>0x17</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>DDJFLX10.vinylState</key>
+                <description>VINYL state (DECK3)</description>
+                <status>0x92</status>
+                <midino>0x3A</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>DDJFLX10.activePart</key>
+                <description>ACTIVE PART DRUMS (DECK3)</description>
+                <status>0x92</status>
+                <midino>0x0D</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>DDJFLX10.activePart</key>
+                <description>ACTIVE PART VOCAL (DECK3)</description>
+                <status>0x92</status>
+                <midino>0x0E</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>DDJFLX10.activePart</key>
+                <description>ACTIVE PART INST (DECK3)</description>
+                <status>0x92</status>
+                <midino>0x0F</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>DDJFLX10.faderStart</key>
+                <description>CH FADER START PLAY (DECK3)</description>
+                <status>0x92</status>
+                <midino>0x66</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>DDJFLX10.faderStart</key>
+                <description>CH FADER START CUE (DECK3)</description>
+                <status>0x92</status>
+                <midino>0x52</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>DDJFLX10.gridAdjust</key>
+                <description>GRID ADJUST (hold) (DECK3)</description>
+                <status>0x92</status>
+                <midino>0x79</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>DDJFLX10.gridSlide</key>
+                <description>GRID SLIDE (hold) (DECK3)</description>
+                <status>0x92</status>
+                <midino>0x0A</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>DDJFLX10.padModeButton</key>
+                <description>HOT CUE mode (DECK3)</description>
+                <status>0x92</status>
+                <midino>0x1B</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>DDJFLX10.padModeButton</key>
+                <description>PAD FX1 mode (DECK3)</description>
+                <status>0x92</status>
+                <midino>0x1E</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>DDJFLX10.padModeButton</key>
+                <description>BEAT JUMP mode (DECK3)</description>
+                <status>0x92</status>
+                <midino>0x20</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>DDJFLX10.padModeButton</key>
+                <description>SAMPLER mode (DECK3)</description>
+                <status>0x92</status>
+                <midino>0x22</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>DDJFLX10.padModeButton</key>
+                <description>KEYBOARD mode (DECK3)</description>
+                <status>0x92</status>
+                <midino>0x69</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>DDJFLX10.padModeButton</key>
+                <description>PAD FX2 mode (DECK3)</description>
+                <status>0x92</status>
+                <midino>0x6B</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>DDJFLX10.padModeButton</key>
+                <description>BEAT LOOP mode (DECK3)</description>
+                <status>0x92</status>
+                <midino>0x6D</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>DDJFLX10.padModeButton</key>
+                <description>KEY SHIFT mode (DECK3)</description>
+                <status>0x92</status>
+                <midino>0x6F</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>DDJFLX10.pageButton</key>
+                <description>PAGE &lt; (pad mode 1) (DECK3)</description>
+                <status>0x92</status>
+                <midino>0x24</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>DDJFLX10.pageButton</key>
+                <description>PAGE &lt; (pad mode 2) (DECK3)</description>
+                <status>0x92</status>
+                <midino>0x25</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>DDJFLX10.pageButton</key>
+                <description>PAGE &lt; (pad mode 3) (DECK3)</description>
+                <status>0x92</status>
+                <midino>0x26</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>DDJFLX10.pageButton</key>
+                <description>PAGE &lt; (pad mode 4) (DECK3)</description>
+                <status>0x92</status>
+                <midino>0x27</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>DDJFLX10.pageButton</key>
+                <description>PAGE &lt; (pad mode 5) (DECK3)</description>
+                <status>0x92</status>
+                <midino>0x28</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>DDJFLX10.pageButton</key>
+                <description>PAGE &lt; (pad mode 6) (DECK3)</description>
+                <status>0x92</status>
+                <midino>0x29</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>DDJFLX10.pageButton</key>
+                <description>PAGE &lt; (pad mode 7) (DECK3)</description>
+                <status>0x92</status>
+                <midino>0x2A</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>DDJFLX10.pageButton</key>
+                <description>PAGE &lt; (pad mode 8) (DECK3)</description>
+                <status>0x92</status>
+                <midino>0x2B</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>DDJFLX10.pageButton</key>
+                <description>PAGE &gt; (pad mode 1) (DECK3)</description>
+                <status>0x92</status>
+                <midino>0x2C</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>DDJFLX10.pageButton</key>
+                <description>PAGE &gt; (pad mode 2) (DECK3)</description>
+                <status>0x92</status>
+                <midino>0x2D</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>DDJFLX10.pageButton</key>
+                <description>PAGE &gt; (pad mode 3) (DECK3)</description>
+                <status>0x92</status>
+                <midino>0x2E</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>DDJFLX10.pageButton</key>
+                <description>PAGE &gt; (pad mode 4) (DECK3)</description>
+                <status>0x92</status>
+                <midino>0x2F</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>DDJFLX10.pageButton</key>
+                <description>PAGE &gt; (pad mode 5) (DECK3)</description>
+                <status>0x92</status>
+                <midino>0x30</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>DDJFLX10.pageButton</key>
+                <description>PAGE &gt; (pad mode 6) (DECK3)</description>
+                <status>0x92</status>
+                <midino>0x31</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>DDJFLX10.pageButton</key>
+                <description>PAGE &gt; (pad mode 7) (DECK3)</description>
+                <status>0x92</status>
+                <midino>0x32</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>DDJFLX10.pageButton</key>
+                <description>PAGE &gt; (pad mode 8) (DECK3)</description>
+                <status>0x92</status>
+                <midino>0x33</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>DDJFLX10.partIsolator</key>
+                <description>PART ISOLATOR INST MSB (DECK3)</description>
+                <status>0xB2</status>
+                <midino>0x08</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>DDJFLX10.partIsolator</key>
+                <description>PART ISOLATOR INST LSB (DECK3)</description>
+                <status>0xB2</status>
+                <midino>0x28</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>DDJFLX10.partIsolator</key>
+                <description>PART ISOLATOR VOCAL MSB (DECK3)</description>
+                <status>0xB2</status>
+                <midino>0x0C</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>DDJFLX10.partIsolator</key>
+                <description>PART ISOLATOR VOCAL LSB (DECK3)</description>
+                <status>0xB2</status>
+                <midino>0x2C</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>DDJFLX10.partIsolator</key>
+                <description>PART ISOLATOR DRUMS MSB (DECK3)</description>
+                <status>0xB2</status>
+                <midino>0x10</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>DDJFLX10.partIsolator</key>
+                <description>PART ISOLATOR DRUMS LSB (DECK3)</description>
+                <status>0xB2</status>
+                <midino>0x30</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>play</key>
+                <description>SHIFT+PLAY/PAUSE (DECK4)</description>
+                <status>0x93</status>
+                <midino>0x47</midino>
+                <options>
+                    <normal/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>rate</key>
+                <description>SHIFT+TEMPO MSB (DECK4)</description>
+                <status>0xB3</status>
+                <midino>0x05</midino>
+                <options>
+                    <fourteen-bit-msb/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>rate</key>
+                <description>SHIFT+TEMPO LSB (DECK4)</description>
+                <status>0xB3</status>
+                <midino>0x25</midino>
+                <options>
+                    <fourteen-bit-lsb/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>sync_leader</key>
+                <description>SHIFT+SYNC = MASTER (DECK4)</description>
+                <status>0x93</status>
+                <midino>0x5C</midino>
+                <options>
+                    <normal/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>keylock</key>
+                <description>KEY SYNC long press = MASTER TEMPO (DECK4)</description>
+                <status>0x93</status>
+                <midino>0x1A</midino>
+                <options>
+                    <normal/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>reset_key</key>
+                <description>SHIFT+KEY SYNC = KEY RESET (DECK4)</description>
+                <status>0x93</status>
+                <midino>0x64</midino>
+                <options>
+                    <normal/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>loop_halve</key>
+                <description>LOOP IN while looping = 1/2X (DECK4)</description>
+                <status>0x93</status>
+                <midino>0x12</midino>
+                <options>
+                    <normal/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>loop_double</key>
+                <description>LOOP OUT while looping = 2X (DECK4)</description>
+                <status>0x93</status>
+                <midino>0x13</midino>
+                <options>
+                    <normal/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>reloop_toggle</key>
+                <description>SHIFT+4 BEAT LOOP = loop active (DECK4)</description>
+                <status>0x93</status>
+                <midino>0x50</midino>
+                <options>
+                    <normal/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>quantize</key>
+                <description>QUANTIZE (DECK4)</description>
+                <status>0x93</status>
+                <midino>0x35</midino>
+                <options>
+                    <normal/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>bpm_tap</key>
+                <description>SHIFT+QUANTIZE = TAP BPM (DECK4)</description>
+                <status>0x93</status>
+                <midino>0x68</midino>
+                <options>
+                    <normal/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>DDJFLX10.vinylMode</key>
+                <description>SHIFT+SLIP = VINYL (DECK4)</description>
+                <status>0x93</status>
+                <midino>0x17</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>DDJFLX10.vinylState</key>
+                <description>VINYL state (DECK4)</description>
+                <status>0x93</status>
+                <midino>0x3A</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>DDJFLX10.activePart</key>
+                <description>ACTIVE PART DRUMS (DECK4)</description>
+                <status>0x93</status>
+                <midino>0x0D</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>DDJFLX10.activePart</key>
+                <description>ACTIVE PART VOCAL (DECK4)</description>
+                <status>0x93</status>
+                <midino>0x0E</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>DDJFLX10.activePart</key>
+                <description>ACTIVE PART INST (DECK4)</description>
+                <status>0x93</status>
+                <midino>0x0F</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>DDJFLX10.faderStart</key>
+                <description>CH FADER START PLAY (DECK4)</description>
+                <status>0x93</status>
+                <midino>0x66</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>DDJFLX10.faderStart</key>
+                <description>CH FADER START CUE (DECK4)</description>
+                <status>0x93</status>
+                <midino>0x52</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>DDJFLX10.gridAdjust</key>
+                <description>GRID ADJUST (hold) (DECK4)</description>
+                <status>0x93</status>
+                <midino>0x79</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>DDJFLX10.gridSlide</key>
+                <description>GRID SLIDE (hold) (DECK4)</description>
+                <status>0x93</status>
+                <midino>0x0A</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>DDJFLX10.padModeButton</key>
+                <description>HOT CUE mode (DECK4)</description>
+                <status>0x93</status>
+                <midino>0x1B</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>DDJFLX10.padModeButton</key>
+                <description>PAD FX1 mode (DECK4)</description>
+                <status>0x93</status>
+                <midino>0x1E</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>DDJFLX10.padModeButton</key>
+                <description>BEAT JUMP mode (DECK4)</description>
+                <status>0x93</status>
+                <midino>0x20</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>DDJFLX10.padModeButton</key>
+                <description>SAMPLER mode (DECK4)</description>
+                <status>0x93</status>
+                <midino>0x22</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>DDJFLX10.padModeButton</key>
+                <description>KEYBOARD mode (DECK4)</description>
+                <status>0x93</status>
+                <midino>0x69</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>DDJFLX10.padModeButton</key>
+                <description>PAD FX2 mode (DECK4)</description>
+                <status>0x93</status>
+                <midino>0x6B</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>DDJFLX10.padModeButton</key>
+                <description>BEAT LOOP mode (DECK4)</description>
+                <status>0x93</status>
+                <midino>0x6D</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>DDJFLX10.padModeButton</key>
+                <description>KEY SHIFT mode (DECK4)</description>
+                <status>0x93</status>
+                <midino>0x6F</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>DDJFLX10.pageButton</key>
+                <description>PAGE &lt; (pad mode 1) (DECK4)</description>
+                <status>0x93</status>
+                <midino>0x24</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>DDJFLX10.pageButton</key>
+                <description>PAGE &lt; (pad mode 2) (DECK4)</description>
+                <status>0x93</status>
+                <midino>0x25</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>DDJFLX10.pageButton</key>
+                <description>PAGE &lt; (pad mode 3) (DECK4)</description>
+                <status>0x93</status>
+                <midino>0x26</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>DDJFLX10.pageButton</key>
+                <description>PAGE &lt; (pad mode 4) (DECK4)</description>
+                <status>0x93</status>
+                <midino>0x27</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>DDJFLX10.pageButton</key>
+                <description>PAGE &lt; (pad mode 5) (DECK4)</description>
+                <status>0x93</status>
+                <midino>0x28</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>DDJFLX10.pageButton</key>
+                <description>PAGE &lt; (pad mode 6) (DECK4)</description>
+                <status>0x93</status>
+                <midino>0x29</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>DDJFLX10.pageButton</key>
+                <description>PAGE &lt; (pad mode 7) (DECK4)</description>
+                <status>0x93</status>
+                <midino>0x2A</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>DDJFLX10.pageButton</key>
+                <description>PAGE &lt; (pad mode 8) (DECK4)</description>
+                <status>0x93</status>
+                <midino>0x2B</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>DDJFLX10.pageButton</key>
+                <description>PAGE &gt; (pad mode 1) (DECK4)</description>
+                <status>0x93</status>
+                <midino>0x2C</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>DDJFLX10.pageButton</key>
+                <description>PAGE &gt; (pad mode 2) (DECK4)</description>
+                <status>0x93</status>
+                <midino>0x2D</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>DDJFLX10.pageButton</key>
+                <description>PAGE &gt; (pad mode 3) (DECK4)</description>
+                <status>0x93</status>
+                <midino>0x2E</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>DDJFLX10.pageButton</key>
+                <description>PAGE &gt; (pad mode 4) (DECK4)</description>
+                <status>0x93</status>
+                <midino>0x2F</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>DDJFLX10.pageButton</key>
+                <description>PAGE &gt; (pad mode 5) (DECK4)</description>
+                <status>0x93</status>
+                <midino>0x30</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>DDJFLX10.pageButton</key>
+                <description>PAGE &gt; (pad mode 6) (DECK4)</description>
+                <status>0x93</status>
+                <midino>0x31</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>DDJFLX10.pageButton</key>
+                <description>PAGE &gt; (pad mode 7) (DECK4)</description>
+                <status>0x93</status>
+                <midino>0x32</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>DDJFLX10.pageButton</key>
+                <description>PAGE &gt; (pad mode 8) (DECK4)</description>
+                <status>0x93</status>
+                <midino>0x33</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>DDJFLX10.partIsolator</key>
+                <description>PART ISOLATOR INST MSB (DECK4)</description>
+                <status>0xB3</status>
+                <midino>0x08</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>DDJFLX10.partIsolator</key>
+                <description>PART ISOLATOR INST LSB (DECK4)</description>
+                <status>0xB3</status>
+                <midino>0x28</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>DDJFLX10.partIsolator</key>
+                <description>PART ISOLATOR VOCAL MSB (DECK4)</description>
+                <status>0xB3</status>
+                <midino>0x0C</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>DDJFLX10.partIsolator</key>
+                <description>PART ISOLATOR VOCAL LSB (DECK4)</description>
+                <status>0xB3</status>
+                <midino>0x2C</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>DDJFLX10.partIsolator</key>
+                <description>PART ISOLATOR DRUMS MSB (DECK4)</description>
+                <status>0xB3</status>
+                <midino>0x10</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>DDJFLX10.partIsolator</key>
+                <description>PART ISOLATOR DRUMS LSB (DECK4)</description>
+                <status>0xB3</status>
+                <midino>0x30</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Master]</group>
+                <key>DDJFLX10.masterCue</key>
+                <description>MASTER CUE</description>
+                <status>0x96</status>
+                <midino>0x63</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Master]</group>
+                <key>DDJFLX10.masterCue</key>
+                <description>SHIFT+MASTER CUE</description>
+                <status>0x96</status>
+                <midino>0x62</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Master]</group>
+                <key>DDJFLX10.samplerCue</key>
+                <description>SAMPLER headphone CUE</description>
+                <status>0x96</status>
+                <midino>0x69</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Master]</group>
+                <key>DDJFLX10.samplerVolume</key>
+                <description>SAMPLER VOLUME MSB</description>
+                <status>0xB6</status>
+                <midino>0x03</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Master]</group>
+                <key>DDJFLX10.samplerVolume</key>
+                <description>SAMPLER VOLUME LSB</description>
+                <status>0xB6</status>
+                <midino>0x23</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>DDJFLX10.partIsolatorToggle</key>
+                <description>SHIFT+HEADPHONE CUE = PART ISOLATOR on/off (DECK1)</description>
+                <status>0x90</status>
+                <midino>0x39</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>DDJFLX10.shiftButton</key>
+                <description>SHIFT (DECK1)</description>
+                <status>0x90</status>
+                <midino>0x3F</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>DDJFLX10.partIsolatorToggle</key>
+                <description>SHIFT+HEADPHONE CUE = PART ISOLATOR on/off (DECK2)</description>
+                <status>0x91</status>
+                <midino>0x39</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>DDJFLX10.shiftButton</key>
+                <description>SHIFT (DECK2)</description>
+                <status>0x91</status>
+                <midino>0x3F</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>DDJFLX10.partIsolatorToggle</key>
+                <description>SHIFT+HEADPHONE CUE = PART ISOLATOR on/off (DECK3)</description>
+                <status>0x92</status>
+                <midino>0x39</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>DDJFLX10.shiftButton</key>
+                <description>SHIFT (DECK3)</description>
+                <status>0x92</status>
+                <midino>0x3F</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>DDJFLX10.inputSelect</key>
+                <description>INPUT SELECT USB A (DECK3)</description>
+                <status>0x92</status>
+                <midino>0x55</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>DDJFLX10.inputSelect</key>
+                <description>INPUT SELECT PHONO/LINE (DECK3)</description>
+                <status>0x92</status>
+                <midino>0x56</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel3]</group>
+                <key>DDJFLX10.inputSelect</key>
+                <description>INPUT SELECT USB B (DECK3)</description>
+                <status>0x92</status>
+                <midino>0x57</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>DDJFLX10.partIsolatorToggle</key>
+                <description>SHIFT+HEADPHONE CUE = PART ISOLATOR on/off (DECK4)</description>
+                <status>0x93</status>
+                <midino>0x39</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>DDJFLX10.shiftButton</key>
+                <description>SHIFT (DECK4)</description>
+                <status>0x93</status>
+                <midino>0x3F</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>DDJFLX10.inputSelect</key>
+                <description>INPUT SELECT USB A (DECK4)</description>
+                <status>0x93</status>
+                <midino>0x55</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>DDJFLX10.inputSelect</key>
+                <description>INPUT SELECT PHONO/LINE (DECK4)</description>
+                <status>0x93</status>
+                <midino>0x56</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel4]</group>
+                <key>DDJFLX10.inputSelect</key>
+                <description>INPUT SELECT USB B (DECK4)</description>
+                <status>0x93</status>
+                <midino>0x57</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Master]</group>
+                <key>DDJFLX10.cfxSelect</key>
+                <description>SOUND COLOR FX 1</description>
+                <status>0x96</status>
+                <midino>0x00</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Master]</group>
+                <key>DDJFLX10.cfxSelect</key>
+                <description>SOUND COLOR FX 2</description>
+                <status>0x96</status>
+                <midino>0x01</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Master]</group>
+                <key>DDJFLX10.cfxSelect</key>
+                <description>SOUND COLOR FX 3</description>
+                <status>0x96</status>
+                <midino>0x02</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Master]</group>
+                <key>DDJFLX10.cfxSelect</key>
+                <description>SOUND COLOR FX 4</description>
+                <status>0x96</status>
+                <midino>0x03</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Master]</group>
+                <key>DDJFLX10.cfxSelect</key>
+                <description>SOUND COLOR FX 5</description>
+                <status>0x96</status>
+                <midino>0x04</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Master]</group>
+                <key>DDJFLX10.cfxSelect</key>
+                <description>SOUND COLOR FX 6</description>
+                <status>0x96</status>
+                <midino>0x05</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Master]</group>
+                <key>DDJFLX10.cfxSelect</key>
+                <description>SOUND COLOR FX 1 (SHIFT)</description>
+                <status>0x96</status>
+                <midino>0x08</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Master]</group>
+                <key>DDJFLX10.cfxSelect</key>
+                <description>SOUND COLOR FX 2 (SHIFT)</description>
+                <status>0x96</status>
+                <midino>0x09</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Master]</group>
+                <key>DDJFLX10.cfxSelect</key>
+                <description>SOUND COLOR FX 3 (SHIFT)</description>
+                <status>0x96</status>
+                <midino>0x0A</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Master]</group>
+                <key>DDJFLX10.cfxSelect</key>
+                <description>SOUND COLOR FX 4 (SHIFT)</description>
+                <status>0x96</status>
+                <midino>0x0B</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Master]</group>
+                <key>DDJFLX10.cfxSelect</key>
+                <description>SOUND COLOR FX 5 (SHIFT)</description>
+                <status>0x96</status>
+                <midino>0x0C</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Master]</group>
+                <key>DDJFLX10.cfxSelect</key>
+                <description>SOUND COLOR FX 6 (SHIFT)</description>
+                <status>0x96</status>
+                <midino>0x0D</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>DDJFLX10.inputSelect</key>
+                <description>INPUT SELECT USB A (DECK1)</description>
+                <status>0x90</status>
+                <midino>0x55</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>DDJFLX10.inputSelect</key>
+                <description>INPUT SELECT PHONO/LINE (DECK1)</description>
+                <status>0x90</status>
+                <midino>0x56</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel1]</group>
+                <key>DDJFLX10.inputSelect</key>
+                <description>INPUT SELECT USB B (DECK1)</description>
+                <status>0x90</status>
+                <midino>0x57</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>DDJFLX10.inputSelect</key>
+                <description>INPUT SELECT USB A (DECK2)</description>
+                <status>0x91</status>
+                <midino>0x55</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>DDJFLX10.inputSelect</key>
+                <description>INPUT SELECT PHONO/LINE (DECK2)</description>
+                <status>0x91</status>
+                <midino>0x56</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Channel2]</group>
+                <key>DDJFLX10.inputSelect</key>
+                <description>INPUT SELECT USB B (DECK2)</description>
+                <status>0x91</status>
+                <midino>0x57</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Master]</group>
+                <key>DDJFLX10.partInstantDouble</key>
+                <description>SHIFT+ACTIVE PART DRUMS = PART INSTANT DOUBLES (DECK1)</description>
+                <status>0x96</status>
+                <midino>0x24</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Master]</group>
+                <key>DDJFLX10.partInstantDouble</key>
+                <description>SHIFT+ACTIVE PART DRUMS = PART INSTANT DOUBLES (DECK2)</description>
+                <status>0x96</status>
+                <midino>0x25</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Master]</group>
+                <key>DDJFLX10.partInstantDouble</key>
+                <description>SHIFT+ACTIVE PART DRUMS = PART INSTANT DOUBLES (DECK3)</description>
+                <status>0x96</status>
+                <midino>0x26</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Master]</group>
+                <key>DDJFLX10.partInstantDouble</key>
+                <description>SHIFT+ACTIVE PART DRUMS = PART INSTANT DOUBLES (DECK4)</description>
+                <status>0x96</status>
+                <midino>0x27</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Master]</group>
+                <key>DDJFLX10.partInstantDouble</key>
+                <description>SHIFT+ACTIVE PART VOCAL = PART INSTANT DOUBLES (DECK1)</description>
+                <status>0x96</status>
+                <midino>0x28</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Master]</group>
+                <key>DDJFLX10.partInstantDouble</key>
+                <description>SHIFT+ACTIVE PART VOCAL = PART INSTANT DOUBLES (DECK2)</description>
+                <status>0x96</status>
+                <midino>0x29</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Master]</group>
+                <key>DDJFLX10.partInstantDouble</key>
+                <description>SHIFT+ACTIVE PART VOCAL = PART INSTANT DOUBLES (DECK3)</description>
+                <status>0x96</status>
+                <midino>0x2A</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Master]</group>
+                <key>DDJFLX10.partInstantDouble</key>
+                <description>SHIFT+ACTIVE PART VOCAL = PART INSTANT DOUBLES (DECK4)</description>
+                <status>0x96</status>
+                <midino>0x2B</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Master]</group>
+                <key>DDJFLX10.partInstantDouble</key>
+                <description>SHIFT+ACTIVE PART INST = PART INSTANT DOUBLES (DECK1)</description>
+                <status>0x96</status>
+                <midino>0x2C</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Master]</group>
+                <key>DDJFLX10.partInstantDouble</key>
+                <description>SHIFT+ACTIVE PART INST = PART INSTANT DOUBLES (DECK2)</description>
+                <status>0x96</status>
+                <midino>0x2D</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Master]</group>
+                <key>DDJFLX10.partInstantDouble</key>
+                <description>SHIFT+ACTIVE PART INST = PART INSTANT DOUBLES (DECK3)</description>
+                <status>0x96</status>
+                <midino>0x2E</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Master]</group>
+                <key>DDJFLX10.partInstantDouble</key>
+                <description>SHIFT+ACTIVE PART INST = PART INSTANT DOUBLES (DECK4)</description>
+                <status>0x96</status>
+                <midino>0x2F</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Master]</group>
+                <key>DDJFLX10.fxPartSelect</key>
+                <description>FX PART SELECT VOCAL</description>
+                <status>0x96</status>
+                <midino>0x1B</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Master]</group>
+                <key>DDJFLX10.fxPartSelect</key>
+                <description>FX PART SELECT DRUMS</description>
+                <status>0x96</status>
+                <midino>0x1C</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Master]</group>
+                <key>DDJFLX10.fxPartSelect</key>
+                <description>FX PART SELECT INST</description>
+                <status>0x96</status>
+                <midino>0x1D</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Master]</group>
+                <key>DDJFLX10.fxPartSelect</key>
+                <description>FX PART SELECT VOCAL (SHIFT)</description>
+                <status>0x96</status>
+                <midino>0x1E</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Master]</group>
+                <key>DDJFLX10.fxPartSelect</key>
+                <description>FX PART SELECT DRUMS (SHIFT)</description>
+                <status>0x96</status>
+                <midino>0x1F</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
+            <control>
+                <group>[Master]</group>
+                <key>DDJFLX10.fxPartSelect</key>
+                <description>FX PART SELECT INST (SHIFT)</description>
+                <status>0x96</status>
+                <midino>0x20</midino>
+                <options>
+                    <script-binding/>
+                </options>
+            </control>
         </controls>
         <outputs>
             <!-- 2026-12-08: every LED needs <minimum>0.5</minimum>. Mixxx 2.5 defaults min to 0.0 and lights the LED
@@ -2388,36 +4579,64 @@
             <output><group>[Channel1]</group><key>play_indicator</key><description>PLAY/PAUSE LED</description><status>0x90</status><midino>0x0B</midino><minimum>0.5</minimum></output>
             <output><group>[Channel1]</group><key>cue_indicator</key><description>CUE LED</description><status>0x90</status><midino>0x0C</midino><minimum>0.5</minimum></output>
             <output><group>[Channel1]</group><key>pfl</key><description>HEADPHONE CUE LED</description><status>0x90</status><midino>0x54</midino><minimum>0.5</minimum></output>
-            <output><group>[Channel1]</group><key>keylock</key><description>KEY LOCK LED</description><status>0x90</status><midino>0x1C</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel1]</group><key>keylock</key><description>KEY LOCK LED</description><status>0x90</status><midino>0x1A</midino><minimum>0.5</minimum></output>
             <output><group>[Channel1]</group><key>quantize</key><description>QUANTIZE LED</description><status>0x90</status><midino>0x35</midino><minimum>0.5</minimum></output>
-            <output><group>[Channel1]</group><key>reverse</key><description>REVERSE LED</description><status>0x90</status><midino>0x15</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel1]</group><key>reverse</key><description>REVERSE LED</description><status>0x90</status><midino>0x38</midino><minimum>0.5</minimum></output>
             <output><group>[Channel1]</group><key>sync_key</key><description>KEY SYNC LED</description><status>0x90</status><midino>0x65</midino><minimum>0.5</minimum></output>
             <output><group>[Channel2]</group><key>play_indicator</key><description>PLAY/PAUSE LED</description><status>0x91</status><midino>0x0B</midino><minimum>0.5</minimum></output>
             <output><group>[Channel2]</group><key>cue_indicator</key><description>CUE LED</description><status>0x91</status><midino>0x0C</midino><minimum>0.5</minimum></output>
             <output><group>[Channel2]</group><key>pfl</key><description>HEADPHONE CUE LED</description><status>0x91</status><midino>0x54</midino><minimum>0.5</minimum></output>
-            <output><group>[Channel2]</group><key>keylock</key><description>KEY LOCK LED</description><status>0x91</status><midino>0x1C</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel2]</group><key>keylock</key><description>KEY LOCK LED</description><status>0x91</status><midino>0x1A</midino><minimum>0.5</minimum></output>
             <output><group>[Channel2]</group><key>quantize</key><description>QUANTIZE LED</description><status>0x91</status><midino>0x35</midino><minimum>0.5</minimum></output>
-            <output><group>[Channel2]</group><key>reverse</key><description>REVERSE LED</description><status>0x91</status><midino>0x15</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel2]</group><key>reverse</key><description>REVERSE LED</description><status>0x91</status><midino>0x38</midino><minimum>0.5</minimum></output>
             <output><group>[Channel2]</group><key>sync_key</key><description>KEY SYNC LED</description><status>0x91</status><midino>0x65</midino><minimum>0.5</minimum></output>
             <output><group>[Channel3]</group><key>play_indicator</key><description>PLAY/PAUSE LED</description><status>0x92</status><midino>0x0B</midino><minimum>0.5</minimum></output>
             <output><group>[Channel3]</group><key>cue_indicator</key><description>CUE LED</description><status>0x92</status><midino>0x0C</midino><minimum>0.5</minimum></output>
             <output><group>[Channel3]</group><key>pfl</key><description>HEADPHONE CUE LED</description><status>0x92</status><midino>0x54</midino><minimum>0.5</minimum></output>
-            <output><group>[Channel3]</group><key>keylock</key><description>KEY LOCK LED</description><status>0x92</status><midino>0x1C</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel3]</group><key>keylock</key><description>KEY LOCK LED</description><status>0x92</status><midino>0x1A</midino><minimum>0.5</minimum></output>
             <output><group>[Channel3]</group><key>quantize</key><description>QUANTIZE LED</description><status>0x92</status><midino>0x35</midino><minimum>0.5</minimum></output>
-            <output><group>[Channel3]</group><key>reverse</key><description>REVERSE LED</description><status>0x92</status><midino>0x15</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel3]</group><key>reverse</key><description>REVERSE LED</description><status>0x92</status><midino>0x38</midino><minimum>0.5</minimum></output>
             <output><group>[Channel3]</group><key>sync_key</key><description>KEY SYNC LED</description><status>0x92</status><midino>0x65</midino><minimum>0.5</minimum></output>
             <output><group>[Channel4]</group><key>play_indicator</key><description>PLAY/PAUSE LED</description><status>0x93</status><midino>0x0B</midino><minimum>0.5</minimum></output>
             <output><group>[Channel4]</group><key>cue_indicator</key><description>CUE LED</description><status>0x93</status><midino>0x0C</midino><minimum>0.5</minimum></output>
             <output><group>[Channel4]</group><key>pfl</key><description>HEADPHONE CUE LED</description><status>0x93</status><midino>0x54</midino><minimum>0.5</minimum></output>
-            <output><group>[Channel4]</group><key>keylock</key><description>KEY LOCK LED</description><status>0x93</status><midino>0x1C</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel4]</group><key>keylock</key><description>KEY LOCK LED</description><status>0x93</status><midino>0x1A</midino><minimum>0.5</minimum></output>
             <output><group>[Channel4]</group><key>quantize</key><description>QUANTIZE LED</description><status>0x93</status><midino>0x35</midino><minimum>0.5</minimum></output>
-            <output><group>[Channel4]</group><key>reverse</key><description>REVERSE LED</description><status>0x93</status><midino>0x15</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel4]</group><key>reverse</key><description>REVERSE LED</description><status>0x93</status><midino>0x38</midino><minimum>0.5</minimum></output>
             <output><group>[Channel4]</group><key>sync_key</key><description>KEY SYNC LED</description><status>0x93</status><midino>0x65</midino><minimum>0.5</minimum></output>
             <output><group>[Channel1]</group><key>sync_enabled</key><description>BEAT SYNC LED</description><status>0x90</status><midino>0x58</midino><minimum>0.5</minimum></output>
             <output><group>[Channel2]</group><key>sync_enabled</key><description>BEAT SYNC LED</description><status>0x91</status><midino>0x58</midino><minimum>0.5</minimum></output>
             <output><group>[Channel3]</group><key>sync_enabled</key><description>BEAT SYNC LED</description><status>0x92</status><midino>0x58</midino><minimum>0.5</minimum></output>
             <output><group>[Channel4]</group><key>sync_enabled</key><description>BEAT SYNC LED</description><status>0x93</status><midino>0x58</midino><minimum>0.5</minimum></output>
             <!-- No BEAT FX ON/OFF LED output: the FLX-10 owns that toggle (ch5 note 0x46 state, captured 2026-12-09). -->
+            <output><group>[Channel1]</group><key>loop_enabled</key><description>4 BEAT LOOP LED</description><status>0x90</status><midino>0x14</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel1]</group><key>loop_enabled</key><description>LOOP IN LED</description><status>0x90</status><midino>0x10</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel1]</group><key>loop_enabled</key><description>LOOP OUT LED</description><status>0x90</status><midino>0x11</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel1]</group><key>slip_enabled</key><description>SLIP LED</description><status>0x90</status><midino>0x40</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel1]</group><key>reverseroll</key><description>SLIP REVERSE LED</description><status>0x90</status><midino>0x15</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel1]</group><key>sync_leader</key><description>MASTER LED</description><status>0x90</status><midino>0x5C</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel1]</group><key>rate_set_default</key><description>TEMPO RESET LED</description><status>0x90</status><midino>0x41</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel2]</group><key>loop_enabled</key><description>4 BEAT LOOP LED</description><status>0x91</status><midino>0x14</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel2]</group><key>loop_enabled</key><description>LOOP IN LED</description><status>0x91</status><midino>0x10</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel2]</group><key>loop_enabled</key><description>LOOP OUT LED</description><status>0x91</status><midino>0x11</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel2]</group><key>slip_enabled</key><description>SLIP LED</description><status>0x91</status><midino>0x40</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel2]</group><key>reverseroll</key><description>SLIP REVERSE LED</description><status>0x91</status><midino>0x15</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel2]</group><key>sync_leader</key><description>MASTER LED</description><status>0x91</status><midino>0x5C</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel2]</group><key>rate_set_default</key><description>TEMPO RESET LED</description><status>0x91</status><midino>0x41</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel3]</group><key>loop_enabled</key><description>4 BEAT LOOP LED</description><status>0x92</status><midino>0x14</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel3]</group><key>loop_enabled</key><description>LOOP IN LED</description><status>0x92</status><midino>0x10</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel3]</group><key>loop_enabled</key><description>LOOP OUT LED</description><status>0x92</status><midino>0x11</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel3]</group><key>slip_enabled</key><description>SLIP LED</description><status>0x92</status><midino>0x40</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel3]</group><key>reverseroll</key><description>SLIP REVERSE LED</description><status>0x92</status><midino>0x15</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel3]</group><key>sync_leader</key><description>MASTER LED</description><status>0x92</status><midino>0x5C</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel3]</group><key>rate_set_default</key><description>TEMPO RESET LED</description><status>0x92</status><midino>0x41</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel4]</group><key>loop_enabled</key><description>4 BEAT LOOP LED</description><status>0x93</status><midino>0x14</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel4]</group><key>loop_enabled</key><description>LOOP IN LED</description><status>0x93</status><midino>0x10</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel4]</group><key>loop_enabled</key><description>LOOP OUT LED</description><status>0x93</status><midino>0x11</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel4]</group><key>slip_enabled</key><description>SLIP LED</description><status>0x93</status><midino>0x40</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel4]</group><key>reverseroll</key><description>SLIP REVERSE LED</description><status>0x93</status><midino>0x15</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel4]</group><key>sync_leader</key><description>MASTER LED</description><status>0x93</status><midino>0x5C</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel4]</group><key>rate_set_default</key><description>TEMPO RESET LED</description><status>0x93</status><midino>0x41</midino><minimum>0.5</minimum></output>
         </outputs>
     </controller>
 </MixxxControllerPreset>

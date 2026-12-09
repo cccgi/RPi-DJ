@@ -292,30 +292,6 @@ DDJFLX10.deckFromGroup = function(group) {
     return match ? parseInt(match[1]) : null;
 };
 
-// Decode incoming pad MIDI message
-DDJFLX10.decodePadMidi = function(status, data1, data2) {
-    // Status encodes deck: 0x97=Deck1, 0x99=Deck2, 0x9B=Deck3, 0x9D=Deck4
-    const deck = Math.floor((status - 0x97) / 2) + 1;
-    const shifted = ((status - 0x97) % 2) === 1;
-    
-    // Data1 encodes pad (1-8) and mode-page index
-    const pad = (data1 % 8) + 1;  // 1-8
-    const modePageIndex = Math.floor(data1 / 8);
-    
-    // Use the centralized pad mode mapping
-    const modeInfo = DDJFLX10.PAD_MODES.FROM_INDEX[modePageIndex] || { mode: 'unknown', page: 1 };
-    
-    return {
-        deck: deck,
-        pad: pad,
-        mode: modeInfo.mode,
-        page: modeInfo.page,
-        modePageIndex: modePageIndex,
-        shifted: shifted,
-        pressed: data2 === 0x7F
-    };
-};
-
 // Encode pad info to MIDI message for LED output
 DDJFLX10.encodePadMidi = function(deck, pad, modePageIndex, on) {
     const status = 0x97 + (deck - 1) * 2;
@@ -362,69 +338,474 @@ DDJFLX10.pulseControl = function(group, control) {
 // =============================================================================
 // ===== INPUT HANDLERS =====
 // =============================================================================
-// Pad input handler (using confirmed DDJ-FLX10 MIDI addressing)
+// Pad input handler. rekordbox's own DDJ-FLX10.midi.csv (docs/research/rekordbox-flx10-re.md) is the authority:
+// status 0x97/0x99/0x9B/0x9D = deck 1-4, +1 = with SHIFT; data1 = PAD MODE * 16 + pad index 0..15, where
+// pads 9-16 (index 8-15) are the FLX-10's own page 2 (it pages HOT CUE / PAD FX itself and sends other notes).
+// Modes: 0 HOT CUE, 1 PAD FX1, 2 BEAT JUMP, 3 SAMPLER, 4 KEYBOARD, 5 PAD FX2, 6 BEAT LOOP, 7 KEY SHIFT.
+// Until 2026-12-09 only notes 0x00-0x1F were registered: 6 of the 8 pad modes did nothing.
+DDJFLX10.PAD_MODE_NAMES = ['hotcue', 'padfx1', 'beatjump', 'sampler', 'keyboard', 'padfx2', 'beatloop', 'keyshift'];
+DDJFLX10.BEATLOOP_PAGES = [[1 / 32, 1 / 16, 1 / 8, 1 / 4, 1 / 2, 1, 2, 4],
+                           [1 / 4, 1 / 2, 1, 2, 4, 8, 16, 32],
+                           [2, 4, 8, 16, 32, 64, 128, 256]];
+DDJFLX10.KEYSHIFT_STEPS = [1, 2, 3, 4, -1, -2, -3, -4];                // KEY SHIFT pads; PAGE > / < = x2 / x3
+DDJFLX10.PADFX2_ROLLS = [1 / 6, 1 / 3, 2 / 3, 4 / 3];                  // PAD FX2 pads 5-8: triplet loop rolls
+// host-side pages (rekordbox: Parameter1Left/Right.<mode>), per deck
+DDJFLX10.padPage = {};
+DDJFLX10._padPageDefaults = function() {
+    return {jump: 0, bank: 0, kb: 0, loop: 1, shift: 0};               // jump: base 2^jump beats; kb: octave-ish
+};
+DDJFLX10._pp = function(deck) {
+    if (!DDJFLX10.padPage[deck]) {
+        DDJFLX10.padPage[deck] = DDJFLX10._padPageDefaults();
+    }
+    return DDJFLX10.padPage[deck];
+};
+
+DDJFLX10.decodePadMidi = function(status, data1, data2) {
+    const rel = status - 0x97;
+    return {
+        deck: Math.floor(rel / 2) + 1,
+        shifted: (rel % 2) === 1,
+        mode: data1 >> 4,
+        idx: data1 & 0x0F,              // 0..15 (8..15 = FLX-10 page 2)
+        pad: (data1 & 0x07) + 1,        // 1..8
+        pressed: data2 > 0
+    };
+};
+
+// semitone key set: reset, then step (pitch_up/pitch_down = 1 semitone; robust against pitch_adjust ranges)
+DDJFLX10._setKeySemis = function(group, semis) {
+    engine.setValue(group, 'reset_key', 1);
+    const ctl = semis > 0 ? 'pitch_up' : 'pitch_down';
+    for (let i = 0; i < Math.abs(semis); i++) {
+        engine.setValue(group, ctl, 1);
+    }
+};
+
+DDJFLX10._numSamplers = function() {
+    return Math.max(0, Math.min(64, engine.getValue('[App]', 'num_samplers') || 8));
+};
+
 DDJFLX10.padInputHandler = function(channel, control, value, status) {
-    // Debug logging
     if (DDJFLX10.USER_CONFIG.debugPadInput) {
-        DDJFLX10.debug('pad', `Status: 0x${status.toString(16).toUpperCase()}, ` +
-                    `Data1: 0x${control.toString(16).toUpperCase()} (${control}), ` +
-                    `Data2: 0x${value.toString(16).toUpperCase()}`);
+        DDJFLX10.debug('pad', 'Status: 0x' + status.toString(16).toUpperCase() + ', Data1: 0x' +
+                    control.toString(16).toUpperCase() + ', Data2: 0x' + value.toString(16).toUpperCase());
     }
-    
-    // Decode the MIDI message
-    const padInfo = DDJFLX10.decodePadMidi(status, control, value);
-    const group = `[Channel${padInfo.deck}]`;
-    
-    // Handle based on mode
-    switch (padInfo.mode) {
-        case 'hotcue':
-            // Only handle press events for hotcue
-            if (!padInfo.pressed) return;
-            
-            // Calculate hotcue number: (page-1)*8 + pad = 1-16
-            const hotcueNum = ((padInfo.page - 1) * 8) + padInfo.pad;
-            
-            if (padInfo.shifted) {
-                DDJFLX10.pulseControl(group, `hotcue_${hotcueNum}_clear`);
-            } else {
-                DDJFLX10.pulseControl(group, `hotcue_${hotcueNum}_activate`);
-            }
-            break;
-            
-        case 'padfx':
-            // PadFX: Beat loop rolls (slip loops) - need press AND release
-            const sizes = DDJFLX10.PADFX_SIZES[padInfo.page] || DDJFLX10.PADFX_SIZES[1];
-            const loopSize = sizes[padInfo.pad - 1];
-            
-            if (padInfo.pressed) {
-                // Activate beat loop roll on press
-                engine.setValue(group, `beatlooproll_${loopSize}_activate`, 1);
-            } else {
-                // Deactivate on release - slip back to original position
-                engine.setValue(group, `beatlooproll_${loopSize}_activate`, 0);
-            }
-            break;
-            
-        case 'beatjump':
-            // Only handle press events for beat jump
-            if (!padInfo.pressed) return;
-            
-            const jumpSizes = DDJFLX10.BEATJUMP_SIZES[padInfo.page] || DDJFLX10.BEATJUMP_SIZES[1];
-            const jumpSize = jumpSizes[padInfo.pad - 1];
-            
-            // Pads 1-4: jump backward, Pads 5-8: jump forward
-            if (padInfo.pad <= 4) {
-                engine.setValue(group, 'beatjump_size', jumpSize);
-                DDJFLX10.pulseControl(group, 'beatjump_backward');
-            } else {
-                engine.setValue(group, 'beatjump_size', jumpSizes[padInfo.pad - 5]);
-                DDJFLX10.pulseControl(group, 'beatjump_forward');
-            }
-            break;
-            
-        default:
-            console.warn(`[PAD] Unknown mode: ${padInfo.mode}`);
+    const p = DDJFLX10.decodePadMidi(status, control, value);
+    const group = '[Channel' + p.deck + ']';
+    const pp = DDJFLX10._pp(p.deck);
+    switch (p.mode) {
+    case 0: {                                                      // HOT CUE 1-16; SHIFT = delete
+        if (!p.pressed) {
+            engine.setValue(group, 'hotcue_' + (p.idx + 1) + '_activate', 0);
+            return;
+        }
+        if (p.shifted) {
+            DDJFLX10.pulseControl(group, 'hotcue_' + (p.idx + 1) + '_clear');
+        } else {
+            engine.setValue(group, 'hotcue_' + (p.idx + 1) + '_activate', 1);
+        }
+        break;
     }
+    case 1: {                                                      // PAD FX1: loop rolls (slots 9-16 = longer)
+        const sizes = DDJFLX10.PADFX_SIZES[p.idx < 8 ? 1 : 2];
+        engine.setValue(group, 'beatlooproll_' + sizes[p.pad - 1] + '_activate', p.pressed ? 1 : 0);
+        break;
+    }
+    case 2: {                                                      // BEAT JUMP: pairs REV/FWD, 1x 2x 4x 8x the range
+        if (!p.pressed) return;
+        const size = Math.pow(2, pp.jump + Math.floor((p.pad - 1) / 2));
+        engine.setValue(group, 'beatjump_size', size);
+        DDJFLX10.pulseControl(group, (p.pad % 2) ? 'beatjump_backward' : 'beatjump_forward');
+        break;
+    }
+    case 3: {                                                      // SAMPLER: slot = bank*8 + pad; SHIFT = stop
+        if (!p.pressed) return;
+        const n = pp.bank * 8 + p.pad;
+        if (n > DDJFLX10._numSamplers()) return;
+        const sg = '[Sampler' + n + ']';
+        if (p.shifted) {
+            engine.setValue(sg, 'stop', 1);
+        } else if (engine.getValue(sg, 'track_loaded')) {
+            engine.setValue(sg, 'cue_gotoandplay', 1);
+        } else {
+            engine.setValue(sg, 'LoadSelectedTrack', 1);
+        }
+        DDJFLX10.refreshModePads(p.deck, 3);
+        break;
+    }
+    case 4: {                                                      // KEYBOARD: play the focused hot cue at a key
+        if (!p.pressed) return;
+        if (p.shifted) {
+            engine.setValue(group, 'reset_key', 1);
+            return;
+        }
+        DDJFLX10._setKeySemis(group, pp.kb * 8 + (p.pad - 1));
+        const f = engine.getValue(group, 'hotcue_focus');
+        if (f > 0 && engine.getValue(group, 'hotcue_' + f + '_status') > 0) {
+            DDJFLX10.pulseControl(group, 'hotcue_' + f + '_gotoandplay');
+        } else {
+            DDJFLX10.pulseControl(group, 'cue_gotoandplay');
+        }
+        DDJFLX10.refreshModePads(p.deck, 4);
+        break;
+    }
+    case 5: {                                                      // PAD FX2: brake, spinback, censor, slip reverse,
+        const deckNum = p.deck;                                    //          then triplet rolls
+        switch (p.pad) {
+        case 1: engine.brake(deckNum, p.pressed); break;
+        case 2: engine.spinback(deckNum, p.pressed); break;
+        case 3: engine.setValue(group, 'reverseroll', p.pressed ? 1 : 0); break;
+        case 4: engine.setValue(group, 'slip_enabled', p.pressed ? 1 : 0);
+            engine.setValue(group, 'reverse', p.pressed ? 1 : 0); break;
+        default: {
+            if (p.pressed) {
+                DDJFLX10._rollRestore = DDJFLX10._rollRestore || {};
+                DDJFLX10._rollRestore[deckNum] = engine.getValue(group, 'beatloop_size');
+                engine.setValue(group, 'beatloop_size', DDJFLX10.PADFX2_ROLLS[p.pad - 5]);
+                engine.setValue(group, 'beatlooproll_activate', 1);
+            } else {
+                engine.setValue(group, 'beatlooproll_activate', 0);
+                if (DDJFLX10._rollRestore && DDJFLX10._rollRestore[deckNum]) {
+                    engine.setValue(group, 'beatloop_size', DDJFLX10._rollRestore[deckNum]);
+                }
+            }
+        }
+        }
+        break;
+    }
+    case 6: {                                                      // BEAT LOOP: toggle a loop of the page's size
+        if (!p.pressed) return;
+        const size = DDJFLX10.BEATLOOP_PAGES[pp.loop][p.pad - 1];
+        if (p.shifted) {
+            engine.setValue(group, 'reloop_toggle', 1);
+        } else {
+            engine.setValue(group, 'beatloop_' + size + '_toggle', 1);
+        }
+        engine.beginTimer(30, function() { DDJFLX10.refreshModePads(p.deck, 6); }, true);
+        break;
+    }
+    case 7: {                                                      // KEY SHIFT: +1..+4 / -1..-4 (x page); SHIFT = reset
+        if (!p.pressed) return;
+        if (p.shifted) {
+            engine.setValue(group, 'reset_key', 1);
+        } else {
+            DDJFLX10._setKeySemis(group, DDJFLX10.KEYSHIFT_STEPS[p.pad - 1] * (pp.shift + 1));
+        }
+        DDJFLX10.refreshModePads(p.deck, 7);
+        break;
+    }
+    default:
+        break;
+    }
+};
+
+// PAGE < (9n 24..2B) / PAGE > (9n 2C..33), one note per pad mode. HOT CUE / PAD FX1 / PAD FX2 pages are kept by
+// the FLX-10 itself (it sends pad notes 8..15); the others are host-side in rekordbox and here.
+DDJFLX10.pageButton = function(channel, control, value, status, group) {
+    if (!value) return;
+    const deck = DDJFLX10.deckFromGroup(group);
+    const mode = (control - 0x24) % 8;
+    const dir = control < 0x2C ? -1 : 1;
+    const pp = DDJFLX10._pp(deck);
+    const clamp = DDJFLX10._clamp;
+    switch (mode) {
+    case 2: pp.jump = clamp(pp.jump + dir, -3, 3); break;                       // 1/8 .. 8 base beats
+    case 3: pp.bank = clamp(pp.bank + dir, 0, Math.max(0, Math.ceil(DDJFLX10._numSamplers() / 8) - 1)); break;
+    case 4: pp.kb = clamp(pp.kb + dir, -2, 1); break;                           // -16 .. +15 semitones
+    case 6: pp.loop = clamp(pp.loop + dir, 0, DDJFLX10.BEATLOOP_PAGES.length - 1); break;
+    case 7: pp.shift = clamp(pp.shift + dir, 0, 2); break;
+    default: return;
+    }
+    DDJFLX10.refreshModePads(deck, mode);
+};
+
+// PAD MODE buttons (HOT CUE 9n1B, PAD FX1 1E, BEAT JUMP 20, SAMPLER 22; SHIFT: KEYBOARD 69, PAD FX2 6B,
+// BEAT LOOP 6D, KEY SHIFT 6F). The FLX-10 switches modes itself (the pad notes carry the mode); this only
+// repaints that mode's pad LEDs.
+DDJFLX10.PAD_MODE_NOTES = {0x1B: 0, 0x1E: 1, 0x20: 2, 0x22: 3, 0x69: 4, 0x6B: 5, 0x6D: 6, 0x6F: 7};
+DDJFLX10.padModeButton = function(channel, control, value, status, group) {
+    if (!value) return;
+    const mode = DDJFLX10.PAD_MODE_NOTES[control];
+    if (mode === undefined) return;
+    DDJFLX10.padModes[group] = DDJFLX10.PAD_MODE_NAMES[mode];
+    DDJFLX10.refreshModePads(DDJFLX10.deckFromGroup(group), mode);
+};
+
+// Pad LEDs of one mode (same status/data1 as the pad). HOT CUE uses updatePadLed (colours).
+DDJFLX10.refreshModePads = function(deck, mode) {
+    if (!deck || deck > DDJFLX10.DECKS.COUNT) return;
+    const group = '[Channel' + deck + ']';
+    const status = 0x97 + (deck - 1) * 2;
+    const pp = DDJFLX10._pp(deck);
+    const ON = DDJFLX10.MIDI.LED_ON;
+    const DIM = 0x20;
+    if (mode === 0) {
+        DDJFLX10.updateAllPadLeds(group);
+        return;
+    }
+    for (let i = 0; i < 16; i++) {
+        const pad = (i & 7) + 1;
+        let v = DIM;
+        if (mode === 3) {
+            const sg = '[Sampler' + (pp.bank * 8 + pad) + ']';
+            v = engine.getValue(sg, 'play') ? ON : (engine.getValue(sg, 'track_loaded') ? DIM : 0);
+        } else if (mode === 6) {
+            const size = DDJFLX10.BEATLOOP_PAGES[pp.loop][pad - 1];
+            v = (engine.getValue(group, 'loop_enabled') &&
+                 Math.abs(engine.getValue(group, 'beatloop_size') - size) < 1e-6) ? ON : DIM;
+        }
+        DDJFLX10._outShort(status, mode * 16 + i, v);
+    }
+};
+DDJFLX10._padOutputsExtra = function() {
+    for (let d = 1; d <= DDJFLX10.DECKS.COUNT; d++) {
+        const group = '[Channel' + d + ']';
+        engine.makeConnection(group, 'loop_enabled', function() { DDJFLX10.refreshModePads(d, 6); });
+        engine.makeConnection(group, 'beatloop_size', function() { DDJFLX10.refreshModePads(d, 6); });
+    }
+    const n = Math.min(DDJFLX10._numSamplers(), 32);
+    for (let s = 1; s <= n; s++) {
+        const f = function() {
+            for (let d = 1; d <= DDJFLX10.DECKS.COUNT; d++) {
+                DDJFLX10.refreshModePads(d, 3);
+            }
+        };
+        engine.makeConnection('[Sampler' + s + ']', 'play', f);
+        engine.makeConnection('[Sampler' + s + ']', 'track_loaded', f);
+    }
+};
+
+// ----------------------------------------------------------------------------- deck buttons (rekordbox csv)
+DDJFLX10.vinyl = [true, true, true, true];                 // VINYL (SHIFT + SLIP): jog touch scratches or not
+DDJFLX10.gridMode = [null, null, null, null];              // 'adjust' (9n79) / 'slide' (9n0A) while the FLX-10 says so
+DDJFLX10.vinylMode = function(channel, control, value, status, group) {
+    if (!value) return;
+    const i = DDJFLX10.deckFromGroup(group) - 1;
+    DDJFLX10.vinyl[i] = !DDJFLX10.vinyl[i];
+};
+DDJFLX10.vinylState = function(channel, control, value, status, group) {      // "LED State of the Vinyl buttons"
+    DDJFLX10.vinyl[DDJFLX10.deckFromGroup(group) - 1] = value > 0;
+};
+DDJFLX10.gridAdjust = function(channel, control, value, status, group) {
+    DDJFLX10.gridMode[DDJFLX10.deckFromGroup(group) - 1] = value > 0 ? 'adjust' : null;
+};
+DDJFLX10.gridSlide = function(channel, control, value, status, group) {
+    DDJFLX10.gridMode[DDJFLX10.deckFromGroup(group) - 1] = value > 0 ? 'slide' : null;
+};
+DDJFLX10._gridAcc = [0, 0, 0, 0];
+DDJFLX10._gridJog = function(deckIdx, group, ticks) {           // returns true when the jog turn was consumed
+    const m = DDJFLX10.gridMode[deckIdx];
+    if (!m) return false;
+    DDJFLX10._gridAcc[deckIdx] += ticks;
+    while (Math.abs(DDJFLX10._gridAcc[deckIdx]) >= 8) {
+        const up = DDJFLX10._gridAcc[deckIdx] > 0;
+        DDJFLX10._gridAcc[deckIdx] -= up ? 8 : -8;
+        if (m === 'adjust') {
+            DDJFLX10.pulseControl(group, up ? 'beats_adjust_faster' : 'beats_adjust_slower');
+        } else {
+            DDJFLX10.pulseControl(group, up ? 'beats_translate_later' : 'beats_translate_earlier');
+        }
+    }
+    return true;
+};
+
+// CH FADER START (on when the FLX-10's fader start utility is on): 9n66 = fader up -> play, 9n52 = down -> back to cue
+DDJFLX10.faderStart = function(channel, control, value, status, group) {
+    if (!value) return;
+    if (control === 0x66) {
+        engine.setValue(group, 'play', 1);
+    } else {
+        engine.setValue(group, 'cue_gotoandstop', 1);
+    }
+};
+
+// SHIFT (9n3F) so script-side shift combos can see it
+DDJFLX10.shiftButton = function(channel, control, value, status, group) {
+    DDJFLX10.shiftButtonDown[DDJFLX10.deckFromGroup(group) - 1] = value > 0;
+};
+
+// CH3/CH4 INPUT SELECT switch: 9n55 USB A, 9n56 PHONO/LINE, 9n57 USB B -> PHONO/LINE = Mixxx passthrough
+DDJFLX10.inputSelect = function(channel, control, value, status, group) {
+    if (!value) return;
+    engine.setValue(group, 'passthrough', control === 0x56 ? 1 : 0);
+};
+
+// ----------------------------------------------------------------------------- stems (Mixxx 2.6 [ChannelN_StemK])
+// Stem order of .stem.mp4 files: 1 drums, 2 bass, 3 other, 4 vocals. ACTIVE PART / PART ISOLATOR parts:
+DDJFLX10.PART_STEMS = {drums: [1], vocal: [4], inst: [2, 3]};
+DDJFLX10.partIsoOn = [true, true, true, true];             // SHIFT + HEADPHONE CUE (9n39) toggles PART ISOLATOR
+DDJFLX10._isoMsb = {};
+DDJFLX10.activePart = function(channel, control, value, status, group) {
+    if (!value) return;
+    const part = {0x0D: 'drums', 0x0E: 'vocal', 0x0F: 'inst'}[control];
+    const deck = DDJFLX10.deckFromGroup(group);
+    if (!part || engine.getValue(group, 'stem_count') <= 0) return;
+    const stems = DDJFLX10.PART_STEMS[part];
+    const g0 = '[Channel' + deck + '_Stem' + stems[0] + ']';
+    const mute = engine.getValue(g0, 'mute') > 0 ? 0 : 1;
+    stems.forEach(function(k) { engine.setValue('[Channel' + deck + '_Stem' + k + ']', 'mute', mute); });
+};
+DDJFLX10.partIsolatorToggle = function(channel, control, value, status, group) {
+    if (!value) return;
+    const i = DDJFLX10.deckFromGroup(group) - 1;
+    DDJFLX10.partIsoOn[i] = !DDJFLX10.partIsoOn[i];
+    if (!DDJFLX10.partIsoOn[i]) {
+        for (let k = 1; k <= 4; k++) {
+            engine.setValue('[Channel' + (i + 1) + '_Stem' + k + ']', 'volume', 1);
+        }
+    }
+};
+// knobs Bn08 INST / Bn0C VOCAL / Bn10 DRUMS (+0x20 LSB): left of centre cuts that part to silence, right = full
+DDJFLX10.partIsolator = function(channel, control, value, status, group) {
+    const deck = DDJFLX10.deckFromGroup(group);
+    const msbNo = control >= 0x20 ? control - 0x20 : control;
+    const key = deck + ':' + msbNo;
+    let v14;
+    if (control >= 0x20) {
+        v14 = ((DDJFLX10._isoMsb[key] || 0) << 7) | value;
+    } else {
+        DDJFLX10._isoMsb[key] = value;
+        v14 = value << 7;
+    }
+    if (!DDJFLX10.partIsoOn[deck - 1]) return;
+    const x = v14 / 16383;
+    const vol = x >= 0.5 ? 1 : Math.pow(x * 2, 2);
+    const part = {0x08: 'inst', 0x0C: 'vocal', 0x10: 'drums'}[msbNo];
+    if (!part) return;
+    DDJFLX10.PART_STEMS[part].forEach(function(k) {
+        engine.setValue('[Channel' + deck + '_Stem' + k + ']', 'volume', vol);
+    });
+};
+
+// SHIFT + ACTIVE PART = PART INSTANT DOUBLES (ch7 notes 0x24.. drums, 0x28.. vocal, 0x2C.. inst; +0..3 = deck 1..4):
+// the deck clones the track (position, tempo) of the playing deck on the other side and plays only that part.
+DDJFLX10.partInstantDouble = function(channel, control, value, status, group) {
+    if (!value) return;
+    const part = ['drums', 'vocal', 'inst'][(control - 0x24) >> 2];
+    const deck = ((control - 0x24) & 0x03) + 1;
+    if (!part) return;
+    const layer = DDJFLX10.browserLayer || {left: 1, right: 2};
+    const src = (deck % 2) ? layer.right : layer.left;
+    const target = '[Channel' + deck + ']';
+    engine.setValue(target, 'CloneFromDeck', src);
+    engine.beginTimer(700, function() {
+        if (engine.getValue(target, 'stem_count') <= 0) return;
+        const keep = DDJFLX10.PART_STEMS[part];
+        for (let k = 1; k <= 4; k++) {
+            engine.setValue('[Channel' + deck + '_Stem' + k + ']', 'mute', keep.indexOf(k) < 0 ? 1 : 0);
+        }
+    }, true);
+};
+
+// ----------------------------------------------------------------------------- mixer / sampler section
+DDJFLX10.masterCue = function(channel, control, value, status, group) {      // 9663 (SHIFT 9662)
+    if (!value) return;
+    const on = engine.getValue('[Master]', 'headMix') > -0.99;
+    engine.setValue('[Master]', 'headMix', on ? -1 : 0);
+    DDJFLX10._outShort(0x96, 0x63, on ? 0 : DDJFLX10.MIDI.LED_ON);
+};
+DDJFLX10.samplerCue = function(channel, control, value, status, group) {     // 9669: all samplers to headphones
+    if (!value) return;
+    const n = DDJFLX10._numSamplers();
+    const on = n > 0 && engine.getValue('[Sampler1]', 'pfl') > 0 ? 0 : 1;
+    for (let s = 1; s <= n; s++) {
+        engine.setValue('[Sampler' + s + ']', 'pfl', on);
+    }
+    DDJFLX10._outShort(0x96, 0x69, on ? DDJFLX10.MIDI.LED_ON : 0);
+};
+DDJFLX10._samplerVolMsb = 0;
+DDJFLX10.samplerVolume = function(channel, control, value, status, group) {  // B603 / B623
+    let v14;
+    if (control === 0x23) {
+        v14 = (DDJFLX10._samplerVolMsb << 7) | value;
+    } else {
+        DDJFLX10._samplerVolMsb = value;
+        v14 = value << 7;
+    }
+    const n = DDJFLX10._numSamplers();
+    for (let s = 1; s <= n; s++) {
+        engine.setValue('[Sampler' + s + ']', 'volume', v14 / 16383);
+    }
+};
+
+// SOUND COLOR FX: CFX1..6 = SPACE, DUB ECHO, CRUSH, PITCH, NOISE, FILTER (9600..9605, SHIFT 9608..960D), one
+// choice for all channels. Core (colorfx.py) loads the chosen effect into [QuickEffectRack1_[ChannelN]_Effect2];
+// here the CFX knob (B617..B61A, LSB +0x20) drives FILTER (super1) or that effect's depth (meta = distance from centre).
+DDJFLX10.cfx = 6;                                          // 6 = FILTER (default, also when none is lit)
+DDJFLX10._cfxMsb = [64, 64, 64, 64];
+DDJFLX10.cfxSelect = function(channel, control, value, status, group) {
+    if (!value) return;
+    const k = (control & 0x07) + 1;                        // 1..6
+    DDJFLX10.cfx = (DDJFLX10.cfx === k) ? 6 : k;
+    for (let c = 0; c < 6; c++) {
+        DDJFLX10._outShort(0x96, c, (c + 1 === DDJFLX10.cfx && DDJFLX10.cfx !== 6) || (c === 5 && DDJFLX10.cfx === 6)
+            ? DDJFLX10.MIDI.LED_ON : 0);
+    }
+    const reapply = function() {                           // each knob's position onto the new target; again
+        for (let ch = 1; ch <= 4; ch++) {                  // after core (colorfx.py) has loaded the effect
+            DDJFLX10._cfxApply(ch, DDJFLX10._cfxMsb[ch - 1] << 7);
+        }
+    };
+    reapply();
+    engine.beginTimer(600, reapply, true);
+};
+DDJFLX10._cfxApply = function(ch, v14) {
+    const x = v14 / 16383;
+    const qfx = '[QuickEffectRack1_[Channel' + ch + ']]';
+    const slot = '[QuickEffectRack1_[Channel' + ch + ']_Effect2]';
+    const parts = Object.keys(DDJFLX10.fxParts).filter(function(k) { return DDJFLX10.fxParts[k]; });
+    if (DDJFLX10.cfx === 6 && parts.length && engine.getValue('[Channel' + ch + ']', 'stem_count') > 0) {
+        // FX PART SELECT: the filter works on the chosen parts only (Mixxx 2.6 stem quick effect chains)
+        engine.setValue(qfx, 'super1', 0.5);
+        engine.setValue(slot, 'enabled', 0);
+        let sel = [];
+        parts.forEach(function(k) { sel = sel.concat(DDJFLX10.PART_STEMS[k]); });
+        for (let k = 1; k <= 4; k++) {
+            const sq = '[QuickEffectRack1_[Channel' + ch + '_Stem' + k + ']]';
+            engine.setValue(sq, 'enabled', 1);
+            engine.setValue(sq, 'super1', sel.indexOf(k) >= 0 ? x : 0.5);
+        }
+    } else if (DDJFLX10.cfx === 6) {
+        engine.setValue(qfx, 'super1', x);
+        engine.setValue(slot, 'enabled', 0);
+        DDJFLX10._stemFxCentre(ch);
+    } else {
+        engine.setValue(qfx, 'super1', 0.5);
+        const depth = Math.min(1, Math.abs(x - 0.5) * 2);
+        engine.setValue(slot, 'meta', depth);
+        engine.setValue(slot, 'enabled', depth > 0.03 ? 1 : 0);
+    }
+};
+// FX PART SELECT VOCAL / DRUMS / INST (9696 1B/1C/1D, SHIFT 1E/1F/20): which parts SOUND COLOR FX acts on
+DDJFLX10.fxParts = {vocal: false, drums: false, inst: false};
+DDJFLX10._stemFxCentre = function(ch) {
+    if (engine.getValue('[Channel' + ch + ']', 'stem_count') <= 0) return;
+    for (let k = 1; k <= 4; k++) {
+        engine.setValue('[QuickEffectRack1_[Channel' + ch + '_Stem' + k + ']]', 'super1', 0.5);
+    }
+};
+DDJFLX10.fxPartSelect = function(channel, control, value, status, group) {
+    if (!value) return;
+    const part = {0x1B: 'vocal', 0x1C: 'drums', 0x1D: 'inst', 0x1E: 'vocal', 0x1F: 'drums', 0x20: 'inst'}[control];
+    if (!part) return;
+    DDJFLX10.fxParts[part] = !DDJFLX10.fxParts[part];
+    DDJFLX10._outShort(0x96, {vocal: 0x1B, drums: 0x1C, inst: 0x1D}[part], DDJFLX10.fxParts[part] ? 0x7F : 0);
+    for (let ch = 1; ch <= 4; ch++) {
+        DDJFLX10._cfxApply(ch, DDJFLX10._cfxMsb[ch - 1] << 7);
+    }
+};
+DDJFLX10.cfxKnob = function(channel, control, value, status, group) {
+    const ch = (control & 0x1F) - 0x16;                    // 0x17..0x1A / 0x37..0x3A -> 1..4
+    if (ch < 1 || ch > 4) return;
+    let v14;
+    if (control >= 0x37) {
+        v14 = (DDJFLX10._cfxMsb[ch - 1] << 7) | value;
+    } else {
+        DDJFLX10._cfxMsb[ch - 1] = value;
+        v14 = value << 7;
+    }
+    DDJFLX10._cfxApply(ch, v14);
 };
 
 // Cycle through tempo ranges (Shift + Tempo Reset)
@@ -447,7 +828,7 @@ DDJFLX10.cycleTempoRange = function(channel, control, value, status, group) {
 DDJFLX10.jogTouchHandler = function(channel, control, value, status, group) {
     var deckNumber = script.deckFromGroup(group);
     
-    if ((status & 0xF0) === 0x90 && value > 0) {  // Note ON with velocity
+    if ((status & 0xF0) === 0x90 && value > 0 && DDJFLX10.vinyl[deckNumber - 1]) {  // touch + VINYL on
         // Touch ON - enable scratching
         engine.scratchEnable(deckNumber, 
             DDJFLX10.JOG_CONFIG.RESOLUTION,
@@ -489,6 +870,10 @@ DDJFLX10.jogInputHandler = function(channel, control, value, status, group) {
         return;
     }
     
+    // GRID ADJUST / GRID SLIDE held on the FLX-10: the jog edits the beat grid instead
+    if (DDJFLX10._gridJog(deckNumber - 1, group, newValue)) {
+        return;
+    }
     // Register the movement
     if (engine.isScratching(deckNumber)) {
         engine.scratchTick(deckNumber, newValue);  // Scratch!
@@ -1270,7 +1655,7 @@ DDJFLX10.init = function(id, debugging) {
         const shiftedStatus = DDJFLX10.MIDI.PAD_STATUS[i * 2 + 1];
         // midino 0 (pad 1) is rejected by makeInputHandler ("strictly positive"),
         // and the exception aborted the whole script: it is bound in the XML instead.
-        for (let midino = 1; midino < 32; midino++) {
+        for (let midino = 1; midino < 128; midino++) {       // all 8 pad modes (was 1..31: HOT CUE + PAD FX1 only)
             midi.makeInputHandler(status, midino, DDJFLX10.padInputHandler);
             midi.makeInputHandler(shiftedStatus, midino, DDJFLX10.padInputHandler);
         }
@@ -1285,6 +1670,7 @@ DDJFLX10.init = function(id, debugging) {
     
     // Initialize All Outputs
     DDJFLX10._initPadOutputs();
+    DDJFLX10._padOutputsExtra();
     DDJFLX10._initJogDisplayOutputs();
     DDJFLX10._initVuMeterOutputs();
     DDJFLX10._initHidDaemonIpc();

@@ -151,6 +151,28 @@ class Server:
             e.jog_zoom(int(ev[1]), int(ev[2]))
         elif kind.startswith("fx_"):               # BEAT FX section (beatfx.py queues it off the event loop)
             e.beatfx.event(ev)
+        elif kind == "load_deck":                  # LOAD while that side is on deck 3 / 4
+            asyncio.create_task(self._answer(None, {"op": "browse_load", "deck": int(ev[1])}))
+        elif kind == "area":                       # SHIFT + BACK = next browser source (rekordbox: Area)
+            cur = b.state().get("source", "all")
+            nxt = SOURCES[(list(SOURCES).index(cur) + 1) % len(SOURCES)] if cur in SOURCES else "all"
+            b.set(source=nxt)
+            e.say(f"Browser: {str(nxt).upper()}")
+        elif kind == "tag":                        # VIEW long press = tag the selected track
+            cur = b.current()
+            if cur:
+                e.lib.toggle_tag(cur["id"])
+                b.refresh()
+                e.say(f"Tag list: {cur.get('title', '')}")
+        elif kind == "related":                    # SHIFT + VIEW = related tracks (BPM + key match to the master)
+            st = b.state()
+            on = not (st.get("f_bpm") and st.get("f_key"))
+            b.set(f_bpm=on, f_key=on)
+            e.say("Browser: related tracks (BPM + key)" if on else "Browser: all tracks")
+        elif kind == "cfx":                        # SOUND COLOR FX 1..6
+            e.colorfx.press(int(ev[1]))
+        elif kind == "deckbtn":
+            self._deck_btn(int(ev[1]), str(ev[2]), ev[3])
         elif kind == "deck_on":                    # FLX-10 DECK SELECT: absolute active deck per side
             n = int(ev[1])
             side = "L" if n in (1, 3) else "R"
@@ -158,6 +180,41 @@ class Server:
                 self.layer[side] = n
                 e.say(f"FLX-10 {'left' if side == 'L' else 'right'} side: DECK {n}")
             e.version += 1
+
+    def _deck_btn(self, n: int, cmd: str, arg) -> None:
+        """Deck buttons core owns: memory cues and Mix Point Link (plans/MIX-POINT-LINK.md)."""
+        e = self.e
+        try:
+            if cmd in ("cue_call", "memory", "memory_delete", "mp_select"):
+                e.deck_cmd(n, cmd, arg)
+            elif cmd == "mp_exit":                 # EXIT: cancel an armed/running LINK, forget the picks
+                if e.mix and e.mix.get("state") in ("armed", "mixing"):
+                    e.mix_cancel()
+                e.mp_sel.clear()
+                e.say("MIX POINT LINK: exit")
+            elif cmd == "mp_deck":                 # DECK: this deck is the next LINK target (incoming deck)
+                self.mp_target = n
+                e.say(f"MIX POINT LINK: into deck {n}")
+            elif cmd in ("mp_link", "mp_silent"):  # LINK = at the picked / auto section; SILENT = next phrase now
+                if e.mix and e.mix.get("state") in ("armed", "mixing"):
+                    e.mix_cancel()
+                    return
+                a, b = self._link_pair(n)
+                asyncio.create_task(self._answer(None, {"op": "mix", "a": a, "b": b,
+                                                        "mode": "now" if cmd == "mp_silent" else "link"}))
+            e.version += 1
+        except CommandError as x:
+            e.say(str(x))
+
+    def _link_pair(self, n: int):
+        """(out deck, in deck) for a LINK pressed on deck n: the playing deck mixes into the other side."""
+        playing = [d for d in (1, 2, 3, 4) if self.e.v.get((f"[Channel{d}]", "play"), 0) > 0]
+        other = self.layer["R" if n in (1, 3) else "L"]
+        tgt = getattr(self, "mp_target", None)
+        if n in playing:
+            return n, (tgt if tgt and tgt != n else other)
+        src = next((d for d in playing if d != n), other)
+        return src, n
 
     # ------------------------------------------------------------------ connections
     async def client(self, reader: asyncio.StreamReader, writer: asyncio.StreamWriter) -> None:

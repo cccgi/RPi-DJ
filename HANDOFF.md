@@ -816,3 +816,32 @@ NEXT: user presses BEAT FX ON at CH 1 and at MST (note times) -> read both logs.
   600 cols x 7B, 64-byte reports). NEXT (needs user/hardware): (1) user tests FX panel; (2) experiment: rekordbox
   dialect (keep-alive 50 00 + 03 01 + 0x21/0x2e/0x2f) in a jogd branch -> do SHIFT+PAGE layouts / bars appear?
   (3) wake: rekordbox sends AutoStandbySetting 9F 45 (value encoding TBD) -> could disable standby from host.
+
+## 2026-12-09 01:50: NEW REQUEST: full hardware coverage audit vs rekordbox (+ Lighting mode doc)
+User (verbatim): "dig deep and document your complete findindg, including Lightning mode traffic/data, of Rekordbox at
+E:\_Projects\DJ\ folder. Ensure all hardware buttons, sliders, faders, knobs, pads, switches, Shift + button combos,
+displays, etc are all mapped correctly ... Anything that is still not mapped, we can work on them now".
+- NEW tools/flx10_mapping_audit.py <rekordbox csv> -> docs/research/flx10-control-coverage.md (re-run after changes).
+  First run: 493 rows, 156 OK, 318 missing (192 pad rows + 126 others).
+- XML BUGS found: CFX knobs bound to B017/B117/B217/B31A (real: B617-B61A + LSB B637-B63A); 9n18 xfader-B ALSO toggles
+  QuickEffect enabled; Bn13 fader ALSO drives QuickEffect mix; 9n4D (SHIFT+LOOP OUT = reloop/exit) bound to
+  loop_double; 9n14 (4-BEAT LOOP) bound to reloop_toggle; dead stem faders Bn18-1B and QFX params Bn11/12.
+- PAD BUG: data1 = mode*16 + pad(0-15) (0 HOTCUE,1 PADFX1,2 BEATJUMP,3 SAMPLER,4 KEYBOARD,5 PADFX2,6 BEATLOOP,7 KEYSHIFT);
+  script handles only 1..31 -> 6 of 8 pad modes dead. Pad mode buttons are firmware-side (notes carry the mode).
+- PLAN: P1 XML fixes; P2 script (all pad modes, PAGE 9n24-33, memory cue, vinyl, search hold, sampler vol/cue,
+  master cue, CFX select 9600-05, part isolator Bn08/0C/10 -> stems, active part 9n0D-0F -> stem mute, permission flags);
+  P3 core (LOAD 9648/9649 = decks 3/4, Area/Tag/Related, Mix Point Link buttons, AutoStandby); P4 Lighting doc.
+
+## 2026-12-09 02:40: coverage work DONE locally (NOT deployed yet, NOT committed yet)
+Audit now: 493 rekordbox input rows -> 445 OK, 0 missing, 29 n/a (states/unit settings, reasons in coverage doc 1b).
+- XML (437 -> ~480 controls, 0 duplicate bindings): CFX knob fixed to B617-1A (+LSB) via DDJFLX10.cfxKnob; removed
+  wrong QFX/stem/0x29 bindings; 9n4D = reloop_toggle, 9n14 = beatloop_4_toggle, 9n70/71 = back/fwd (search);
+  added SHIFT+PLAY, SHIFT+TEMPO, MASTER, MT, KEY RESET, 1/2X 2X, ACTIVE LOOP, QUANTIZE, TAP, pads modes, PAGE,
+  VINYL, part isolator, fader start, grid adjust/slide, master cue, sampler cue/vol, CFX + FX PART SELECT,
+  SHIFT, INPUT SELECT, PART INSTANT DOUBLES. LEDs: keylock 0x1A, reverse 0x38, + loop/slip/master/tap LEDs.
+- Script: pad decoder mode=data1>>4 idx=data1&15 (8 modes), handlers registered 1..127; host pages per deck.
+- Core: NEW colorfx.py (CFX -> QuickEffect Effect2 per channel); flxinput DECK_BTN (CUE CALL, MEMORY, DELETE,
+  MIX POINT SELECT/EXIT/DECK/LINK/SILENT) + ch7 LOAD 3/4, Area, Tag, Related, CFX; engine cue_call, mp_select,
+  mp_clear, mix_start honours picked sections; server _deck_btn/_link_pair.
+- Backups: scratchpad rb/midi.xml.orig, rb/script.js.orig (pre-change copies).
+NEXT: node mock test of script, deploy (mapping + core), restart core, then user hardware test list.

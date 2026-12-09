@@ -43,6 +43,11 @@ PAGE_NEXT = {0x09, 0x7A, 0x7B, 0x7C, 0x7D, 0x7E, 0x7F, 0x00}           # SHIFT +
 FX_CH = {0x10: "1", 0x11: "2", 0x12: "3", 0x13: "4", 0x14: "M", 0x15: "MIC", 0x16: "SP"}
 FX_BTN = {0x47: ("fx_on",), 0x43: ("fx_release",), 0x4A: ("fx_beat", -1), 0x4B: ("fx_beat", 1),
           0x66: ("fx_auto",), 0x6B: ("fx_tap",)}
+# deck-channel buttons that core owns (rekordbox csv names): MEMORY CUE CALL < / >, MEMORY (SHIFT+CALL <), DELETE
+# (SHIFT+CALL >), MIX POINT SELECT < / >, EXIT (SHIFT+SELECT <), DECK (SHIFT+SELECT >), LINK, SILENT (SHIFT+LINK)
+DECK_BTN = {0x51: ("cue_call", -1), 0x53: ("cue_call", 1), 0x3D: ("memory", None), 0x3E: ("memory_delete", None),
+            0x59: ("mp_select", -1), 0x5A: ("mp_select", 1), 0x49: ("mp_exit", None), 0x42: ("mp_deck", None),
+            0x4A: ("mp_link", None), 0x43: ("mp_silent", None)}
 _fx_msb = [64]                                                        # LEVEL/DEPTH 14-bit: last MSB
 
 
@@ -76,7 +81,15 @@ def parse(line: str):
         if vel == 0:
             return None
         if ch == 6:
-            return {70: ("load", "L"), 71: ("load", "R"), 101: ("back",), 122: ("view",)}.get(note)
+            # rekordbox DDJ-FLX10.midi.csv: ForwardAndLoad = 0x46..0x49 for decks 1..4 (0x48/0x49 = LOAD while the
+            # side is on deck 3/4), Area 0x66 (SHIFT+BACK), AddToTagList 0x67 (VIEW long press), RelatedTracks 0x68
+            # (SHIFT+VIEW), SOUND COLOR FX 1..6 = 0x00..0x05 (SHIFT 0x08..0x0D)
+            if note <= 0x05 or 0x08 <= note <= 0x0D:
+                return ("cfx", (note & 0x07) + 1)
+            return {70: ("load", "L"), 71: ("load", "R"), 72: ("load_deck", 3), 73: ("load_deck", 4),
+                    101: ("back",), 122: ("view",), 0x66: ("area",), 0x67: ("tag",), 0x68: ("related",)}.get(note)
+        if ch in (0, 1, 2, 3) and note in DECK_BTN:
+            return ("deckbtn", ch + 1) + DECK_BTN[note]
         if note == 0x3C and ch in (0, 1, 2, 3):
             # DECK SELECT is switched inside the FLX-10; it then reports the absolute state (MIDI list p2):
             # 9n 3C 7F = "deck n+1 control On". Follow that instead of toggling our own copy on 9x 72.

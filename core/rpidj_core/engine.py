@@ -22,13 +22,15 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 from .beatfx import BeatFx
+from .colorfx import ColorFx
 from .library import Library
 from .link import Link
 from .loader import PREVIEW, LoadError, Loader
 
 DECKS = (1, 2, 3, 4)
 PADS = range(1, 9)
-MEMORY = range(9, 37)               # Mixxx 2.5 has 36 hotcues; pads use 1-8, memory cues use 9-36 (plan 3.1)
+MEMORY = range(17, 37)              # Mixxx has 36 hotcues; FLX-10 HOT CUE pads use 1-16 (its page 2 = 9-16,
+                                    # rekordbox csv), memory cues 17-36 (was 9-36 until 2026-12-09: page 2 clobbered them)
 DECK_KEYS = ("play", "track_loaded", "duration", "file_bpm", "bpm", "rate", "rateRange", "keylock",
              "sync_enabled", "sync_leader", "beatjump_size", "loop_enabled", "quantize", "volume", "pfl",
              "orientation", "end_of_track", "track_samplerate")
@@ -129,6 +131,8 @@ class Engine:
         self.version = 0                             # bumps on every state change (UI redraw hint)
         # FLX-10 BEAT FX section -> Pro Club FX in effect unit 1 (beatfx.py); pushed to Mixxx once it answers
         self.beatfx = BeatFx(self.link, self._effect_index, self.say, self.v, self.on_air)
+        self.colorfx = ColorFx(self.link, self._effect_index, self.say)   # FLX-10 SOUND COLOR FX buttons
+        self.mp_sel: Dict[int, Dict[str, Any]] = {}  # Mix Point Link: section the DJ picked per deck (SELECT </>)
         self.beatfx.reset_after_restart()
         self._watch_all()
         threading.Thread(target=self._poll_loop, name="poll", daemon=True).start()
@@ -445,7 +449,7 @@ class Engine:
                 raise CommandError("No track on this deck")
             free = next((i for i in MEMORY if v.get((g, f"hotcue_{i}_position"), -1) < 0), None)
             if free is None:
-                raise CommandError("All 28 memory cues used")
+                raise CommandError(f"All {len(MEMORY)} memory cues used")
             self._press(g, f"hotcue_{free}_set")
         elif cmd == "memory_delete":                        # arg = seconds, or None = nearest to the position
             i = self._hotcue_near(n, self.pos[n] if arg is None else float(arg), 1e9 if arg is None else 0.05)
@@ -459,6 +463,31 @@ class Engine:
             if i is None:
                 raise CommandError("Memory cue not found")
             self._press(g, f"hotcue_{i}_goto")
+        elif cmd == "cue_call":                             # FLX-10 MEMORY CUE CALL < / > (arg -1 / +1)
+            cues = sorted((self._cue_sec(n, p), i) for i in MEMORY
+                          if (p := v.get((g, f"hotcue_{i}_position"), -1)) >= 0)
+            now = self.pos[n]
+            pick = ([c for c in cues if c[0] < now - 0.25][-1:] if int(arg) < 0 else
+                    [c for c in cues if c[0] > now + 0.25][:1])
+            if not pick:
+                raise CommandError("No memory cue " + ("before" if int(arg) < 0 else "after") + " this point")
+            self._press(g, f"hotcue_{pick[0][1]}_goto")
+        elif cmd == "mp_select":                            # FLX-10 MIX POINT SELECT < / > (arg -1 / +1)
+            tid = self.track_of.get(n)
+            if not tid or not (FEATURES / f"{tid}.pkl").exists():
+                raise CommandError(f"Deck {n}: no TrackSense analysis for Mix Point Link")
+            secs = [sc for sc in self._view(tid).sections if sc.get("end_sec", 0) > self.pos[n]]
+            if not secs:
+                raise CommandError(f"Deck {n}: no section left")
+            cur = self.mp_sel.get(n)
+            i = next((k for k, sc in enumerate(secs) if cur and sc.get("start_sec") == cur.get("start_sec")), None)
+            i = (0 if int(arg) > 0 else len(secs) - 1) if i is None else max(0, min(len(secs) - 1, i + int(arg)))
+            self.mp_sel[n] = dict(secs[i])
+            sc = secs[i]
+            self.say(f"Deck {n} MIX POINT: {str(sc.get('label') or sc.get('kind', '')).upper()} "
+                     f"at {sc.get('start_sec', 0):.0f} s")
+        elif cmd == "mp_clear":
+            self.mp_sel.pop(n, None)
         elif cmd == "grid_earlier":
             self._press(g, "beats_translate_earlier")
         elif cmd == "grid_later":
@@ -703,9 +732,12 @@ class Engine:
             cur = next((s for s in A.sections if s["start_sec"] <= t0 < s["end_sec"]), None)
             a_sec = dict(cur or {"kind": "groove", "label": "Now", "end_sec": A.music_end})
             a_sec["start_sec"] = t0
-            p = automix.plan_next(A, B, from_sec=now, style=style, a_sec=a_sec)
-        else:
-            p = automix.plan_next(A, B, from_sec=now + 8.0, style=style)
+            p = automix.plan_next(A, B, from_sec=now, style=style, a_sec=a_sec, b_sec=self.mp_sel.get(b))
+        else:                                               # sections picked with the FLX-10 SELECT buttons win
+            a_pick = self.mp_sel.get(a)
+            if a_pick and a_pick.get("start_sec", 0) < now + 8.0:
+                a_pick = None                               # already passed: back to the auto out-section
+            p = automix.plan_next(A, B, from_sec=now + 8.0, style=style, a_sec=a_pick, b_sec=self.mp_sel.get(b))
         if p is None:
             raise CommandError("No mix plan fits from here")
         self._mix_stop.clear()
