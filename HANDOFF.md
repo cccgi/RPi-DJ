@@ -874,3 +874,11 @@ E:\_Projects\DJ yet. My other AI agent expects those complete Rekordbox findings
 - FOLLOW-UP for RPi-DJ: rekordbox default pad layouts differ from my guesses: KEY SHIFT/KEYBOARD pads 1-16 =
   +4 +5 +6 +7 0 +1 +2 +3 | -4 -3 -2 -1 -8 -7 -6 -5; BEAT LOOP 16 pads = 1/64 .. 512; BEAT JUMP pairs -1 +1 -2 +2 ...
   Align after the user's hardware test. If findings change, re-sync both copies.
+
+## 2026-12-09 04:10: PUSHED to https://github.com/cccgi/RPi-DJ (main, first push; user: "now that this project is functional, go ahead and push")
+- Pre-push audit of ALL history: no email (author = noreply), no phone numbers (only hashes/UUIDs), no keys/tokens,
+  no image EXIF, no rekordbox files, no blob > 1 MB.
+- analysis/pi_out (per-track analysis caches with Pi paths) was tracked: removed from the whole unpushed history
+  (filter-branch), files restored on disk, now in .gitignore. Local backup branch: backup-before-push-20261209.
+- One commit message mangled by MSYS path conversion was fixed. LESSON: Git Bash rewrites "a:/b" style text in
+  arguments; write commit messages and filters with plain words or via files (and avoid backslash escapes in heredocs).
