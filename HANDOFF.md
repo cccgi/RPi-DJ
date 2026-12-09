@@ -845,3 +845,20 @@ Audit now: 493 rekordbox input rows -> 445 OK, 0 missing, 29 n/a (states/unit se
   mp_clear, mix_start honours picked sections; server _deck_btn/_link_pair.
 - Backups: scratchpad rb/midi.xml.orig, rb/script.js.orig (pre-change copies).
 NEXT: node mock test of script, deploy (mapping + core), restart core, then user hardware test list.
+
+## 2026-12-09 03:20: DEPLOYED + committed (7ff87b6, 6e7a45e, 797104a; NOT pushed: waits for the user's hardware test)
+- Mapping in all 3 dirs (/usr/share/mixxx/controllers, /opt/mixxx-2.6/share/mixxx/controllers, /srv/rpi-dj/controllers/flx10),
+  backups *.bak-20261209-0250. Core engine/server/flxinput (+ new colorfx.py) deployed, backups *.bak-20261209-0250,
+  rpi-dj-core restarted OK. The FLX-10 was asleep: Mixxx loads the new mapping when it reconnects.
+- Mock-engine test (scratchpad rbtools/mocktest.js): 2897 handler calls, 0 errors.
+- Script also sends rekordbox's "Permission flag of PAGE change" (9n21/6A/6E/75/63/6C/74/76 = 7F) at init.
+- Memory cues moved to hotcues 17-36 (FLX-10 HOT CUE page 2 = hotcues 9-16).
+- Research doc: section 5 Lighting (DMX universe 0 -> plugin "DDJ" -> HID 0x3d, 5 x 58 B, ch 1-289; LIGHTING_DB
+  macro.db3 schema) + section 6 coverage.
+HARDWARE TEST LIST (user): every pad mode (HOT CUE incl. PAGE 2 = 9-16, PAD FX1/2, BEAT JUMP + PAGE range, SAMPLER
++ bank, KEYBOARD, BEAT LOOP + PAGE, KEY SHIFT), CFX buttons + knob (FILTER default, SPACE/ECHO/CRUSH/PITCH/NOISE),
+FX PART SELECT, PART ISOLATOR knobs + SHIFT+HP CUE, ACTIVE PART + SHIFT (instant doubles), CUE CALL < >, MEMORY,
+DELETE, MIX POINT SELECT/LINK/SHIFT+LINK/EXIT, SHIFT+PLAY, MASTER (SHIFT+SYNC), KEY SYNC long press, SHIFT+KEY SYNC,
+1/2X 2X, 4-BEAT LOOP, SHIFT+4-BEAT, QUANTIZE, SHIFT+QUANTIZE TAP, SHIFT+SLIP VINYL, GRID ADJUST/SLIDE, MASTER CUE,
+SAMPLER CUE/VOLUME, LOAD on decks 3/4, SHIFT+BACK area, VIEW long press tag, SHIFT+VIEW related, BEAT FX panel text.
+Rollback = restore the *.bak-20261209-0250 files + restart core / reconnect FLX-10.
