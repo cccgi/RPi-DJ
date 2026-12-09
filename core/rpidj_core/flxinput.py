@@ -32,6 +32,10 @@ from typing import Callable, Optional
 
 CC_LINE = re.compile(r"Control change\s+(\d+),\s*controller\s+(\d+),\s*value\s+(\d+)")
 NOTE_ON = re.compile(r"Note on\s+(\d+),\s*note\s+(\d+),\s*velocity\s+(\d+)")
+NOTE_OFF = re.compile(r"Note off\s+(\d+),\s*note\s+(\d+)")
+# BEAT FX ON/OFF as the hardware really sends it (MIDI capture 2026-12-09 00:07, NOT the list's 0x47): ch5 note 70
+# (0x46) is a STATE, Note on = effect on, Note off = effect off. The FLX-10 keeps the toggle itself.
+FX_ONOFF = 0x46
 
 
 PAGE_PREV = {0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08}           # SHIFT + PAGE <, one note per pad mode
@@ -60,9 +64,15 @@ def parse(line: str):
             if 65 <= v <= 127:
                 return ("browse", v - 128)
         return None
+    m = NOTE_OFF.search(line)
+    if m:
+        ch, note = (int(g) for g in m.groups())
+        return ("fx_state", False) if ch == 4 and note == FX_ONOFF else None
     m = NOTE_ON.search(line)
     if m:
         ch, note, vel = (int(g) for g in m.groups())
+        if ch == 4 and note == FX_ONOFF:
+            return ("fx_state", vel > 0)
         if vel == 0:
             return None
         if ch == 6:

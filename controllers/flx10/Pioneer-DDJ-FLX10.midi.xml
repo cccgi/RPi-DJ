@@ -2417,7 +2417,7 @@
             <output><group>[Channel2]</group><key>sync_enabled</key><description>BEAT SYNC LED</description><status>0x91</status><midino>0x58</midino><minimum>0.5</minimum></output>
             <output><group>[Channel3]</group><key>sync_enabled</key><description>BEAT SYNC LED</description><status>0x92</status><midino>0x58</midino><minimum>0.5</minimum></output>
             <output><group>[Channel4]</group><key>sync_enabled</key><description>BEAT SYNC LED</description><status>0x93</status><midino>0x58</midino><minimum>0.5</minimum></output>
-            <output><group>[EffectRack1_EffectUnit1_Effect1]</group><key>enabled</key><description>BEAT FX ON/OFF LED (rpi-dj-core Beat FX = unit 1 slot 1)</description><status>0x94</status><midino>0x47</midino><minimum>0.5</minimum></output>
+            <!-- No BEAT FX ON/OFF LED output: the FLX-10 owns that toggle (ch5 note 0x46 state, captured 2026-12-09). -->
         </outputs>
     </controller>
 </MixxxControllerPreset>

@@ -221,10 +221,13 @@ class BeatFx:
                 self._save()
                 self.link.set([(SLOT, "button_parameter1", float(b))])
             self.say(self._label())
-        elif kind == "fx_on":
-            if not self.on and not self._ensure_loaded():
+        elif kind in ("fx_on", "fx_state"):
+            want = (not self.on) if kind == "fx_on" else bool(ev[1])   # fx_state = the FLX-10's absolute ON/OFF
+            if want == self.on:
                 return
-            self.on = not self.on
+            if want and not self._ensure_loaded():
+                return
+            self.on = want
             if self.on:
                 with self._lock:
                     self._route()

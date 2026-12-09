@@ -766,3 +766,16 @@ NEXT: user test with the logger running (sequence in the reply), then analyse /v
 - GOTCHA: `pkill -f "aseqdump -p DDJ"` over ssh kills the ssh shell itself (pattern in its own cmdline).
   aseqdump into a pipe is block-buffered: use stdbuf -oL.
 NEXT: user presses BEAT FX ON at CH 1 and at MST (note times) -> read both logs.
+
+## 2026-12-09 00:15: Beat FX ON found + wake investigation (deployed bak-20261209-001206)
+- MIDI capture 00:07 (/var/tmp/flx-midi.log): BEAT FX ON/OFF = ch5 NOTE 70 (0x46) as a STATE: Note on = on,
+  Note off = off (firmware keeps the toggle). NOT the MIDI list's 0x47. flxinput -> ("fx_state", bool), beatfx
+  applies it absolutely. CH select sends Note off old / Note on new. At MST the unit also sends note 96 on +
+  CC 80/112 (its own BPM 120.0) = on-board FX engaging. Removed our wrong 0x94 0x47 LED output from the XML.
+- Wake: the FLX-10 "sleep" = POWER MANAGEMENT Off mode (manual p.157: 20 min with no audio > -24 dB; QUANTIZE
+  lights; press it to cancel). It drops off USB (23:01:04, 23:48:44); returns = clean enumerations, no failed
+  attempts -> the unit never tried to reconnect. Host cannot talk to it while off. Suspect: jogd streamed 600 HID
+  reports/s right into the Off-mode transition. jogd now sends xx27 at 10 Hz for paused decks (600/s -> 19/s idle).
+  Not proven. Isolation test: if it still won't wake, next time stop rpi-dj-jogd before the 20 min elapse.
+  Workaround: Utilities mode (hold BACK) -> POWER MANAGEMENT OFF.
+- Engine restart restored decks 1,2 OK.

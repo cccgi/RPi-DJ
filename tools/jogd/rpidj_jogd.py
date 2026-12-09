@@ -37,7 +37,9 @@ ART = Path(os.environ.get("RPIDJ_JOG_ART", "/usr/local/share/rpi-dj/jog_art.jpg"
 DECK_BYTE = {1: 0x10, 2: 0x20, 3: 0x30, 4: 0x40}
 STATE31 = {0x10: 0x02, 0x20: 0x01, 0x30: 0x04, 0x40: 0x03}
 PWV5_FPS = 150                    # Pioneer PWV5 columns per second of audio
-STATE_HZ = 200                    # xx 27 playhead rate
+STATE_HZ = 200                    # xx 27 playhead rate (playing decks)
+IDLE_HZ = 10                      # xx 27 rate for a paused deck. 2026-12-09: the FLX-10 entered its 20-min Off mode
+                                  # under 600 reports/s of idle traffic and then would not wake on QUANTIZE (suspect).
 TRICKLE_S = 0.125                 # xx 36 keep-alive at the playhead (Serato ~8 Hz)
 ENTRIES_PER_XX36 = 19
 JOG_MODES = ("wave", "art")       # core state jog.mode per deck (SHIFT + PAGE </>): logo / cover art centre
@@ -355,6 +357,7 @@ class Deck:
         self.file_bpm = 0.0
         self.bpm = 0.0
         self.play = False
+        self.idle_sent = 0.0     # last xx 27 sent while paused (IDLE_HZ)
         self.key = ""
         self.pwv5 = b""
         self.raw: Optional[Tuple[float, List[int]]] = None   # Mixxx waveform (rate, values): re-rendered per zoom
@@ -714,6 +717,9 @@ class JogD:
             for dk in list(self.decks.values()):
                 if not dk.track or dk.dur <= 0:
                     continue
+                if not dk.play and now - dk.idle_sent < 1.0 / IDLE_HZ:
+                    continue                                     # paused: 10 Hz is plenty, keep the bus quiet
+                dk.idle_sent = now
                 self.hid.send(dk.xx27(self.variant))
                 if trickle and dk.ready and not dk.uploading:
                     e = dk.entry()
