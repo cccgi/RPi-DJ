@@ -862,3 +862,15 @@ DELETE, MIX POINT SELECT/LINK/SHIFT+LINK/EXIT, SHIFT+PLAY, MASTER (SHIFT+SYNC), 
 1/2X 2X, 4-BEAT LOOP, SHIFT+4-BEAT, QUANTIZE, SHIFT+QUANTIZE TAP, SHIFT+SLIP VINYL, GRID ADJUST/SLIDE, MASTER CUE,
 SAMPLER CUE/VOLUME, LOAD on decks 3/4, SHIFT+BACK area, VIEW long press tag, SHIFT+VIEW related, BEAT FX panel text.
 Rollback = restore the *.bak-20261209-0250 files + restart core / reconnect FLX-10.
+
+## 2026-12-09 03:50: findings package written to the user's OTHER project: E:/_Projects/DJ/rekordbox-findings/
+User: "None of these findings, and especially the lighting traffic data has been saved to my other project folder
+E:\_Projects\DJ yet. My other AI agent expects those complete Rekordbox findings to work on it."
+- README.md (index + key facts + verified-vs-static), 01-rekordbox-flx10-re.md (copy), 02-lighting-dmx.md (NEW full
+  Lighting/DMX doc; copy also in docs/research/rekordbox-lighting-dmx.md), 03-flx10-control-coverage.md (copy),
+  04-pad-layouts.md (all 70 Resources/pad/*.pad.csv layouts), tools/ (syms, dis, jt, audit, flxpanel, NEW dmx_report.py),
+  evidence/ (disassembly listings incl. dis_dmx.txt, lighting_db_dump.txt).
+- Lighting DB finding: energy 1/2/3 = phrase MOOD high/mid/low, phase = phrase index (PSSI kinds).
+- FOLLOW-UP for RPi-DJ: rekordbox default pad layouts differ from my guesses: KEY SHIFT/KEYBOARD pads 1-16 =
+  +4 +5 +6 +7 0 +1 +2 +3 | -4 -3 -2 -1 -8 -7 -6 -5; BEAT LOOP 16 pads = 1/64 .. 512; BEAT JUMP pairs -1 +1 -2 +2 ...
+  Align after the user's hardware test. If findings change, re-sync both copies.
