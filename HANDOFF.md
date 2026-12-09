@@ -789,3 +789,30 @@ NEXT: user presses BEAT FX ON at CH 1 and at MST (note times) -> read both logs.
   sends nothing back on BEAT presses; the DDJ-1000 Mixxx PR #17174 only lights LEDs. The panel shows the unit's
   own on-board state (it dumps note 96 + BPM CC 80/112 = 120.0 at start-up). Needs the same rekordbox USB capture.
   Values are shown as toasts + MIXER tab line.
+
+## 2026-12-09 00:50: RE of rekordbox.app (user request: "dig into Rekordbox itself")
+- Bundle E:\_Projects\DJ\rekordbox.app (macOS, universal x86_64+arm64, NOT stripped: C++ symbols intact).
+- Resources/MidiMappings/DDJ-FLX10.midi.csv = rekordbox's own MIDI map (567 rows). Confirms: BeatFXState = 9446 (RO state),
+  FX1BeatDown 944A / BeatUp 944B, AutoBeat (shift) 9466, TapBeat 946B, LcdBrightness BF48, DeckSelect 9n72 (RO).
+- HID driver classes: djplay::HidMapDDJFLX10 (+Sub per deck): inputUnit/outputUnit/operate*/sendWholeWaveformData/
+  onGridInformationChanged/on3Band*Waveform/onPadInformation/... ; display packet built by
+  djplay::ControllerDisplay2Builder::setFieldMapForDDJFLX10 (45 fields: LedField id -> byte,bit,width) + setJogMode etc.
+- product.db is encrypted (skip). Tools in scratchpad rbtools/: syms.py (lief symbol dump), dis.py (capstone arm64 w/ names+strings).
+  Deps: pip --target scratchpad/pydeps2 capstone lief. Results: scratchpad/rb/*.txt (regenerable).
+- Findings doc: docs/research/rekordbox-flx10-re.md (in progress).
+- 01:10 DECODED (see docs/research/rekordbox-flx10-re.md):
+  * FX panel = SysEx TEXT: F0 00 40 05 00 00 04 01 00 + type (00 0B beat text ≤5ch / 00 0C bpm*100 nibbles /
+    00 0A 00 28 00 26 effect name). Packing LSB-first 8-bit chars -> 7-bit bytes. NEXT: send from core.
+  * Jog HID: rekordbox dialect = 0x21 state + 0x2b..0x3e data; never 0x27/0x35/0x36 (Serato). Layouts are
+    firmware-side in the rekordbox dialect -> likely why SHIFT+PAGE/dual waveform don't work with our Serato packets.
+  * MIDI 9F 45 = AutoStandbySetting (host->unit), BF 44 demo/screensaver: candidates for the wake issue.
+- 01:25 FX PANEL FIX DEPLOYED (core restarted; backup beatfx.py.bak-20261208-175033 [PC clock name]):
+  new core/rpidj_core/flxpanel.py (SysEx via `aseqsend -p <FLX port>`, resends on wake/replug), beatfx.py calls
+  panel.update(effect, beat, bpm). VALIDATED byte-identical vs Veezuhz rekordbox capture (EffectsInfo "LOW CUT ECHO",
+  BpmInfo 120.00). JS constants GLOBAL_B/GLOBAL_C/MODE_CONFIG in the mapping = just these FX-panel messages (not modes);
+  GLOBAL_B in JS lost one 00 (17 vs 18 bytes). Dialect switch = keep-alive 50 00 (rekordbox) vs 50 31 (Serato) + 03 01.
+  FLX-10 was OFF the USB bus at 00:50 Pi time (asleep) -> panel untested on hardware. USER TEST: BEAT < > shows on panel.
+- 01:35 jog formats decoded into the doc (grid 0x2f BE u32 [beat][pos24], detailed 0x2e LE u16 + LE32 count, overview 0x2c
+  600 cols x 7B, 64-byte reports). NEXT (needs user/hardware): (1) user tests FX panel; (2) experiment: rekordbox
+  dialect (keep-alive 50 00 + 03 01 + 0x21/0x2e/0x2f) in a jogd branch -> do SHIFT+PAGE layouts / bars appear?
+  (3) wake: rekordbox sends AutoStandbySetting 9F 45 (value encoding TBD) -> could disable standby from host.

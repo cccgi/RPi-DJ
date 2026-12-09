@@ -28,6 +28,8 @@ import time
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
+from .flxpanel import FxPanel
+
 UNIT = "[EffectRack1_EffectUnit1]"
 SLOT = "[EffectRack1_EffectUnit1_Effect1]"
 STATE_FILE = Path("/var/lib/rpi-dj/beatfx.json")
@@ -80,6 +82,8 @@ class BeatFx:
         except (OSError, ValueError, TypeError):
             pass
         self._q: "queue.Queue[tuple]" = queue.Queue()
+        self.panel = FxPanel()                   # the FLX-10's own BEAT FX panel text (rekordbox SysEx, flxpanel.py)
+        self._panel_sync()
         threading.Thread(target=self._bpm_loop, name="beatfx-bpm", daemon=True).start()
         threading.Thread(target=self._worker, name="beatfx", daemon=True).start()
 
@@ -102,6 +106,10 @@ class BeatFx:
 
     def _beat_index(self) -> float:
         return float(SCALES[FX[self.fx][0]].index(self._beat()))
+
+    def _panel_sync(self) -> None:
+        """The FLX-10 FX panel shows what rekordbox would: effect name, beat text, effect BPM."""
+        self.panel.update(effect=FX[self.fx][1], beat=self._beat(), bpm=max(0.0, self.last_bpm))
 
     def _label(self) -> str:
         unit = "" if self._beat().endswith("%") else " BEAT"
@@ -183,6 +191,7 @@ class BeatFx:
         if force or abs(bpm - self.last_bpm) >= 0.05:
             self.last_bpm = bpm
             self.link.set([(SLOT, "parameter1", bpm)])
+            self.panel.update(bpm=bpm)
 
     def _bpm_loop(self) -> None:
         tick = 0
@@ -229,6 +238,7 @@ class BeatFx:
             if i != self.fx:
                 self.fx = i
                 self._save()
+                self._panel_sync()
                 self.apply()
                 self.say(self._label())
         elif kind == "fx_ch":
@@ -248,6 +258,7 @@ class BeatFx:
             if b != self._beat():
                 self.beats[k] = b
                 self._save()
+                self._panel_sync()
                 if self.loaded == self.fx:
                     self.link.set([(SLOT, "button_parameter1", self._beat_index())])
             self.say(self._label())
