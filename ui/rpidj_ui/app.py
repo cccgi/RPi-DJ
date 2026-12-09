@@ -1209,7 +1209,8 @@ class TouchWindow(QtWidgets.QWidget):
             style_btn(self.prevstop, mx["preview"], GREEN)
             fx = st.get("beatfx") or {}
             if fx:
-                self.fxline.setText(f"{fx['fx']} · {fx['beat']} BEAT · {fx['ch']} · LEVEL {fx['level'] * 100:.0f}% · "
+                beat = fx['beat'] if str(fx['beat']).endswith('%') else f"{fx['beat']} BEAT"
+                self.fxline.setText(f"{fx['fx']} · {beat} · {fx['ch']} · LEVEL {fx['level'] * 100:.0f}% · "
                                     + ("ON" if fx["on"] else "OFF") + ("" if fx.get("ok", True) else " · NOT LOADED"))
                 self.fxline.setStyleSheet(f"color:{GREEN if fx['on'] else TEXT};")
                 self.fxon.setText("FX OFF" if fx["on"] else "FX ON")

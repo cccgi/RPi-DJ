@@ -779,3 +779,13 @@ NEXT: user presses BEAT FX ON at CH 1 and at MST (note times) -> read both logs.
   Not proven. Isolation test: if it still won't wake, next time stop rpi-dj-jogd before the 20 min elapse.
   Workaround: Utilities mode (hold BACK) -> POWER MANAGEMENT OFF.
 - Engine restart restored decks 1,2 OK.
+
+## 2026-12-09 00:35: BEAT < > fixed (deployed bak-20261209-003428)
+- BUG: one 1/16..16 index for all effects, but each LV2 'beat' port has its own scale (ttl): FLANGER/PHASER
+  1/16..64, ENIGMA/MOBIUS signed -64..+64, REVERB 1..100 %, TRANS/STRETCH/ROLLs without 3/4. "1 beat" set FLANGER
+  to 2, MOBIUS to -2, REVERB to 90 %. FIX: beatfx SCALES per effect, value remembered per effect (beatfx.json
+  "beats"), BEAT < halves / > doubles (3/4 skipped; signed + % walk in order). Verified via co_get indices.
+- FLX-10 Beat FX DISPLAY: not host-drivable as far as anyone knows: MIDI list has no output for it; the controller
+  sends nothing back on BEAT presses; the DDJ-1000 Mixxx PR #17174 only lights LEDs. The panel shows the unit's
+  own on-board state (it dumps note 96 + BPM CC 80/112 = 120.0 at start-up). Needs the same rekordbox USB capture.
+  Values are shown as toasts + MIXER tab line.

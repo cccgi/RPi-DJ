@@ -37,7 +37,26 @@ FX = (("low_cut_echo", "LOW CUT ECHO"), ("echo", "ECHO"), ("mt_delay", "MT DELAY
       ("reverb", "REVERB"), ("trans", "TRANS"), ("enigma_jet", "ENIGMA JET"), ("flanger", "FLANGER"),
       ("phaser", "PHASER"), ("stretch", "STRETCH"), ("slip_roll", "SLIP ROLL"), ("roll", "ROLL"),
       ("mobius_saw", "MOBIUS SAW"), ("mobius_tri", "MOBIUS TRI"))
-BEATS = ("1/16", "1/8", "1/4", "1/2", "3/4", "1", "2", "4", "8", "16")    # LV2 'beat' scale points 0..9
+# Each effect's LV2 'beat' port scale points (lv2/proclub_fx.ttl): button_parameter1 = index into ITS list.
+# (Until 2026-12-09 one 1/16..16 index was used for all: "1 beat" set FLANGER to 2, MOBIUS to -2, REVERB to 90 %.)
+_B16 = ("1/16", "1/8", "1/4", "1/2", "3/4", "1", "2", "4", "8", "16")
+_B16N = ("1/16", "1/8", "1/4", "1/2", "1", "2", "4", "8", "16")
+_B64 = ("1/16", "1/8", "1/4", "1/2", "1", "2", "4", "8", "16", "32", "64")
+_SIGNED = ("-64", "-32", "-16", "-8", "-4", "-2", "-1", "-1/2", "-1/4", "-1/8", "-1/16",
+           "+1/16", "+1/8", "+1/4", "+1/2", "+1", "+2", "+4", "+8", "+16", "+32", "+64")
+SCALES = {"low_cut_echo": _B16, "echo": _B16, "mt_delay": _B16, "spiral": _B16,
+          "reverb": ("1%", "10%", "25%", "50%", "75%", "90%", "100%"),
+          "trans": _B16N, "enigma_jet": _SIGNED, "flanger": _B64, "phaser": _B64, "stretch": _B16N,
+          "slip_roll": _B16N, "roll": _B16N, "mobius_saw": _SIGNED, "mobius_tri": _SIGNED}
+DEFAULT_BEAT = {"reverb": "50%", "enigma_jet": "+1", "mobius_saw": "+1", "mobius_tri": "+1"}   # others: "1"
+
+
+def beat_step(scale: tuple, cur: str, step: int) -> str:
+    """BEAT < / > (Pioneer): < halves, > doubles the beat value (manual p.94-98); 3/4 is not on that ladder.
+    Signed (ENIGMA JET, MOBIUS) and REVERB % walk their list in order (> = towards +64 / 100 %)."""
+    ladder = [v for v in scale if v != "3/4"]
+    i = ladder.index(cur) if cur in ladder else min(range(len(ladder)), key=lambda k: abs(k - len(ladder) // 2))
+    return ladder[max(0, min(len(ladder) - 1, i + (1 if step > 0 else -1)))]
 CH_NAMES = {"1": "CH 1", "2": "CH 2", "3": "CH 3", "4": "CH 4", "M": "MASTER", "MIC": "MIC", "SP": "SAMPLER"}
 DECK_GROUPS = ("[Channel1]", "[Channel2]", "[Channel3]", "[Channel4]")
 SAMPLERS = tuple(f"[Sampler{i}]" for i in range(1, 9))
@@ -47,7 +66,8 @@ class BeatFx:
     def __init__(self, link: Any, effect_index: Callable[[str], Optional[int]], say: Callable[[str], None],
                  values: Dict[Tuple[str, str], float], on_air: Callable[[int], bool]) -> None:
         self.link, self.effect_index, self.say, self.v, self.on_air = link, effect_index, say, values, on_air
-        self.fx, self.ch, self.beat, self.level, self.on = 1, "M", 5, 0.5, False     # ECHO, MASTER, 1 beat
+        self.fx, self.ch, self.level, self.on = 1, "M", 0.5, False     # ECHO, MASTER
+        self.beats: Dict[str, str] = {}      # per effect: its current BEAT value label (remembered per effect)
         self.loaded = -1                     # FX index currently loaded in the slot (-1 = unknown / after restart)
         self.last_bpm = -1.0
         self.ok = True                       # False = the effect could not be loaded (list mismatch, LV2 missing)
@@ -56,7 +76,7 @@ class BeatFx:
             s = json.loads(STATE_FILE.read_text())
             self.fx = int(s.get("fx", self.fx)) % len(FX)
             self.ch = s.get("ch", self.ch) if s.get("ch") in CH_NAMES else self.ch
-            self.beat = max(0, min(len(BEATS) - 1, int(s.get("beat", self.beat))))
+            self.beats = {k: v for k, v in (s.get("beats") or {}).items() if k in SCALES and v in SCALES[k]}
         except (OSError, ValueError, TypeError):
             pass
         self._q: "queue.Queue[tuple]" = queue.Queue()
@@ -65,19 +85,27 @@ class BeatFx:
 
     # ------------------------------------------------------------------ state
     def state(self) -> Dict[str, Any]:
-        return {"fx": FX[self.fx][1], "ch": CH_NAMES[self.ch], "beat": BEATS[self.beat], "level": round(self.level, 2),
+        return {"fx": FX[self.fx][1], "ch": CH_NAMES[self.ch], "beat": self._beat(), "level": round(self.level, 2),
                 "on": self.on, "ok": self.ok}
 
     def _save(self) -> None:
         try:
             tmp = STATE_FILE.with_suffix(".tmp")
-            tmp.write_text(json.dumps({"fx": self.fx, "ch": self.ch, "beat": self.beat}))
+            tmp.write_text(json.dumps({"fx": self.fx, "ch": self.ch, "beats": self.beats}))
             tmp.replace(STATE_FILE)
         except OSError:
             pass
 
+    def _beat(self) -> str:
+        k = FX[self.fx][0]
+        return self.beats.get(k) or DEFAULT_BEAT.get(k, "1")
+
+    def _beat_index(self) -> float:
+        return float(SCALES[FX[self.fx][0]].index(self._beat()))
+
     def _label(self) -> str:
-        return f"BEAT FX {FX[self.fx][1]} · {BEATS[self.beat]} BEAT · {CH_NAMES[self.ch]}"
+        unit = "" if self._beat().endswith("%") else " BEAT"
+        return f"BEAT FX {FX[self.fx][1]} · {self._beat()}{unit} · {CH_NAMES[self.ch]}"
 
     # ------------------------------------------------------------------ Mixxx side
     def _ensure_loaded(self) -> bool:
@@ -115,7 +143,7 @@ class BeatFx:
                 return
             self._route()
             self.link.set([(UNIT, "enabled", 1.0), (UNIT, "mix", 1.0), (UNIT, "mix_mode", 0.0),
-                           (SLOT, "button_parameter1", float(self.beat)), (SLOT, "meta", self.level),
+                           (SLOT, "button_parameter1", self._beat_index()), (SLOT, "meta", self.level),
                            (SLOT, "enabled", 1.0 if self.on else 0.0)])
             self._push_bpm(force=True)
 
@@ -215,11 +243,13 @@ class BeatFx:
             self.level = float(ev[1])
             self.link.set([(SLOT, "meta", self.level)])
         elif kind == "fx_beat":
-            b = max(0, min(len(BEATS) - 1, self.beat + int(ev[1])))
-            if b != self.beat:
-                self.beat = b
+            k = FX[self.fx][0]
+            b = beat_step(SCALES[k], self._beat(), int(ev[1]))
+            if b != self._beat():
+                self.beats[k] = b
                 self._save()
-                self.link.set([(SLOT, "button_parameter1", float(b))])
+                if self.loaded == self.fx:
+                    self.link.set([(SLOT, "button_parameter1", self._beat_index())])
             self.say(self._label())
         elif kind in ("fx_on", "fx_state"):
             want = (not self.on) if kind == "fx_on" else bool(ev[1])   # fx_state = the FLX-10's absolute ON/OFF
@@ -232,7 +262,7 @@ class BeatFx:
                 with self._lock:
                     self._route()
                     self.link.set([(UNIT, "enabled", 1.0), (UNIT, "mix", 1.0),
-                                   (SLOT, "button_parameter1", float(self.beat)), (SLOT, "meta", self.level)])
+                                   (SLOT, "button_parameter1", self._beat_index()), (SLOT, "meta", self.level)])
                     self._push_bpm(force=True)
             self.link.set([(SLOT, "enabled", 1.0 if self.on else 0.0)])
             msg = self._label() + (" · ON" if self.on else " · OFF")
