@@ -4637,6 +4637,22 @@
             <output><group>[Channel4]</group><key>reverseroll</key><description>SLIP REVERSE LED</description><status>0x93</status><midino>0x15</midino><minimum>0.5</minimum></output>
             <output><group>[Channel4]</group><key>sync_leader</key><description>MASTER LED</description><status>0x93</status><midino>0x5C</midino><minimum>0.5</minimum></output>
             <output><group>[Channel4]</group><key>rate_set_default</key><description>TEMPO RESET LED</description><status>0x93</status><midino>0x41</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel1]</group><key>loop_enabled</key><description>LOOP 1/2X LED</description><status>0x90</status><midino>0x12</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel1]</group><key>loop_enabled</key><description>LOOP 2X LED</description><status>0x90</status><midino>0x13</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel1]</group><key>loop_enabled</key><description>RELOOP/EXIT LED</description><status>0x90</status><midino>0x4D</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel1]</group><key>loop_enabled</key><description>ACTIVE LOOP LED</description><status>0x90</status><midino>0x50</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel2]</group><key>loop_enabled</key><description>LOOP 1/2X LED</description><status>0x91</status><midino>0x12</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel2]</group><key>loop_enabled</key><description>LOOP 2X LED</description><status>0x91</status><midino>0x13</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel2]</group><key>loop_enabled</key><description>RELOOP/EXIT LED</description><status>0x91</status><midino>0x4D</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel2]</group><key>loop_enabled</key><description>ACTIVE LOOP LED</description><status>0x91</status><midino>0x50</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel3]</group><key>loop_enabled</key><description>LOOP 1/2X LED</description><status>0x92</status><midino>0x12</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel3]</group><key>loop_enabled</key><description>LOOP 2X LED</description><status>0x92</status><midino>0x13</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel3]</group><key>loop_enabled</key><description>RELOOP/EXIT LED</description><status>0x92</status><midino>0x4D</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel3]</group><key>loop_enabled</key><description>ACTIVE LOOP LED</description><status>0x92</status><midino>0x50</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel4]</group><key>loop_enabled</key><description>LOOP 1/2X LED</description><status>0x93</status><midino>0x12</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel4]</group><key>loop_enabled</key><description>LOOP 2X LED</description><status>0x93</status><midino>0x13</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel4]</group><key>loop_enabled</key><description>RELOOP/EXIT LED</description><status>0x93</status><midino>0x4D</midino><minimum>0.5</minimum></output>
+            <output><group>[Channel4]</group><key>loop_enabled</key><description>ACTIVE LOOP LED</description><status>0x93</status><midino>0x50</midino><minimum>0.5</minimum></output>
         </outputs>
     </controller>
 </MixxxControllerPreset>

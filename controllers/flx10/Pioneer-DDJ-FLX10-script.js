@@ -524,11 +524,26 @@ DDJFLX10.pageButton = function(channel, control, value, status, group) {
 // BEAT LOOP 6D, KEY SHIFT 6F). The FLX-10 switches modes itself (the pad notes carry the mode); this only
 // repaints that mode's pad LEDs.
 DDJFLX10.PAD_MODE_NOTES = {0x1B: 0, 0x1E: 1, 0x20: 2, 0x22: 3, 0x69: 4, 0x6B: 5, 0x6D: 6, 0x6F: 7};
+// rekordbox csv "Permission flag of PAGE change" (output, per deck): the host allows PAGE < / > per pad mode.
+// Order = pad mode 0..7 (HOT CUE 9n21, PAD FX1 6A, BEAT JUMP 6E, SAMPLER 75, KEYBOARD 63, PAD FX2 6C, BEAT LOOP 74,
+// KEY SHIFT 76). Sent 7F for every mode at init: all our modes have pages.
+DDJFLX10.PAGE_PERMISSION = [0x21, 0x6A, 0x6E, 0x75, 0x63, 0x6C, 0x74, 0x76];
+DDJFLX10._sendPagePermissions = function() {
+    for (let d = 0; d < DDJFLX10.DECKS.COUNT; d++) {
+        DDJFLX10.PAGE_PERMISSION.forEach(function(no) { DDJFLX10._outShort(0x90 + d, no, 0x7F); });
+    }
+};
+DDJFLX10._modeLeds = function(deck, mode) {
+    Object.keys(DDJFLX10.PAD_MODE_NOTES).forEach(function(no) {
+        DDJFLX10._outShort(0x90 + deck - 1, parseInt(no), DDJFLX10.PAD_MODE_NOTES[no] === mode ? 0x7F : 0);
+    });
+};
 DDJFLX10.padModeButton = function(channel, control, value, status, group) {
     if (!value) return;
     const mode = DDJFLX10.PAD_MODE_NOTES[control];
     if (mode === undefined) return;
     DDJFLX10.padModes[group] = DDJFLX10.PAD_MODE_NAMES[mode];
+    DDJFLX10._modeLeds(DDJFLX10.deckFromGroup(group), mode);
     DDJFLX10.refreshModePads(DDJFLX10.deckFromGroup(group), mode);
 };
 
@@ -559,8 +574,16 @@ DDJFLX10.refreshModePads = function(deck, mode) {
     }
 };
 DDJFLX10._padOutputsExtra = function() {
+    DDJFLX10._sendPagePermissions();
     for (let d = 1; d <= DDJFLX10.DECKS.COUNT; d++) {
         const group = '[Channel' + d + ']';
+        DDJFLX10._modeLeds(d, 0);
+        DDJFLX10._outShort(0x90 + d - 1, 0x17, DDJFLX10.vinyl[d - 1] ? 0x7F : 0);
+        DDJFLX10._outShort(0x90 + d - 1, 0x39, DDJFLX10.partIsoOn[d - 1] ? 0x7F : 0);
+        engine.makeConnection(group, 'stem_count', function() { DDJFLX10._partLeds(d); });
+        for (let k = 1; k <= 4; k++) {
+            engine.makeConnection('[Channel' + d + '_Stem' + k + ']', 'mute', function() { DDJFLX10._partLeds(d); });
+        }
         engine.makeConnection(group, 'loop_enabled', function() { DDJFLX10.refreshModePads(d, 6); });
         engine.makeConnection(group, 'beatloop_size', function() { DDJFLX10.refreshModePads(d, 6); });
     }
@@ -583,6 +606,7 @@ DDJFLX10.vinylMode = function(channel, control, value, status, group) {
     if (!value) return;
     const i = DDJFLX10.deckFromGroup(group) - 1;
     DDJFLX10.vinyl[i] = !DDJFLX10.vinyl[i];
+    DDJFLX10._outShort(0x90 + i, 0x17, DDJFLX10.vinyl[i] ? 0x7F : 0);
 };
 DDJFLX10.vinylState = function(channel, control, value, status, group) {      // "LED State of the Vinyl buttons"
     DDJFLX10.vinyl[DDJFLX10.deckFromGroup(group) - 1] = value > 0;
@@ -645,11 +669,22 @@ DDJFLX10.activePart = function(channel, control, value, status, group) {
     const g0 = '[Channel' + deck + '_Stem' + stems[0] + ']';
     const mute = engine.getValue(g0, 'mute') > 0 ? 0 : 1;
     stems.forEach(function(k) { engine.setValue('[Channel' + deck + '_Stem' + k + ']', 'mute', mute); });
+    DDJFLX10._partLeds(deck);
+};
+// ACTIVE PART LEDs (9n0D drums / 0E vocal / 0F inst): lit = that part is playing (not muted)
+DDJFLX10._partLeds = function(deck) {
+    const has = engine.getValue('[Channel' + deck + ']', 'stem_count') > 0;
+    [['drums', 0x0D], ['vocal', 0x0E], ['inst', 0x0F]].forEach(function(pn) {
+        const k = DDJFLX10.PART_STEMS[pn[0]][0];
+        const on = has && !(engine.getValue('[Channel' + deck + '_Stem' + k + ']', 'mute') > 0);
+        DDJFLX10._outShort(0x90 + deck - 1, pn[1], on ? 0x7F : 0);
+    });
 };
 DDJFLX10.partIsolatorToggle = function(channel, control, value, status, group) {
     if (!value) return;
     const i = DDJFLX10.deckFromGroup(group) - 1;
     DDJFLX10.partIsoOn[i] = !DDJFLX10.partIsoOn[i];
+    DDJFLX10._outShort(0x90 + i, 0x39, DDJFLX10.partIsoOn[i] ? 0x7F : 0);
     if (!DDJFLX10.partIsoOn[i]) {
         for (let k = 1; k <= 4; k++) {
             engine.setValue('[Channel' + (i + 1) + '_Stem' + k + ']', 'volume', 1);

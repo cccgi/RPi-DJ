@@ -8,7 +8,7 @@ our Mixxx XML, script runtime handlers and core `flxinput.py`. Re-run after ever
 * NOT handled (rekordbox uses them): **0**
 * not applicable to Mixxx (states / unit settings, reasons in section 1b): 29
 * not handled, rekordbox ignores them too (`#` rows): 19
-* rekordbox outputs our XML never sends: 371 (script-driven LEDs are not counted here)
+* rekordbox outputs our XML never sends: 367 (script-driven LEDs are not counted here)
 
 ## 1. Controls rekordbox uses that we do NOT handle
 
@@ -58,10 +58,6 @@ our Mixxx XML, script runtime handlers and core `flxinput.py`. Re-run after ever
 | Deck | TempoRange | Button | 9060 9160 9260 9360 | Tempo Range |
 | Deck | SyncRate | Button | 9078 9178 9278 9378 | SYNC RATE |
 | Deck | KeyReset | Button | 9064 9164 9264 9364 | Key Reset |
-| Deck | LoopHalf | Button | 9012 9112 9212 9312 | Loop Size Select (Half) |
-| Deck | LoopDouble | Button | 9013 9113 9213 9313 | Loop Size Select (Double) |
-| Deck | ReloopExit | Button | 904D 914D 924D 934D | Reloop/Exit |
-| Deck | ActiveLoop | Button | 9050 9150 9250 9350 | Loop Active/Non active |
 | Deck | TapBpm | Button | 9068 9168 9268 9368 | TAP BPM |
 | Deck | Vinyl | Button | 9017 9117 9217 9317 | Vinyl Mode On/Off (for JOG) |
 | Deck | MixPointLink | Button | 904A 914A 924A 934A | LINK(MIX POINT LINK) |
