@@ -751,3 +751,18 @@ FINDINGS / FIXES:
   Exact failure unknown -> passive MIDI logger flx-midilog (systemd-run, 4 h) -> /var/tmp/flx-midi.log.
 - Seen: Mixxx 2.6 log "Engine thread not scheduled with SCHED_FIFO" -> check rtprio for 2.6 binary (click risk).
 NEXT: user test with the logger running (sequence in the reply), then analyse /var/tmp/flx-midi.log.
+
+## 2026-12-09 00:05: second user test analysed (deployed bak-20261209-000416)
+- Decks 3/4 WORK: Mixxx got the deck 3/4 tempo moves (rate +0.46 / -0.67), core followed DECK SELECT (R -> 4).
+  They were EMPTY: deck 4 never loaded; deck 3's track was lost when the FLX-10 woke (23:52) and the supervisor
+  restarted Mixxx (restore only ran for core-initiated restarts). FIX: engine keeps a rolling _last_loaded
+  snapshot and restores it after ANY Mixxx restart (_on_hello).
+- Beat FX: the FLX-10 BEAT FX ON/OFF button NEVER reached us over MIDI (the 23:28 fx_on lines were my own test
+  script). Selector/CH/BEAT do arrive. The Mobius the user heard on MST was the FLX-10's OWN on-board Beat FX
+  (manual p.93: unit applies its effect to MIC/external inputs; master passes through the unit).
+  Workaround: FX ON/OFF button on the touch MIXER tab. Investigation: passive loggers running 6 h:
+  flx-midilog (stdbuf aseqdump, reconnecting) -> /var/tmp/flx-midi.log; flx-hidlog (hidraw0 reader, changed
+  reports only) -> /var/tmp/flx-hid.log. Hypothesis: in HID screen mode ON goes over HID or is consumed locally.
+- GOTCHA: `pkill -f "aseqdump -p DDJ"` over ssh kills the ssh shell itself (pattern in its own cmdline).
+  aseqdump into a pipe is block-buffered: use stdbuf -oL.
+NEXT: user presses BEAT FX ON at CH 1 and at MST (note times) -> read both logs.

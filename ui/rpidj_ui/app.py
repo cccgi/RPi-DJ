@@ -927,7 +927,11 @@ class TouchWindow(QtWidgets.QWidget):
         row = QtWidgets.QHBoxLayout()
         self.fxline = label("", 13, TEXT)
         self.fxline.setMinimumHeight(44)
-        row.addWidget(self.fxline)
+        self.fxline.setWordWrap(True)
+        row.addWidget(self.fxline, 3)
+        # The FLX-10's own BEAT FX ON/OFF never reaches the host in our mode (2026-12-08 test), so ON/OFF is here too
+        self.fxon = btn("FX ON", lambda: self.core.req("beatfx", self.result, ev=["fx_on"]), h=44)
+        row.addWidget(self.fxon, 1)
         group(2, 1, "BEAT FX · FLX-10 knobs", row)
         # A/B tests on the real jog screens (jogd): Digital Marker byte set A-D, beat grid source
         row = QtWidgets.QHBoxLayout()
@@ -1208,6 +1212,8 @@ class TouchWindow(QtWidgets.QWidget):
                 self.fxline.setText(f"{fx['fx']} · {fx['beat']} BEAT · {fx['ch']} · LEVEL {fx['level'] * 100:.0f}% · "
                                     + ("ON" if fx["on"] else "OFF") + ("" if fx.get("ok", True) else " · NOT LOADED"))
                 self.fxline.setStyleSheet(f"color:{GREEN if fx['on'] else TEXT};")
+                self.fxon.setText("FX OFF" if fx["on"] else "FX ON")
+                style_btn(self.fxon, fx["on"], GREEN)
             jog = st.get("jog") or {}
             for k, b in self.varb.items():
                 style_btn(b, jog.get("variant") == k, BLUE)

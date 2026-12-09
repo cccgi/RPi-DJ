@@ -98,6 +98,10 @@ class Engine:
         self.pos: Dict[int, float] = {n: 0.0 for n in DECKS}
         self.track_of: Dict[int, Optional[str]] = {n: None for n in DECKS}
         self._ident_tried: Dict[int, float] = {}       # deck -> duration already tried by the slow-loop identify
+        # Rolling snapshot of loaded decks (track id, position fraction), so ANY Mixxx restart (FLX-10 wake from
+        # standby, crash) reloads them, not only the restarts the core asks for. 2026-12-08: deck 3 was lost on a wake.
+        self._last_loaded: Dict[int, Tuple[str, float]] = {}
+        self._hello_at = 0.0
         # normal = a playing deck is protected (off-air: 2nd LOAD within 4 s replaces); locked = never load;
         # free ("UNLOCKED") = LOAD always replaces, even a playing on-air deck
         self.lock: Dict[int, str] = {n: "normal" for n in DECKS}
@@ -142,7 +146,10 @@ class Engine:
 
     def _on_hello(self) -> None:
         self.say("Mixxx restarted · reconnected")
+        self._hello_at = time.monotonic()
         self.beatfx.reset_after_restart()
+        if not self._restore and self._last_loaded:
+            self._restore = dict(self._last_loaded)  # restart we did not cause: bring back what was loaded
         if self._restore:
             threading.Thread(target=self._restore_decks, args=(dict(self._restore),), daemon=True).start()
             self._restore = {}
@@ -256,6 +263,13 @@ class Engine:
                 self.link.rewatch_all()
                 last_full = time.monotonic()
             self.mixxx_ok = ok
+            if ok and time.monotonic() - self._hello_at > 20:   # snapshot (not while a restore is settling)
+                for n in DECKS:
+                    dur = self.v.get((G(n), "duration"), 0.0)
+                    if dur > 0 and self.track_of.get(n):
+                        self._last_loaded[n] = (self.track_of[n], min(1.0, self.pos[n] / dur))
+                    elif dur <= 0:
+                        self._last_loaded.pop(n, None)
             if ok:                                     # decks loaded before this core started: identify them once
                 for n in DECKS:
                     dur = self.v.get((G(n), "duration"), 0.0)
